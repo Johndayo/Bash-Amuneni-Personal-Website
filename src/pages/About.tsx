@@ -61,7 +61,7 @@ export default function About() {
       <SEO
         title={`About ${photographer.name} - Portrait Photographer`}
         description={photographer.tagline}
-        image={photographer.portraitImage.src}
+        image={photographer.portrait}
         type="profile"
         structuredData={structuredData}
       />
