@@ -18,8 +18,15 @@ export function PressKitModal({ open, onClose }: PressKitModalProps) {
   const [kit, setKit] = useState<Kit>("full");
   const [copied, setCopied] = useState(false);
 
-  const embedUrl =
-    typeof window !== "undefined" ? `${window.location.origin}/embed` : "/embed";
+  const PRODUCTION_ORIGIN = "https://bashamuneni.com";
+  const runtimeOrigin =
+    typeof window !== "undefined" && window.location?.origin
+      ? window.location.origin
+      : "";
+  // Always emit an absolute URL in the snippet so it works when pasted on other sites.
+  // Prefer the production origin; fall back to runtime origin only if production is unknown.
+  const snippetOrigin = PRODUCTION_ORIGIN || runtimeOrigin;
+  const embedUrl = `${snippetOrigin}/embed`;
   const embedSnippet = `<iframe src="${embedUrl}" width="640" height="280" frameborder="0" style="border:0;border-radius:8px;overflow:hidden" title="Bash Amuneni"></iframe>`;
 
   useEffect(() => {
