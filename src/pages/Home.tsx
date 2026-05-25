@@ -140,6 +140,8 @@ export default function Home() {
       <section className="pb-16">
         {seriesCards.length > 0 && <FilmstripGallery images={seriesCards} />}
       </section>
+
+      <PressKitModal open={pressOpen} onClose={() => setPressOpen(false)} />
     </Layout>
   );
 }
