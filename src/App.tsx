@@ -16,6 +16,7 @@ const OnPage = lazy(() => import("./pages/OnPage"));
 const Workshops = lazy(() => import("./pages/Workshops"));
 const Commissions = lazy(() => import("./pages/Commissions"));
 const EmbedCard = lazy(() => import("./pages/EmbedCard"));
+const PressKit = lazy(() => import("./pages/PressKit"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
