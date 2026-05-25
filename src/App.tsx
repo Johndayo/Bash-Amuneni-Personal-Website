@@ -45,6 +45,7 @@ const App = () => (
               <Route path="/commissions" element={<Commissions />} />
               <Route path="/about" element={<About />} />
               <Route path="/embed" element={<EmbedCard />} />
+              <Route path="/press-kit" element={<PressKit />} />
               <Route path="/series/:slug" element={<SeriesPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
