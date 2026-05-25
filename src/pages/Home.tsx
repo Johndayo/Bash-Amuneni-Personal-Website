@@ -1,45 +1,26 @@
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
 import { GallerySkeleton } from "@/components/gallery/GallerySkeleton";
 import { SEO } from "@/components/seo/SEO";
-import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import type { GalleryImage } from "@/types/gallery";
+
+const STATS = [
+  { figure: "10+", label: "Years performing & teaching" },
+  { figure: "500+", label: "Young poets trained" },
+  { figure: "4", label: "Continents" },
+  { figure: "2025", label: "Poet-in-Residence, Portsmouth FC" },
+];
 
 export default function Home() {
   const { series, photographer, loading, error } = usePortfolio();
 
-  const featuredSeries = series.find((s) => s.featured) || series[0];
-
-  const seoTitle = featuredSeries
-    ? `${featuredSeries.title} - ${photographer?.name || "Portrait Photographer"}`
-    : photographer?.name || "Portrait Photographer Portfolio";
-
-  const seoDescription =
-    featuredSeries?.description ||
-    photographer?.tagline ||
-    "Professional portrait photography portfolio featuring documentary, editorial, and commercial work.";
-
-  // Set page title and preload critical resources
-  useEffect(() => {
-    document.title = seoTitle;
-
-    // Preconnect to image CDN for faster loading
-    const preconnectLink = document.createElement("link");
-    preconnectLink.rel = "preconnect";
-    preconnectLink.href = "https://images.unsplash.com";
-    document.head.appendChild(preconnectLink);
-
-    return () => {
-      if (document.head.contains(preconnectLink)) {
-        document.head.removeChild(preconnectLink);
-      }
-    };
-  }, [seoTitle]);
-
   if (loading) {
     return (
       <Layout>
-        <SEO title="Loading..." description="Loading portfolio" />
+        <SEO title="Loading..." description="Loading site" />
         <div className="h-full flex items-center justify-center">
           <GallerySkeleton />
         </div>
@@ -47,43 +28,115 @@ export default function Home() {
     );
   }
 
-  if (error) {
+  if (error || !photographer) {
     return (
       <Layout>
-        <SEO title="Error" description="Error loading portfolio" />
-        <div className="flex items-center justify-center h-full">
-          <div className="text-center max-w-md px-4">
-            <p className="text-destructive font-semibold">Error loading portfolio</p>
-            <p className="mt-2 text-sm text-muted-foreground">{error}</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="mt-4 px-4 py-2 bg-foreground text-background rounded hover:opacity-80 transition-opacity"
-            >
-              Retry
-            </button>
-          </div>
+        <SEO title="Error" description="Error loading site" />
+        <div className="flex items-center justify-center h-full px-4 text-center">
+          <p className="text-destructive">{error || "Could not load site"}</p>
         </div>
       </Layout>
     );
   }
 
-  if (!featuredSeries) {
-    return (
-      <Layout>
-        <SEO title="No Series" description="No portfolio series available" />
-        <div className="flex items-center justify-center h-full">
-          <p className="text-muted-foreground">No portfolio series available</p>
-        </div>
-      </Layout>
-    );
-  }
+  // Build 3 series cards for the filmstrip (placeholder imagery until real photos are added)
+  const seriesCards: GalleryImage[] = series.map((s, i) => ({
+    id: s.slug,
+    src: "/placeholder.svg",
+    alt: s.title,
+    aspectRatio: 1,
+    caption: { subject: s.title, profession: s.description },
+    metadata: {
+      title: s.title,
+      year: "",
+      description: s.description,
+      series: s.slug,
+    },
+  }));
 
   return (
     <Layout>
-      <SEO title={seoTitle} description={seoDescription} image={featuredSeries.images[0]?.src} type="website" />
-      <div className="h-full flex items-center justify-center">
-        <FilmstripGallery images={featuredSeries.images} />
+      <SEO
+        title={`${photographer.name} — ${photographer.tagline}`}
+        description={photographer.bio}
+        image={photographer.portrait}
+        type="website"
+      />
+
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
+        {/* 1. HERO */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center py-10 sm:py-16 lg:py-20">
+          <div className="space-y-5 sm:space-y-6">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] font-bold tracking-tight text-foreground">
+              {photographer.name}
+            </h1>
+            <p className="text-lg sm:text-xl text-gray-700">{photographer.tagline}</p>
+            {photographer.subTagline && (
+              <p className="text-sm sm:text-base text-gray-500 italic">
+                {photographer.subTagline}, England
+              </p>
+            )}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90">
+                <Link to="/commissions">Book Bash</Link>
+              </Button>
+              <Button size="lg" variant="outline">
+                Press Kit
+              </Button>
+            </div>
+          </div>
+          <div className="order-first lg:order-last">
+            <img
+              src={photographer.portrait}
+              alt={`Portrait of ${photographer.name}`}
+              className="w-full h-auto rounded-sm shadow-md object-cover aspect-[4/5]"
+              loading="eager"
+            />
+          </div>
+        </section>
+
+        {/* 2. STATS BAR */}
+        <section className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 border-y border-gray-200 py-8 sm:py-10">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <div className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
+                {s.figure}
+              </div>
+              <div className="mt-1 text-xs sm:text-sm text-gray-600">{s.label}</div>
+            </div>
+          ))}
+        </section>
+
+        {/* 3. FEATURED VIDEO */}
+        <section className="py-12 sm:py-16">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-6 sm:mb-8">
+            Watch Bash Perform
+          </h2>
+          <div className="relative w-full aspect-video rounded-sm overflow-hidden shadow-md bg-black">
+            <iframe
+              className="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/oOAr2zejFxk"
+              title="Watch Bash Perform"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+          <a
+            href="https://www.youtube.com/watch?v=oOAr2zejFxk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block text-xs sm:text-sm text-gray-500 hover:text-gray-700 transition-colors"
+          >
+            Watch on YouTube ↗
+          </a>
+        </section>
       </div>
+
+      {/* 4. FILMSTRIP GALLERY */}
+      <section className="pb-16">
+        {seriesCards.length > 0 && <FilmstripGallery images={seriesCards} />}
+      </section>
     </Layout>
   );
 }
