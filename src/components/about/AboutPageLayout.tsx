@@ -196,6 +196,7 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
           </div>
         </section>
       </div>
+      <PressKitModal open={pressOpen} onClose={() => setPressOpen(false)} />
     </div>
   );
 }
