@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { usePortfolio } from "@/context/PortfolioContext";
@@ -5,6 +6,7 @@ import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
 import { GallerySkeleton } from "@/components/gallery/GallerySkeleton";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
+import { PressKitModal } from "@/components/press/PressKitModal";
 import type { GalleryImage } from "@/types/gallery";
 
 const STATS = [
@@ -16,6 +18,7 @@ const STATS = [
 
 export default function Home() {
   const { series, photographer, loading, error } = usePortfolio();
+  const [pressOpen, setPressOpen] = useState(false);
 
   if (loading) {
     return (
@@ -80,7 +83,7 @@ export default function Home() {
               <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90">
                 <Link to="/commissions">Book Bash</Link>
               </Button>
-              <Button size="lg" variant="outline">
+              <Button size="lg" variant="outline" onClick={() => setPressOpen(true)}>
                 Press Kit
               </Button>
             </div>
@@ -137,6 +140,8 @@ export default function Home() {
       <section className="pb-16">
         {seriesCards.length > 0 && <FilmstripGallery images={seriesCards} />}
       </section>
+
+      <PressKitModal open={pressOpen} onClose={() => setPressOpen(false)} />
     </Layout>
   );
 }

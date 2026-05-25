@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { PhotographerProfile } from '@/types/photographer';
-import { Mail, Phone, Twitter, Instagram } from 'lucide-react';
+import { Mail, Phone, Twitter, Instagram, FileText } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { PressKitModal } from '@/components/press/PressKitModal';
 
 interface AboutPageLayoutProps {
   photographer: PhotographerProfile;
@@ -38,6 +41,7 @@ const sectionHeading =
   "text-xl sm:text-2xl lg:text-[1.875rem] leading-tight font-serif font-bold text-foreground mb-4 sm:mb-6";
 
 export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
+  const [pressOpen, setPressOpen] = useState(false);
   return (
     <div className="py-8 sm:py-12">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
@@ -54,6 +58,14 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
                   {photographer.subTagline}, England
                 </p>
               )}
+              <Button
+                variant="outline"
+                className="mt-5"
+                onClick={() => setPressOpen(true)}
+              >
+                <FileText className="mr-2 h-4 w-4" />
+                Press Kit
+              </Button>
             </section>
 
             <section>
@@ -184,6 +196,7 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
           </div>
         </section>
       </div>
+      <PressKitModal open={pressOpen} onClose={() => setPressOpen(false)} />
     </div>
   );
 }
