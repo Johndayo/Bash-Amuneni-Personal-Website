@@ -16,6 +16,7 @@ const OnPage = lazy(() => import("./pages/OnPage"));
 const Workshops = lazy(() => import("./pages/Workshops"));
 const Commissions = lazy(() => import("./pages/Commissions"));
 const EmbedCard = lazy(() => import("./pages/EmbedCard"));
+const PressKit = lazy(() => import("./pages/PressKit"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -44,6 +45,7 @@ const App = () => (
               <Route path="/commissions" element={<Commissions />} />
               <Route path="/about" element={<About />} />
               <Route path="/embed" element={<EmbedCard />} />
+              <Route path="/press-kit" element={<PressKit />} />
               <Route path="/series/:slug" element={<SeriesPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
