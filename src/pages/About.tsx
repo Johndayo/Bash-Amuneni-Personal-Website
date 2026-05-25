@@ -11,13 +11,12 @@ export default function About() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: photographer.name,
-    jobTitle: 'Professional Portrait Photographer',
-    description: photographer.tagline,
+    jobTitle: photographer.tagline,
+    description: photographer.bio,
     email: photographer.contact.email,
     telephone: photographer.contact.phone,
     url: window.location.origin,
-    image: photographer.portraitImage.src,
-    knowsAbout: ['Portrait Photography', 'Documentary Photography', 'Editorial Photography'],
+    image: photographer.portrait,
   } : undefined;
 
   // Set page title
@@ -62,7 +61,7 @@ export default function About() {
       <SEO
         title={`About ${photographer.name} - Portrait Photographer`}
         description={photographer.tagline}
-        image={photographer.portraitImage.src}
+        image={photographer.portrait}
         type="profile"
         structuredData={structuredData}
       />
