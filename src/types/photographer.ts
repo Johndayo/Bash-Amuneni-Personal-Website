@@ -1,28 +1,22 @@
-export interface BiographyContent {
-  philosophy: string;
-  background: string;
-  experience: string;
-  currentFocus: string;
-}
-
 export interface ContactInfo {
   email: string;
   phone: string;
+  twitter?: string;
+  instagram?: string;
 }
 
-export interface ClientCategory {
-  category: string;
-  clients: string[];
+export interface StatItem {
+  figure: string;
+  label: string;
 }
 
 export interface PhotographerProfile {
   name: string;
   tagline: string;
-  biography: BiographyContent;
+  subTagline?: string;
+  bio: string;
+  statement?: string;
   contact: ContactInfo;
-  clients: ClientCategory[];
-  portraitImage: {
-    src: string;
-    alt: string;
-  };
+  stats?: StatItem[];
+  portrait: string;
 }
