@@ -1,148 +1,132 @@
-# Portrait Photographer Portfolio
+# Bash Amuneni — Personal Website
 
-A professional, performance-optimized portfolio website for portrait photographers. Built with React, TypeScript, and Tailwind CSS, featuring a custom filmstrip gallery with keyboard navigation, lazy loading, and comprehensive accessibility support.
+The official personal website of **Bash Amuneni** — poet, performer, literary facilitator, audiobook narrator and cultural producer. 2025 Poet-in-Residence at Portsmouth Football Club, General Manager of Abuja Literary Society, Nigeria's Ambassador to the World Poetry Slam Organisation and the African Cup of Slam Poetry, and Co-Founder of Abuja International Poetry Festival.
+
+Built as a performance-optimized, editorial portfolio with a custom expand-on-hover gallery, dedicated series pages, a press kit, and full accessibility support.
+
+## ✨ Site Sections
+
+- **Home** — Signature filmstrip / expand-on-hover gallery (desktop) and vertical card list (mobile) of hero imagery.
+- **About** — Biography, artist statement, international presence with dynamic country flags, stats, and secondary portraits (stage & cultural).
+- **On Stage** — Performance poetry photography series.
+- **On Page** — Editorial, publication, and literary work series.
+- **Workshops** — Teaching, facilitation, and youth mentorship series.
+- **Commissions** — Direct contact and commissioning information with social links (Instagram, X, LinkedIn).
+- **Press Kit** — Downloadable PDF press kit, embeddable sharing card, and accessible modal with tabbed sections.
+- **Embed Card** — Standalone shareable card for press and partner sites.
 
 ## 🚀 Features
 
-### Core Gallery Experience
-- **Filmstrip Gallery** - Horizontal scrolling gallery with click-to-center interaction
-- **Keyboard Navigation** - Arrow keys (left/right), Home, End keys for navigation
-- **Auto-Advance** - Optional slideshow mode with pause on hover/focus (4.5 second intervals)
-- **Touch-Optimized** - Native touch scrolling with momentum on mobile devices
-- **IntersectionObserver** - Automatic active image detection during manual scrolling
+### Gallery Experience
+- **Desktop:** Expand-on-hover gallery with fixed sizes, click-to-center lightbox, keyboard navigation (arrows, Home, End), optional auto-advance, and IntersectionObserver-based active detection.
+- **Mobile:** Vertical card list with full-width images — no carousel.
+- **Two-tiered metadata** display in gallery vs. lightbox.
 
-### Performance Optimization
-- **Lazy Loading** - Eager loading for first 3 images, lazy loading for others with IntersectionObserver
-- **Responsive Images** - srcSet with multiple sizes (800w, 1200w, 1600w)
-- **Code Splitting** - Route-based lazy loading with React.lazy() and Suspense
-- **Hardware Acceleration** - CSS transforms for smooth 60fps scrolling
-- **Loading Skeletons** - Animated placeholders during image load
-- **Preconnect** - DNS prefetching for image CDN
+### Performance
+- Eager loading for the first 3 images, lazy loading for the rest.
+- Responsive `srcSet` (800w / 1200w / 1600w).
+- Route-based code splitting via `React.lazy` + `Suspense`.
+- Hardware-accelerated CSS transforms for 60fps scrolling.
+- Loading skeletons and CDN preconnect.
 
-### Accessibility (WCAG 2.1 AA Compliant)
-- **Screen Reader Support** - ARIA labels, live regions, semantic HTML
-- **Keyboard-Only Navigation** - Full functionality without mouse
-- **Focus Management** - Visible focus indicators on all interactive elements
-- **Touch Targets** - Minimum 44×44px for all buttons
-- **Reduced Motion** - Respects prefers-reduced-motion media query
-- **Color Contrast** - 4.5:1 minimum for text, 7:1 for captions
+### Accessibility (WCAG 2.1 AA)
+- Full keyboard-only operation, visible focus rings, 44×44px touch targets.
+- ARIA tab semantics with arrow-key navigation in the Press Kit modal.
+- Focus trapping and initial focus management in modals.
+- Screen-reader friendly landmarks, live regions, and semantic HTML.
+- Respects `prefers-reduced-motion`.
 
-### SEO Optimization
-- **Meta Tags** - Unique title and description per page
-- **Open Graph** - Social media sharing optimization
-- **Twitter Cards** - Rich previews on Twitter
-- **Structured Data** - JSON-LD schemas for Person, ImageGallery, ImageObject
-- **Sitemap.xml** - Complete site structure for search engines
-- **Robots.txt** - Search engine crawling instructions
-- **Semantic HTML** - Proper use of header, nav, main, article, figure tags
+### SEO
+- Per-page `<title>` (<60 chars) and meta description (<160 chars).
+- Open Graph + Twitter Card tags.
+- JSON-LD structured data (Person, ImageGallery, ImageObject).
+- `sitemap.xml`, `robots.txt`, canonical URLs, semantic HTML, alt text everywhere.
 
 ### Design System
-- **Clean Editorial Aesthetic** - Pure white background, true black text
-- **Typography** - Playfair Display (serif) + Inter (sans-serif)
-- **Responsive Layout** - Mobile-first design with clamp() functions
-- **Gray Scale Hierarchy** - 7 shades for visual depth
-- **Design Tokens** - CSS custom properties for consistency
+- Clean editorial aesthetic — pure white background, true black text.
+- Typography: Playfair Display (serif) + Inter (sans-serif).
+- HSL design tokens in `index.css` and `tailwind.config.ts` (no raw color classes in components).
+- Header: name + contact on top row, navigation below (contact moves to footer on mobile).
+
+## 🛠 Tech Stack
+
+- **React 18** + **TypeScript 5**
+- **Vite 5**
+- **Tailwind CSS** with semantic tokens
+- **React Router v6**
+- **shadcn/ui** + **Lucide React** icons
 
 ## 📁 Project Structure
 
 ```
 src/
 ├── components/
-│   ├── gallery/          # Gallery components
-│   ├── layout/           # Navigation, footer, layout wrapper
-│   ├── about/            # About page layout
-│   └── seo/              # SEO meta tags component
-├── pages/                # Route pages
-├── context/              # React context for global state
-├── hooks/                # Custom React hooks
-├── types/                # TypeScript interfaces
-└── data/                 # JSON data files
+│   ├── about/        # About page layout
+│   ├── gallery/      # Filmstrip, expand-on-hover, lightbox
+│   ├── layout/       # Header, footer, layout wrapper
+│   ├── press/        # Press kit modal
+│   └── seo/          # SEO meta component
+├── pages/            # Home, About, OnStage, OnPage, Workshops,
+│                     # Commissions, PressKit, EmbedCard, SeriesPage
+├── context/          # Portfolio context
+├── hooks/            # useGallery, useAutoAdvance, useKeyboardNavigation
+├── types/            # TypeScript interfaces
+└── styles/           # Lightbox styles
+
+public/
+├── data/
+│   ├── photographer.json         # Bash's profile, contact, stats, portrait
+│   └── series/                   # on-stage, on-page, workshops JSON
+└── images/                       # bash-portrait, bash-kente, bash-stage
 ```
 
-## 🛠 Development
-
-### Prerequisites
-- Node.js & npm ([install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating))
-
-### Getting Started
+## 🧑‍💻 Development
 
 ```bash
-# Clone the repository
-git clone <YOUR_GIT_URL>
-cd <YOUR_PROJECT_NAME>
-
-# Install dependencies
+# Install
 npm install
 
-# Start development server
+# Dev server
 npm run dev
 
-# Build for production
+# Production build
 npm run build
 
-# Preview production build
+# Preview build
 npm run preview
 ```
 
-### Technologies Used
-- **React 18** with TypeScript
-- **Vite** for fast builds
-- **Tailwind CSS v4** for styling
-- **React Router v6** for routing
-- **Lucide React** for icons
-
 ## 📝 Content Management
 
-### Adding a New Series
+### Profile
+Edit `public/data/photographer.json` — name, tagline, bio, statement, stats, contact (email, phone, X, Instagram, LinkedIn), and portrait path.
 
-1. Create JSON file in `public/data/series/[series-name].json`
-2. Add route in `App.tsx`
-3. Add navigation link in `HeaderNavigation.tsx`
+### Personal Images
+Drop into `public/images/`:
+- `bash-portrait.jpg` — primary portrait (used across Home, About, Press Kit, embed card)
+- `bash-stage.jpg` — live performance
+- `bash-kente.jpg` — cultural portrait
 
-### Updating Photographer Profile
+### Adding a Series
+1. Add a JSON file in `public/data/series/[series-name].json`.
+2. Register the route in `src/App.tsx`.
+3. Add a nav link in `src/components/layout/HeaderNavigation.tsx`.
 
-Edit `public/data/photographer.json`:
-- Name, tagline, biography
-- Client lists
-- Contact information
-- Portrait image URL
+## 🔗 Contact & Social
 
-## 🎯 Performance Targets
-
-- **LCP**: <2.5s
-- **FID**: <100ms
-- **CLS**: <0.1
-- **Lighthouse**: 90+ all categories
+- Email: basiruamuneni@gmail.com
+- Instagram: [@bashamuneni](https://www.instagram.com/bashamuneni/)
+- X: [@Bash_Amuneni](https://x.com/Bash_Amuneni)
+- LinkedIn: [bash-amuneni](https://www.linkedin.com/in/bash-amuneni/)
 
 ## 🚀 Deployment
 
-### Via Lovable
-Simply open [Lovable](https://lovable.dev/projects/6fd12b81-631e-49d3-83b3-86e8b3fab3ae) and click Share → Publish
+Built on [Lovable](https://lovable.dev). Publish via **Share → Publish**, or deploy the `dist/` build to any static host (Vercel, Netlify, Cloudflare Pages, S3, etc.).
 
-### Manual Deployment
-Build files in `dist/` can be deployed to Vercel, Netlify, AWS S3, or any static host.
-
-**Before deploying:**
-- Update `public/sitemap.xml` with your domain
-- Update `public/robots.txt` with your domain
-- Replace placeholder images with actual photography
-- Update photographer name and branding throughout
-
-## 🌐 Custom Domain
-
-Navigate to Project > Settings > Domains in Lovable and click Connect Domain.
-
-[Learn more about custom domains](https://docs.lovable.dev/features/custom-domain#custom-domain)
-
-## 📊 Browser Support
-
-- Chrome/Edge - Latest 2 versions
-- Firefox - Latest 2 versions
-- Safari (desktop + iOS) - Latest 2 versions
-- Samsung Internet - Latest version
+Before deploying:
+- Update `public/sitemap.xml` and `public/robots.txt` with your final domain.
+- Verify Open Graph image URLs are absolute.
 
 ---
 
-**Project URL**: https://lovable.dev/projects/6fd12b81-631e-49d3-83b3-86e8b3fab3ae
-
-Built with [Lovable](https://lovable.dev) ❤️
+© Bash Amuneni. Built with [Lovable](https://lovable.dev).
