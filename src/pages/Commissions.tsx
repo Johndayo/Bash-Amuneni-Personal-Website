@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, Twitter, Instagram, Download, ArrowRight } from "lucide-react";
+import { Mail, Phone, Twitter, Instagram, Linkedin, Download, ArrowRight } from "lucide-react";
 
 // TODO: replace with the live Google Form URL when available
 const GOOGLE_FORM_URL = "https://forms.google.com/your-form-id";
