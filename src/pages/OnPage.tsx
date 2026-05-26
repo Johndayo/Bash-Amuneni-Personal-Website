@@ -83,21 +83,22 @@ export default function OnPage() {
         {/* 3. PORTSMOUTH FC POEM PDF */}
         <section className="py-12 sm:py-16 border-t border-gray-200">
           <h2 className={heading}>Pompey Forever — Portsmouth FC Poem</h2>
-          <div className="mt-6 sm:mt-8 border border-gray-200 rounded-sm overflow-hidden bg-gray-50">
-            <iframe
-              src={PDF_URL}
-              title="Pompey Forever — Portsmouth FC Poem"
-              className="w-full block"
-              style={{ height: "600px" }}
-            />
-          </div>
           <a
             href={PDF_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={ytSmallLink}
+            className="mt-6 sm:mt-8 group block border border-gray-200 rounded-sm p-6 sm:p-8 bg-white hover:shadow-sm hover:border-gray-300 transition-all max-w-2xl"
           >
-            Open full document ↗
+            <p className="text-xs uppercase tracking-wider text-gray-500">PDF Document</p>
+            <h3 className="mt-2 font-serif text-xl sm:text-2xl font-bold text-foreground group-hover:opacity-80">
+              Pompey Forever
+            </h3>
+            <p className="mt-1 text-sm text-gray-600">
+              Commissioned poem for Portsmouth Football Club
+            </p>
+            <span className="mt-4 inline-block text-sm text-foreground underline underline-offset-4">
+              Open document ↗
+            </span>
           </a>
         </section>
 
