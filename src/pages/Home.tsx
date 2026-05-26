@@ -58,7 +58,7 @@ export default function Home() {
   }));
 
   return (
-    <Layout>
+    <Layout fullPage>
       <SEO
         title={`${photographer.name} — ${photographer.tagline}`}
         description={photographer.bio}
