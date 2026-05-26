@@ -111,39 +111,70 @@ export function PressKitModal({ open, onClose }: PressKitModalProps) {
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-[640px] max-h-[90vh] overflow-y-auto bg-white rounded-md shadow-2xl">
+      <div
+        ref={dialogRef}
+        className="relative w-full max-w-[640px] max-h-[90vh] overflow-y-auto bg-white rounded-md shadow-2xl"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 sticky top-0 bg-white z-10">
           <h2 id="press-kit-title" className="font-serif text-lg sm:text-xl font-bold text-foreground">
             Press Kit
           </h2>
           <button
+            ref={closeBtnRef}
             onClick={onClose}
-            className="p-1.5 -m-1.5 rounded-sm hover:bg-gray-100 transition-colors"
-            aria-label="Close"
+            className="p-1.5 -m-1.5 rounded-sm hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+            aria-label="Close press kit"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-200 px-5 sm:px-6">
-          {(["download", "embed"] as Tab[]).map((t) => (
-            <button
-              key={t}
-              onClick={() => setTab(t)}
-              className={`px-4 py-3 text-sm font-medium capitalize transition-colors border-b-2 -mb-px ${
-                tab === t
-                  ? "border-foreground text-foreground"
-                  : "border-transparent text-gray-500 hover:text-gray-700"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
+        <div
+          role="tablist"
+          aria-label="Press kit sections"
+          className="flex border-b border-gray-200 px-5 sm:px-6"
+        >
+          {(["download", "embed"] as Tab[]).map((t) => {
+            const selected = tab === t;
+            return (
+              <button
+                key={t}
+                role="tab"
+                id={tabId(t)}
+                aria-selected={selected}
+                aria-controls={panelId(t)}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setTab(t)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    const next: Tab = t === "download" ? "embed" : "download";
+                    setTab(next);
+                    requestAnimationFrame(() => {
+                      document.getElementById(tabId(next))?.focus();
+                    });
+                  }
+                }}
+                className={`px-4 py-3 text-sm font-medium capitalize transition-colors border-b-2 -mb-px focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground ${
+                  selected
+                    ? "border-foreground text-foreground"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+                }`}
+              >
+                {t}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div
+          className="p-5 sm:p-6"
+          role="tabpanel"
+          id={panelId(tab)}
+          aria-labelledby={tabId(tab)}
+        >
           {tab === "download" ? (
             <div className="space-y-5">
               {/* Preview card */}
