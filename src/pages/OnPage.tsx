@@ -39,7 +39,7 @@ const ytSmallLink =
 
 export default function OnPage() {
   return (
-    <Layout>
+    <Layout fullPage>
       <SEO
         title="On Page — Bash Amuneni"
         description="Published poems, commissioned works, audio features and press."

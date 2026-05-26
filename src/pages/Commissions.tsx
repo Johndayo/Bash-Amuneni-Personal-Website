@@ -55,7 +55,7 @@ const heading =
 
 export default function Commissions() {
   return (
-    <Layout>
+    <Layout fullPage>
       <SEO
         title="Available for — Bash Amuneni"
         description="Bash Amuneni is available for artistic, educational, cultural and institutional engagements."

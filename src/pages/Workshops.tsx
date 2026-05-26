@@ -42,7 +42,7 @@ const heading =
 
 export default function Workshops() {
   return (
-    <Layout>
+    <Layout fullPage>
       <SEO
         title="Workshops & Facilitation — Bash Amuneni"
         description="Creative writing workshops, poetry slam coaching, and performance training."
