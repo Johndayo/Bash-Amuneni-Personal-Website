@@ -30,7 +30,7 @@ export default function EmbedCard() {
               Bash Amuneni
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-gray-600">
-              Poet · Performer · Literary Facilitator
+              Poet · Performer · Cultural Producer
             </p>
             <p className="mt-1 text-[11px] sm:text-xs text-gray-500 italic">
               2025 Poet-in-Residence, Portsmouth Football Club

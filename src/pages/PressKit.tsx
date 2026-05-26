@@ -60,7 +60,7 @@ export default function PressKit() {
               Bash Amuneni
             </div>
             <div className="text-xs sm:text-sm text-gray-600">
-              Poet · Performer · Literary Facilitator
+              Poet · Performer · Cultural Producer
             </div>
           </div>
         </section>

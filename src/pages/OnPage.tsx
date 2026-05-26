@@ -127,7 +127,7 @@ export default function OnPage() {
 
         {/* 5. AUDIO & MEDIA */}
         <section className="py-12 sm:py-16 border-t border-gray-200">
-          <h2 className={heading}>Listen</h2>
+          <h2 className={heading}>Audio & Recordings</h2>
           <div className="mt-6 sm:mt-8 space-y-10 sm:space-y-12">
             {VIDEOS.map((v) => (
               <div key={v.embed}>

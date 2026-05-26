@@ -11,7 +11,7 @@ const AREAS: string[] = [
   "Literary Mentorship",
   "Voice & Expression",
   "Poetry Curriculum Design",
-  "Stage Confidence",
+  "Stage Presence",
   "Spoken Word Delivery",
 ];
 
@@ -56,8 +56,7 @@ export default function Workshops() {
             Workshops & Facilitation
           </h1>
           <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 max-w-2xl">
-            Beyond the stage, Bash Amuneni develops young poets and strengthens spoken word culture
-            through creative writing workshops, poetry slam coaching, and performance training.
+            Beyond the stage, Bash Amuneni trains the next generation of poets — in voice, craft and the discipline of performance.
           </p>
         </section>
 

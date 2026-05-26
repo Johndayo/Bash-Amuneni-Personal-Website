@@ -9,13 +9,13 @@ interface AboutPageLayoutProps {
 }
 
 const HIGHLIGHTS: { title: string; body: string }[] = [
-  { title: "10+ Years", body: "Writing, teaching, and performing poetry across local and international platforms" },
+  { title: "10+ Years", body: "A decade of writing, teaching and performing across African, European and global stages" },
   { title: "Poet-in-Residence", body: "2025, Portsmouth Football Club, England" },
   { title: "Published Author", body: "\"There Is a Lunatic in Every Town\", Sevhage Publisher, 2017" },
   { title: "500+ Young Poets Trained", body: "Through workshops, performance classes and school programmes" },
   { title: "Literary Leadership", body: "General Manager, Abuja Literary Society · Co-Founder, Abuja International Poetry Festival" },
   { title: "Global Poetry Representation", body: "Nigeria's Ambassador to WPSO and African Cup of Slam Poetry" },
-  { title: "Creative Consulting", body: "Freelance creative consultant to WIPO Nigeria Office" },
+  { title: "Creative Consulting", body: "Creative consultant to the WIPO Nigeria Office" },
   { title: "International Performer", body: "Featured across Nigeria, UK, Belgium, South Africa, Ghana, Brazil, Kenya" },
 ];
 
