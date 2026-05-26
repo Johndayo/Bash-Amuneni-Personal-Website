@@ -1,8 +1,12 @@
 import { useEffect } from 'react';
 
+const DEFAULT_TITLE = 'Bash Amuneni — Poet & Performer';
+const DEFAULT_DESCRIPTION =
+  'Poet, performer, and 2025 Poet-in-Residence at Portsmouth Football Club. Commissioned works, workshops, and readings across Africa, Europe and beyond.';
+
 interface SEOProps {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   image?: string;
   url?: string;
   type?: 'website' | 'article' | 'profile';
@@ -10,8 +14,8 @@ interface SEOProps {
 }
 
 export function SEO({
-  title,
-  description,
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
   image = '/placeholder.svg',
   url = window.location.href,
   type = 'website',
