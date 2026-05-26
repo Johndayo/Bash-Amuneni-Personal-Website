@@ -178,7 +178,7 @@ export default function Commissions() {
           {/* 6. PRESS KIT DOWNLOAD */}
           <div className="mt-8 sm:mt-10">
             <Button asChild variant="outline" size="default">
-              <a href={PROFILE_PDF_URL} target="_blank" rel="noopener noreferrer" download>
+              <a href={PROFILE_PDF_URL} target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-4 w-4" />
                 Download Profile (PDF)
               </a>
