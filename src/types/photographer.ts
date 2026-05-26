@@ -3,6 +3,7 @@ export interface ContactInfo {
   phone: string;
   twitter?: string;
   instagram?: string;
+  linkedin?: string;
 }
 
 export interface StatItem {
