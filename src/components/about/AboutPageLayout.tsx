@@ -131,9 +131,15 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
           <div className="mt-6 sm:mt-8 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-4 sm:gap-6">
             {COUNTRIES.map((c) => (
               <div key={c.name} className="flex flex-col items-center text-center gap-2">
-                <span className="text-4xl sm:text-5xl leading-none" aria-hidden>
-                  {c.flag}
-                </span>
+                <img
+                  src={`https://flagcdn.com/w80/${c.code}.png`}
+                  srcSet={`https://flagcdn.com/w160/${c.code}.png 2x`}
+                  width={48}
+                  height={36}
+                  alt={`${c.name} flag`}
+                  loading="lazy"
+                  className="w-12 h-9 sm:w-14 sm:h-10 object-cover rounded-sm shadow-sm"
+                />
                 <span className="text-xs sm:text-sm text-gray-700">{c.name}</span>
               </div>
             ))}
