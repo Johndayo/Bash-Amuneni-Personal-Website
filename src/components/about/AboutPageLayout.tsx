@@ -98,6 +98,32 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
           </section>
         )}
 
+        {/* 2b. SECONDARY PORTRAITS */}
+        <section className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <figure>
+            <img
+              src="/images/bash-stage.jpg"
+              alt="Bash Amuneni performing live on stage"
+              loading="lazy"
+              className="w-full h-auto aspect-[4/3] object-cover rounded-sm shadow-sm"
+            />
+            <figcaption className="mt-2 text-xs sm:text-sm text-gray-500 italic">
+              On stage — performance poetry
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/images/bash-kente.jpg"
+              alt="Bash Amuneni in traditional kente cloth"
+              loading="lazy"
+              className="w-full h-auto aspect-[4/3] object-cover rounded-sm shadow-sm"
+            />
+            <figcaption className="mt-2 text-xs sm:text-sm text-gray-500 italic">
+              Cultural portrait — kente
+            </figcaption>
+          </figure>
+        </section>
+
         {/* 3. CAREER HIGHLIGHTS */}
         <section className="mt-16 sm:mt-20">
           <h2 className={sectionHeading}>Career Highlights</h2>
