@@ -22,7 +22,7 @@ export default function Home() {
 
   if (loading) {
     return (
-      <Layout>
+      <Layout fullPage>
         <SEO title="Loading..." description="Loading site" />
         <div className="h-full flex items-center justify-center">
           <GallerySkeleton />
@@ -33,7 +33,7 @@ export default function Home() {
 
   if (error || !photographer) {
     return (
-      <Layout>
+      <Layout fullPage>
         <SEO title="Error" description="Error loading site" />
         <div className="flex items-center justify-center h-full px-4 text-center">
           <p className="text-destructive">{error || "Could not load site"}</p>
