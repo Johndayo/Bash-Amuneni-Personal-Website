@@ -146,22 +146,31 @@ export default function Commissions() {
             </a>
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://twitter.com/Bash_Amuneni"
+                href="https://x.com/Bash_Amuneni"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Twitter / X"
+                aria-label="X (formerly Twitter)"
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-foreground transition-colors"
               >
                 <Twitter className="w-4 h-4" />
               </a>
               <a
-                href="https://instagram.com/bashamuneni"
+                href="https://www.instagram.com/bashamuneni/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-foreground transition-colors"
               >
                 <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/bash-amuneni/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-foreground transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
               </a>
             </div>
           </div>
