@@ -17,6 +17,11 @@ export function PressKitModal({ open, onClose }: PressKitModalProps) {
   const [tab, setTab] = useState<Tab>("download");
   const [kit, setKit] = useState<Kit>("full");
   const [copied, setCopied] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const tabsId = useId();
+  const tabId = (t: Tab) => `${tabsId}-tab-${t}`;
+  const panelId = (t: Tab) => `${tabsId}-panel-${t}`;
 
   const PRODUCTION_ORIGIN = "https://bashamuneni.com";
   const runtimeOrigin =
