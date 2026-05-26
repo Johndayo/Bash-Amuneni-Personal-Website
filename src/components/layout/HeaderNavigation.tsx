@@ -113,14 +113,14 @@ export function HeaderNavigation() {
           </nav>
         </div>
 
-        {/* Contact - desktop */}
-        <div className="hidden md:flex flex-col items-end gap-1 text-sm lg:text-[0.9375rem] text-muted-foreground">
-          <a href={`mailto:${photographer.contact.email}`} className="hover:text-foreground transition-colors py-1">
-            {isHome ? "" : "e: "}{photographer.contact.email}
-          </a>
-          <a href={`tel:${photographer.contact.phone}`} className="hover:text-foreground transition-colors py-1">
-            {isHome ? "" : "m: "}{photographer.contact.phone}
-          </a>
+        {/* Booking & Enquiries - desktop */}
+        <div className="hidden md:flex items-center">
+          <Link
+            to="/commissions"
+            className="inline-flex items-center px-4 py-2 rounded-md bg-foreground text-background text-sm lg:text-[1.0625rem] font-normal hover:bg-foreground/90 transition-colors"
+          >
+            Booking & Enquiries
+          </Link>
         </div>
       </div>
     </div>

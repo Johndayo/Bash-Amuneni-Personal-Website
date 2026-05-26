@@ -11,7 +11,7 @@ export function Layout({ children, fullPage = false }: LayoutProps) {
   if (fullPage) {
     return (
       <div
-        className="grid w-screen min-h-screen items-start mt-[80px] sm:mt-[100px] lg:mt-[130px] layout-full-page"
+        className="grid w-screen min-h-screen items-start pt-3 sm:pt-4 layout-full-page"
         style={{
           gridTemplateRows: "1fr auto 0",
           overscrollBehavior: "contain",
@@ -77,7 +77,7 @@ export function Layout({ children, fullPage = false }: LayoutProps) {
       `}</style>
       {/* Centered container for header + gallery */}
       <div
-        className="flex flex-col gap-6 sm:gap-8 lg:gap-[50px] pointer-events-auto pt-[80px] sm:pt-[100px] md:pt-0"
+        className="flex flex-col gap-6 sm:gap-8 lg:gap-[50px] pointer-events-auto pt-3 sm:pt-4 md:pt-0"
         style={{
           gridColumn: "content-start / content-end",
           gridRow: "2",
