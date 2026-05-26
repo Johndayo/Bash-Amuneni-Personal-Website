@@ -7,7 +7,15 @@ import { GallerySkeleton } from "@/components/gallery/GallerySkeleton";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
 import { PressKitModal } from "@/components/press/PressKitModal";
+import { Mail, Phone, Twitter, Instagram, ArrowRight } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
+
+const CONTACTS = [
+  { icon: Mail, label: "basiruamuneni@gmail.com", href: "mailto:basiruamuneni@gmail.com", external: false },
+  { icon: Phone, label: "+44 7721 523500", href: "tel:+447721523500", external: false },
+  { icon: Twitter, label: "@Bash_Amuneni", href: "https://twitter.com/Bash_Amuneni", external: true },
+  { icon: Instagram, label: "@bashamuneni", href: "https://instagram.com/bashamuneni", external: true },
+];
 
 const STATS = [
   { figure: "10+", label: "Years performing & teaching" },
