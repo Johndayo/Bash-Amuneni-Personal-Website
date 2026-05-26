@@ -5,6 +5,7 @@ import { usePortfolio } from "@/context/PortfolioContext";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const NAV_LINKS = [
+  { to: "/", label: "Home" },
   { to: "/on-stage", label: "On Stage" },
   { to: "/on-page", label: "On Page" },
   { to: "/workshops", label: "Workshops" },
