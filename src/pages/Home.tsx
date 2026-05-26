@@ -81,7 +81,7 @@ export default function Home() {
             )}
             <div className="flex flex-wrap gap-3 pt-2">
               <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90">
-                <Link to="/commissions">Book Bash</Link>
+                <Link to="/commissions">Booking & Enquiries</Link>
               </Button>
               <Button size="lg" variant="outline" onClick={() => setPressOpen(true)}>
                 Press Kit
@@ -113,7 +113,7 @@ export default function Home() {
         {/* 3. FEATURED VIDEO */}
         <section className="py-12 sm:py-16">
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-6 sm:mb-8">
-            Watch Bash Perform
+            In Performance
           </h2>
           <div className="relative w-full aspect-video rounded-sm overflow-hidden shadow-md bg-black">
             <iframe

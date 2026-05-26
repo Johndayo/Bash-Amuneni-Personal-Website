@@ -63,7 +63,7 @@ export default function OnStage() {
             On Stage
           </h1>
           <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 max-w-2xl">
-            Performances, commissions, and readings across four continents — 2015 to present.
+            A decade of performance — from inaugurations and parliamentary chambers to international festivals and football terraces. 2015 to present.
           </p>
         </section>
       </div>
@@ -76,7 +76,7 @@ export default function OnStage() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
         {/* 3. FEATURED VIDEO */}
         <section className="py-12 sm:py-16 border-t border-gray-200">
-          <h2 className={heading}>Bash Live</h2>
+          <h2 className={heading}>Featured Performance</h2>
           <div className="relative w-full aspect-video rounded-sm overflow-hidden shadow-md bg-black mt-6 sm:mt-8">
             <iframe
               className="absolute inset-0 w-full h-full"
@@ -91,7 +91,7 @@ export default function OnStage() {
             Don't Ask Me Why — AbujaNSW5
           </h3>
           <p className="mt-2 text-sm sm:text-base text-gray-700 max-w-2xl">
-            An original spoken-word piece reflecting on childhood, Nigeria, and hope for the future.
+            A spoken-word meditation on childhood, Nigeria, and the inheritance of hope.
           </p>
           <a
             href="https://www.youtube.com/watch?v=D0TyU9_qZWM"

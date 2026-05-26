@@ -66,11 +66,11 @@ export default function Commissions() {
         {/* 1. HEADER */}
         <section className="py-10 sm:py-16">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-            Available for
+            Commissions & Engagements
           </h1>
           <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 max-w-2xl">
-            Bash Amuneni is available for artistic, educational, cultural and institutional
-            engagements.
+            Bash Amuneni accepts commissions, performances and residencies from cultural
+            institutions, festivals, universities and civic bodies.
           </p>
         </section>
 
@@ -121,7 +121,7 @@ export default function Commissions() {
             className="mt-6 bg-foreground text-background hover:bg-foreground/90 px-8 py-6 text-base sm:text-lg"
           >
             <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer">
-              Send Enquiry <ArrowRight className="ml-2 h-5 w-5" />
+              Start a Conversation <ArrowRight className="ml-2 h-5 w-5" />
             </a>
           </Button>
         </section>

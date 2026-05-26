@@ -187,7 +187,7 @@ export function PressKitModal({ open, onClose }: PressKitModalProps) {
                 <div className="min-w-0">
                   <div className="font-serif font-bold text-foreground">Bash Amuneni</div>
                   <div className="text-xs text-gray-600 truncate">
-                    Poet · Performer · Literary Facilitator
+                    Poet · Performer · Cultural Producer
                   </div>
                 </div>
               </div>
