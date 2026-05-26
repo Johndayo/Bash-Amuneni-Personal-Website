@@ -23,6 +23,7 @@ export function HeaderNavigation() {
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
 
   const handleNavClick = () => setIsMenuOpen(false);
+  const isHome = location.pathname === "/";
 
   return (
     <div className="relative w-full">
@@ -73,13 +74,13 @@ export function HeaderNavigation() {
                           href={`mailto:${photographer.contact.email}`}
                           className="hover:text-foreground transition-colors"
                         >
-                          e: {photographer.contact.email}
+                          {isHome ? "" : "e: "}{photographer.contact.email}
                         </a>
                         <a
                           href={`tel:${photographer.contact.phone}`}
                           className="hover:text-foreground transition-colors"
                         >
-                          m: {photographer.contact.phone}
+                          {isHome ? "" : "m: "}{photographer.contact.phone}
                         </a>
                       </div>
                     </li>
@@ -113,10 +114,10 @@ export function HeaderNavigation() {
         {/* Contact - desktop */}
         <div className="hidden md:flex flex-col items-end gap-1 text-sm lg:text-[0.9375rem] text-muted-foreground">
           <a href={`mailto:${photographer.contact.email}`} className="hover:text-foreground transition-colors py-1">
-            e: {photographer.contact.email}
+            {isHome ? "" : "e: "}{photographer.contact.email}
           </a>
           <a href={`tel:${photographer.contact.phone}`} className="hover:text-foreground transition-colors py-1">
-            m: {photographer.contact.phone}
+            {isHome ? "" : "m: "}{photographer.contact.phone}
           </a>
         </div>
       </div>
