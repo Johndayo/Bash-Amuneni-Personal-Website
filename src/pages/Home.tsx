@@ -144,6 +144,42 @@ export default function Home() {
         </section>
       </div>
 
+      {/* LET'S CONNECT */}
+      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12 py-12 sm:py-16 border-t border-gray-200">
+        <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
+          Let's Connect
+        </h2>
+        <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-700 max-w-2xl">
+          For commissions, performances, workshops, or collaborations — Bash is one message away.
+        </p>
+
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
+          {CONTACTS.map(({ icon: Icon, label, href, external }) => (
+            <a
+              key={label}
+              href={href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="inline-flex items-center gap-3 px-4 py-3 rounded-sm border border-gray-200 bg-white text-sm sm:text-base text-gray-700 hover:text-foreground hover:border-gray-300 transition-colors"
+            >
+              <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
+              <span>{label}</span>
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-8 sm:mt-10">
+          <Button
+            asChild
+            size="lg"
+            className="w-full sm:w-auto bg-foreground text-background hover:bg-foreground/90"
+          >
+            <Link to="/commissions">
+              Start a Conversation <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
       {/* 4. FILMSTRIP GALLERY */}
       <section className="pb-16">
         {seriesCards.length > 0 && <FilmstripGallery images={seriesCards} />}
