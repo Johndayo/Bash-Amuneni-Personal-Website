@@ -199,6 +199,17 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
                 <Instagram className="w-4 h-4" /> Instagram
               </a>
             )}
+            {photographer.contact.linkedin && (
+              <a
+                href={photographer.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex items-center gap-2 px-4 py-2.5 border border-gray-200 rounded-sm text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" /> LinkedIn
+              </a>
+            )}
           </div>
         </section>
       </div>
