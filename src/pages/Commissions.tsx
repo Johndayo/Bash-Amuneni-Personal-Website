@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, Twitter, Instagram, Download, ArrowRight } from "lucide-react";
+import { Mail, Phone, Twitter, Instagram, Linkedin, Download, ArrowRight } from "lucide-react";
 
 // TODO: replace with the live Google Form URL when available
 const GOOGLE_FORM_URL = "https://forms.google.com/your-form-id";
@@ -146,16 +146,16 @@ export default function Commissions() {
             </a>
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://twitter.com/Bash_Amuneni"
+                href="https://x.com/Bash_Amuneni"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Twitter / X"
+                aria-label="X (formerly Twitter)"
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-foreground transition-colors"
               >
                 <Twitter className="w-4 h-4" />
               </a>
               <a
-                href="https://instagram.com/bashamuneni"
+                href="https://www.instagram.com/bashamuneni/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -163,13 +163,22 @@ export default function Commissions() {
               >
                 <Instagram className="w-4 h-4" />
               </a>
+              <a
+                href="https://www.linkedin.com/in/bash-amuneni/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-foreground transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
           {/* 6. PRESS KIT DOWNLOAD */}
           <div className="mt-8 sm:mt-10">
             <Button asChild variant="outline" size="default">
-              <a href={PROFILE_PDF_URL} target="_blank" rel="noopener noreferrer" download>
+              <a href={PROFILE_PDF_URL} target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-4 w-4" />
                 Download Profile (PDF)
               </a>
