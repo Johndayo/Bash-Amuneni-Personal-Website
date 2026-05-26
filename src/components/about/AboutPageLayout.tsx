@@ -19,14 +19,14 @@ const HIGHLIGHTS: { title: string; body: string }[] = [
   { title: "International Performer", body: "Featured across Nigeria, UK, Belgium, South Africa, Ghana, Brazil, Kenya" },
 ];
 
-const COUNTRIES: { flag: string; name: string }[] = [
-  { flag: "🇳🇬", name: "Nigeria" },
-  { flag: "🇬🇧", name: "United Kingdom" },
-  { flag: "🇿🇦", name: "South Africa" },
-  { flag: "🇬🇭", name: "Ghana" },
-  { flag: "🇧🇪", name: "Belgium" },
-  { flag: "🇧🇷", name: "Brazil" },
-  { flag: "🇰🇪", name: "Kenya" },
+const COUNTRIES: { code: string; name: string }[] = [
+  { code: "ng", name: "Nigeria" },
+  { code: "gb", name: "United Kingdom" },
+  { code: "za", name: "South Africa" },
+  { code: "gh", name: "Ghana" },
+  { code: "be", name: "Belgium" },
+  { code: "br", name: "Brazil" },
+  { code: "ke", name: "Kenya" },
 ];
 
 const AFFILIATIONS: string[] = [
