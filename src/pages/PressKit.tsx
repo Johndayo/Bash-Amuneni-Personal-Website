@@ -31,7 +31,7 @@ export default function PressKit() {
   };
 
   return (
-    <Layout>
+    <Layout fullPage>
       <SEO
         title="Press Kit · Bash Amuneni"
         description="Download Bash Amuneni's press kit, one-page bio, and embeddable profile card."

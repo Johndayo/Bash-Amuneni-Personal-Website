@@ -53,7 +53,7 @@ export default function SeriesPage() {
 
   if (loading) {
     return (
-      <Layout>
+      <Layout fullPage>
         <SEO title="Loading..." description="Loading series" />
         <div className="h-full flex items-center justify-center">
           <GallerySkeleton />
@@ -67,7 +67,7 @@ export default function SeriesPage() {
   }
 
   return (
-    <Layout>
+    <Layout fullPage>
       <SEO
         title={seoTitle}
         description={seoDescription}

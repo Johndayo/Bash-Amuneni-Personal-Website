@@ -49,7 +49,7 @@ const heading = "font-serif text-2xl sm:text-3xl lg:text-[2rem] leading-tight fo
 
 export default function OnStage() {
   return (
-    <Layout>
+    <Layout fullPage>
       <SEO
         title="On Stage — Bash Amuneni"
         description="Performances, commissions, and readings across four continents — 2015 to present."
