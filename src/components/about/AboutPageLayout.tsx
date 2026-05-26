@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { PhotographerProfile } from '@/types/photographer';
-import { Mail, Phone, Twitter, Instagram, FileText } from 'lucide-react';
+import { Mail, Phone, Twitter, Instagram, Linkedin, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PressKitModal } from '@/components/press/PressKitModal';
 
