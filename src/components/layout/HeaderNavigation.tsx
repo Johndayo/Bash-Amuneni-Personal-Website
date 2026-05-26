@@ -23,7 +23,7 @@ export function HeaderNavigation() {
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
 
   const handleNavClick = () => setIsMenuOpen(false);
-  const isHome = location.pathname === "/";
+  const isHome = location.pathname === "/" || location.pathname.startsWith("/about");
 
   return (
     <div className="relative w-full">
