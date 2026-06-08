@@ -27,6 +27,28 @@ export default function Home() {
   const { photographer, loading, error } = usePortfolio();
   const [pressOpen, setPressOpen] = useState(false);
 
+  if (loading) {
+    return (
+      <Layout fullPage>
+        <SEO title="Loading..." description="Loading site" />
+        <div className="h-full flex items-center justify-center">
+          <GallerySkeleton />
+        </div>
+      </Layout>
+    );
+  }
+
+  if (error || !photographer) {
+    return (
+      <Layout fullPage>
+        <SEO title="Error" description="Error loading site" />
+        <div className="flex items-center justify-center h-full px-4 text-center">
+          <p className="text-destructive">{error || "Could not load site"}</p>
+        </div>
+      </Layout>
+    );
+  }
+
   return (
     <Layout fullPage>
       <SEO
