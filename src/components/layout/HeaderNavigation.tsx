@@ -32,7 +32,7 @@ export function HeaderNavigation() {
       <div className="flex items-end justify-between mb-2">
         <div className="flex justify-between md:justify-start w-full md:w-fit md:flex-col gap-4">
           <Link to="/" className="flex-shrink-0">
-            <h1 className="font-sans text-2xl sm:text-[2.1rem] lg:text-[2.4rem] leading-tight font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity">
+            <h1 className="site-name hover:opacity-80 transition-opacity">
               {photographer.name}
             </h1>
           </Link>
@@ -60,11 +60,7 @@ export function HeaderNavigation() {
                         <Link
                           to={link.to}
                           onClick={handleNavClick}
-                          className={`text-lg transition-all duration-200 ${
-                            isActive(link.to)
-                              ? "font-semibold text-foreground"
-                              : "font-normal text-muted-foreground hover:text-gray-700"
-                          }`}
+                          className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
                         >
                           {link.label}
                         </Link>
@@ -99,11 +95,7 @@ export function HeaderNavigation() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className={`text-sm sm:text-base lg:text-[1.0625rem] leading-[1.375rem] transition-all duration-200 ${
-                      isActive(link.to)
-                        ? "font-semibold text-foreground"
-                        : "font-normal text-muted-foreground hover:text-gray-700"
-                    }`}
+                    className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
                   >
                     {link.label}
                   </Link>
