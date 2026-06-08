@@ -58,7 +58,7 @@ export default function OnStage() {
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
         {/* 1. HEADER */}
-        <section className="py-10 sm:py-16">
+        <section className="py-12 sm:py-20">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
             On Stage
           </h1>
@@ -69,13 +69,13 @@ export default function OnStage() {
       </div>
 
       {/* 2. GALLERY */}
-      <section className="pb-12 sm:pb-16">
+      <section className="pb-12 sm:pb-20">
         <FilmstripGallery images={PLACEHOLDER_IMAGES} />
       </section>
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
         {/* 3. FEATURED VIDEO */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Featured Performance</h2>
           <div className="relative w-full aspect-video rounded-sm overflow-hidden shadow-md bg-black mt-6 sm:mt-8">
             <iframe
@@ -104,7 +104,7 @@ export default function OnStage() {
         </section>
 
         {/* 4. PERFORMANCE TIMELINE */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Selected Performances</h2>
           <div className="mt-6 sm:mt-8 max-h-[520px] overflow-y-auto pr-2 sm:pr-4">
             <ol className="relative border-l border-gray-200 ml-3">
@@ -124,7 +124,7 @@ export default function OnStage() {
         </section>
 
         {/* 5. COMMISSIONED WORKS */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Commissioned Works</h2>
           <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {COMMISSIONS.map((c, i) => (

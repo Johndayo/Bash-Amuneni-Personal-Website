@@ -147,7 +147,7 @@ export default function Home() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
 
         {/* 2. STATS BAR */}
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 border-y border-gray-200 py-8 sm:py-10">
+        <section className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 section-divider border-b border-[#DDD5C8] py-8 sm:py-10">
           {STATS.map((s) => (
             <div key={s.label}>
               <div className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
@@ -159,7 +159,7 @@ export default function Home() {
         </section>
 
         {/* 3. FEATURED VIDEO */}
-        <section className="py-12 sm:py-16">
+        <section className="py-12 sm:py-20">
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-6 sm:mb-8">
             In Performance
           </h2>
@@ -185,7 +185,7 @@ export default function Home() {
       </div>
 
       {/* LET'S CONNECT */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12 py-12 sm:py-16 border-t border-gray-200">
+      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12 py-12 sm:py-20 section-divider">
         <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
           Let's Connect
         </h2>

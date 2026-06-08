@@ -48,7 +48,7 @@ export default function OnPage() {
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
         {/* 1. HEADER */}
-        <section className="py-10 sm:py-16">
+        <section className="py-12 sm:py-20">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
             On Page
           </h1>
@@ -58,7 +58,7 @@ export default function OnPage() {
         </section>
 
         {/* 2. PUBLISHED COLLECTION */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>There Is a Lunatic in Every Town</h2>
           <article className="mt-6 sm:mt-8 border border-gray-200 rounded-sm p-6 sm:p-10 bg-white max-w-3xl">
             <p className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
@@ -81,7 +81,7 @@ export default function OnPage() {
         </section>
 
         {/* 3. PORTSMOUTH FC POEM PDF */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Pompey Forever — Portsmouth FC Poem</h2>
           <a
             href={PDF_URL}
@@ -103,7 +103,7 @@ export default function OnPage() {
         </section>
 
         {/* 4. POEMS ONLINE */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Poems & Features</h2>
           <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {POEMS.map((p) => (
@@ -126,7 +126,7 @@ export default function OnPage() {
         </section>
 
         {/* 5. AUDIO & MEDIA */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Audio & Recordings</h2>
           <div className="mt-6 sm:mt-8 space-y-10 sm:space-y-12">
             {VIDEOS.map((v) => (
@@ -155,7 +155,7 @@ export default function OnPage() {
               </div>
             ))}
 
-            <div className="border-t border-gray-200 pt-8">
+            <div className="section-divider pt-8">
               <a
                 href={DDAY_URL}
                 target="_blank"

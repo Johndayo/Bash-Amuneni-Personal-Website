@@ -51,7 +51,7 @@ export default function Workshops() {
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
         {/* 1. HEADER */}
-        <section className="py-10 sm:py-16">
+        <section className="py-12 sm:py-20">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
             Workshops & Facilitation
           </h1>
@@ -61,7 +61,7 @@ export default function Workshops() {
         </section>
 
         {/* 2. STATS HIGHLIGHT */}
-        <section className="py-12 sm:py-16 border-t border-gray-200 text-center">
+        <section className="py-12 sm:py-20 section-divider text-center">
           <div className="font-serif text-7xl sm:text-8xl lg:text-[10rem] leading-none font-bold text-foreground tracking-tight">
             500+
           </div>
@@ -74,7 +74,7 @@ export default function Workshops() {
         </section>
 
         {/* 3. WORKSHOP AREAS */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Workshop Areas</h2>
           <ul className="mt-6 sm:mt-8 flex flex-wrap gap-2 sm:gap-3">
             {AREAS.map((a) => (
@@ -90,13 +90,13 @@ export default function Workshops() {
       </div>
 
       {/* 4. GALLERY */}
-      <section className="pb-12 sm:pb-16">
+      <section className="pb-12 sm:pb-20">
         <FilmstripGallery images={PLACEHOLDER_IMAGES} />
       </section>
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
         {/* 5. YOUTH DEVELOPMENT */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Raising Young Poets</h2>
           <p className="mt-6 sm:mt-8 text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed text-gray-700 max-w-3xl">
             Since 2017, Bash Amuneni has run a self-funded quarterly performance poetry class for
@@ -107,7 +107,7 @@ export default function Workshops() {
         </section>
 
         {/* 6. FACILITATION HISTORY */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Selected Facilitations</h2>
           <ol className="relative border-l border-gray-200 ml-3 mt-6 sm:mt-8">
             {FACILITATIONS.map((f, i) => (

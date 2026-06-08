@@ -64,7 +64,7 @@ export default function Commissions() {
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
         {/* 1. HEADER */}
-        <section className="py-10 sm:py-16">
+        <section className="py-12 sm:py-20">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
             Commissions & Engagements
           </h1>
@@ -75,7 +75,7 @@ export default function Commissions() {
         </section>
 
         {/* 2. SERVICES GRID */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {SERVICES.map((s) => (
               <article
@@ -92,7 +92,7 @@ export default function Commissions() {
         </section>
 
         {/* 3. INSTITUTIONS */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Institutions & Partners</h2>
           <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-4">
             {INSTITUTIONS.map((name) => (
@@ -109,7 +109,7 @@ export default function Commissions() {
         </section>
 
         {/* 4. BOOKING ENQUIRY */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Make an Enquiry</h2>
           <p className="mt-4 text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed text-gray-700 max-w-2xl">
             For performances, commissioned poetry, workshops, festival appearances, literary
@@ -127,7 +127,7 @@ export default function Commissions() {
         </section>
 
         {/* 5. DIRECT CONTACT */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Direct Contact</h2>
           <div className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
             <a
