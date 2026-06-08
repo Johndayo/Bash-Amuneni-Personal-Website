@@ -95,11 +95,7 @@ export function HeaderNavigation() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className={`text-sm sm:text-base lg:text-[1.0625rem] leading-[1.375rem] transition-all duration-200 ${
-                      isActive(link.to)
-                        ? "font-semibold text-foreground"
-                        : "font-normal text-muted-foreground hover:text-gray-700"
-                    }`}
+                    className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
                   >
                     {link.label}
                   </Link>
