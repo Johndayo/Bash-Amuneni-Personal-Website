@@ -75,37 +75,93 @@ export default function Home() {
         type="website"
       />
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-        {/* 1. HERO */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center py-10 sm:py-16 lg:py-20">
-          <div className="space-y-5 sm:space-y-6">
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] font-bold tracking-tight text-foreground">
+      {/* 1. FULL-BLEED HERO */}
+      <section
+        className="relative w-screen left-1/2 -translate-x-1/2 min-h-[90vh] flex items-center overflow-hidden"
+        style={{ marginTop: "-1.5rem" }}
+      >
+        <img
+          src="/images/bash-portrait.jpg"
+          alt={`Portrait of ${photographer.name}`}
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: "center top" }}
+          loading="eager"
+        />
+        {/* Mobile overlay */}
+        <div
+          className="absolute inset-0 sm:hidden"
+          style={{ background: "rgba(44,24,16,0.75)" }}
+        />
+        {/* Desktop gradient overlay */}
+        <div
+          className="absolute inset-0 hidden sm:block"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(44,24,16,0.82) 40%, rgba(44,24,16,0.1) 100%)",
+          }}
+        />
+
+        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
+          <div className="max-w-2xl text-center sm:text-left" style={{ color: "#FAF8F5" }}>
+            <p
+              className="text-xs sm:text-sm font-sans"
+              style={{
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                color: "#FAF8F5",
+              }}
+            >
+              Poet · Performer · Cultural Producer
+            </p>
+            <h1
+              className="mt-5 sm:mt-6 font-serif font-bold leading-[1.05]"
+              style={{
+                color: "#FAF8F5",
+                fontSize: "clamp(2.5rem, 8vw, 4.5rem)",
+                letterSpacing: "-0.01em",
+              }}
+            >
               {photographer.name}
             </h1>
-            <p className="text-lg sm:text-xl text-gray-700">{photographer.tagline}</p>
-            {photographer.subTagline && (
-              <p className="text-sm sm:text-base text-gray-500 italic">
-                {photographer.subTagline}, England
-              </p>
-            )}
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90">
+            <p
+              className="mt-4 sm:mt-5 italic"
+              style={{
+                fontFamily: "Georgia, serif",
+                color: "#FAF8F5",
+                fontSize: "clamp(1rem, 2vw, 1.25rem)",
+                lineHeight: 1.5,
+              }}
+            >
+              2025 Poet-in-Residence, Portsmouth Football Club
+            </p>
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center sm:justify-start">
+              <Button
+                asChild
+                size="lg"
+                style={{ backgroundColor: "#FAF8F5", color: "#2C1810" }}
+                className="hover:opacity-90"
+              >
                 <Link to="/commissions">Booking & Enquiries</Link>
               </Button>
-              <Button size="lg" variant="outline" onClick={() => setPressOpen(true)}>
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => setPressOpen(true)}
+                style={{
+                  borderColor: "#FAF8F5",
+                  color: "#FAF8F5",
+                  backgroundColor: "transparent",
+                }}
+                className="hover:bg-white/10"
+              >
                 Press Kit
               </Button>
             </div>
           </div>
-          <div className="order-first lg:order-last">
-            <img
-              src={photographer.portrait}
-              alt={`Portrait of ${photographer.name}`}
-              className="w-full h-auto rounded-sm shadow-md object-cover aspect-[4/5]"
-              loading="eager"
-            />
-          </div>
-        </section>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
 
         {/* 2. STATS BAR */}
         <section className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 border-y border-gray-200 py-8 sm:py-10">
