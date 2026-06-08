@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Layout } from '@/components/layout/Layout';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { AboutPageLayout } from '@/components/about/AboutPageLayout';
 import { SEO } from '@/components/seo/SEO';
@@ -65,6 +66,9 @@ export default function About() {
         type="profile"
         structuredData={structuredData}
       />
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
+        <PageHeader label="About" title="About Bash" intro={photographer.tagline} />
+      </div>
       <AboutPageLayout photographer={photographer} />
     </Layout>
   );
