@@ -147,7 +147,7 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
   right: 0;
   bottom: 0;
   z-index: 1040;
-  background-color: white;
+  background-color: #FAF8F5;
   opacity: 0;
   will-change: auto;
   -webkit-transition: opacity 333ms ease-in 0s;
