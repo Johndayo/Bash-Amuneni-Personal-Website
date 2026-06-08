@@ -160,12 +160,12 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
 
 /* Black controls - CUSTOM */
 .lg-next, .lg-prev {
-  color: black !important;
+  color: #2C1810 !important;
 }
 
 /* Metadata styling - CUSTOM */
 .lg-counter {
-  color: black;
+  color: #2C1810;
   display: inline-block;
   font-size: 16px;
   padding-left: 40px;
@@ -177,7 +177,7 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
 }
 
 .lg-sub-html {
-  color: black;
+  color: #2C1810;
   font-size: 13px !important;
   line-height: 1.4em;
   position: absolute;
@@ -412,7 +412,7 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
 
 /* Accessibility */
 .lg-icon:focus-visible {
-  color: #fff;
+  color: #FAF8F5;
   border-radius: 3px;
   outline: 1px dashed rgba(255, 255, 255, 0.6);
 }
@@ -444,7 +444,7 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
   transition: opacity .1s ease;
   border: none;
   background: none;
-  color: black !important;
+  color: #2C1810 !important;
 }
 
 .btn-close.active {
@@ -463,7 +463,7 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
 /* Custom Scrollbar for About Page - Andrew Zuckerman Style */
 .about-text-scroll::-webkit-scrollbar {
   width: 2px;
-  background-color: #fff;
+  background-color: #FAF8F5;
 }
 
 .about-text-scroll::-webkit-scrollbar-thumb {
@@ -480,5 +480,5 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
 .about-text-scroll::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0);
   border-radius: 10px;
-  background-color: #fff;
+  background-color: #FAF8F5;
 }
