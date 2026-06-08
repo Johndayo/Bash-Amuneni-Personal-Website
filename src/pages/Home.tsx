@@ -2,13 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { usePortfolio } from "@/context/PortfolioContext";
-import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
 import { GallerySkeleton } from "@/components/gallery/GallerySkeleton";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
 import { PressKitModal } from "@/components/press/PressKitModal";
 import { Mail, Phone, Twitter, Instagram, Linkedin, ArrowRight } from "lucide-react";
-import type { GalleryImage } from "@/types/gallery";
 
 const CONTACTS = [
   { icon: Mail, label: "basiruamuneni@gmail.com", href: "mailto:basiruamuneni@gmail.com", external: false },
@@ -26,7 +24,7 @@ const STATS = [
 ];
 
 export default function Home() {
-  const { series, photographer, loading, error } = usePortfolio();
+  const { photographer, loading, error } = usePortfolio();
   const [pressOpen, setPressOpen] = useState(false);
 
   if (loading) {
@@ -50,21 +48,6 @@ export default function Home() {
       </Layout>
     );
   }
-
-  // Build 3 series cards for the filmstrip (placeholder imagery until real photos are added)
-  const seriesCards: GalleryImage[] = series.map((s, i) => ({
-    id: s.slug,
-    src: "/placeholder.svg",
-    alt: s.title,
-    aspectRatio: 1,
-    caption: { subject: s.title, profession: s.description },
-    metadata: {
-      title: s.title,
-      year: "",
-      description: s.description,
-      series: s.slug,
-    },
-  }));
 
   return (
     <Layout fullPage>
@@ -237,9 +220,75 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. FILMSTRIP GALLERY */}
-      <section className="pb-16">
-        {seriesCards.length > 0 && <FilmstripGallery images={seriesCards} />}
+      {/* 4. EXPLORE SECTION — 3-column card grid */}
+      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12 pb-16 sm:pb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          {/* Card 1 — ON STAGE */}
+          <Link
+            to="/on-stage"
+            className="relative h-[380px] group overflow-hidden rounded-sm transition-transform duration-300 hover:-translate-y-1"
+            style={{ backgroundColor: "#2C1810" }}
+          >
+            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
+              <span
+                className="text-xs font-sans uppercase"
+                style={{ letterSpacing: "0.12em", color: "rgba(250,248,245,0.65)" }}
+              >
+                On Stage
+              </span>
+              <h3
+                className="mt-2 font-serif text-xl sm:text-2xl"
+                style={{ color: "#FAF8F5", lineHeight: 1.2 }}
+              >
+                Performances &amp; Commissions
+              </h3>
+            </div>
+          </Link>
+
+          {/* Card 2 — ON PAGE */}
+          <Link
+            to="/on-page"
+            className="relative h-[380px] group overflow-hidden rounded-sm transition-transform duration-300 hover:-translate-y-1"
+            style={{ backgroundColor: "#F2EDE6" }}
+          >
+            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
+              <span
+                className="text-xs font-sans uppercase"
+                style={{ letterSpacing: "0.12em", color: "#9C8472" }}
+              >
+                On Page
+              </span>
+              <h3
+                className="mt-2 font-serif text-xl sm:text-2xl"
+                style={{ color: "#2C1810", lineHeight: 1.2 }}
+              >
+                Published Works &amp; Recordings
+              </h3>
+            </div>
+          </Link>
+
+          {/* Card 3 — WORKSHOPS */}
+          <Link
+            to="/workshops"
+            className="relative h-[380px] group overflow-hidden rounded-sm transition-transform duration-300 hover:-translate-y-1"
+            style={{ backgroundColor: "#8B5E3C" }}
+          >
+            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
+              <span
+                className="text-xs font-sans uppercase"
+                style={{ letterSpacing: "0.12em", color: "rgba(250,248,245,0.65)" }}
+              >
+                Workshops
+              </span>
+              <h3
+                className="mt-2 font-serif text-xl sm:text-2xl"
+                style={{ color: "#FAF8F5", lineHeight: 1.2 }}
+              >
+                Poetry Education &amp; Facilitation
+              </h3>
+            </div>
+          </Link>
+        </div>
       </section>
 
       <PressKitModal open={pressOpen} onClose={() => setPressOpen(false)} />
