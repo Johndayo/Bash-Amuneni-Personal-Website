@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
 
 const POEMS: { title: string; href: string }[] = [
@@ -47,15 +48,11 @@ export default function OnPage() {
       />
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-        {/* 1. HEADER */}
-        <section className="py-12 sm:py-20">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-            On Page
-          </h1>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 max-w-2xl">
-            Published poems, commissioned works, audio features and press.
-          </p>
-        </section>
+        <PageHeader
+          label="Published"
+          title="On Page"
+          intro="Published poems, commissioned works, audio features and press."
+        />
 
         {/* 2. PUBLISHED COLLECTION */}
         <section className="py-12 sm:py-20 section-divider">

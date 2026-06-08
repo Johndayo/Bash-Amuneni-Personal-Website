@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
 import { SEO } from "@/components/seo/SEO";
 import type { GalleryImage } from "@/types/gallery";
@@ -50,15 +51,11 @@ export default function Workshops() {
       />
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-        {/* 1. HEADER */}
-        <section className="py-12 sm:py-20">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-            Workshops & Facilitation
-          </h1>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 max-w-2xl">
-            Beyond the stage, Bash Amuneni trains the next generation of poets — in voice, craft and the discipline of performance.
-          </p>
-        </section>
+        <PageHeader
+          label="Facilitation"
+          title="Workshops & Facilitation"
+          intro="Beyond the stage, Bash Amuneni trains the next generation of poets — in voice, craft and the discipline of performance."
+        />
 
         {/* 2. STATS HIGHLIGHT */}
         <section className="py-12 sm:py-20 section-divider text-center">

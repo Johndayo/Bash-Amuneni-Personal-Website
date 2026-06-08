@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
 import { Mail, Phone, Twitter, Instagram, Linkedin, Download, ArrowRight } from "lucide-react";
@@ -63,16 +64,11 @@ export default function Commissions() {
       />
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-        {/* 1. HEADER */}
-        <section className="py-12 sm:py-20">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-            Commissions & Engagements
-          </h1>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 max-w-2xl">
-            Bash Amuneni accepts commissions, performances and residencies from cultural
-            institutions, festivals, universities and civic bodies.
-          </p>
-        </section>
+        <PageHeader
+          label="Commissions"
+          title="Commissions & Engagements"
+          intro="Bash Amuneni accepts commissions, performances and residencies from cultural institutions, festivals, universities and civic bodies."
+        />
 
         {/* 2. SERVICES GRID */}
         <section className="py-12 sm:py-20 section-divider">

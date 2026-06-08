@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
 import type { GalleryImage } from "@/types/gallery";
 import { SEO } from "@/components/seo/SEO";
@@ -57,15 +58,11 @@ export default function OnStage() {
       />
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-        {/* 1. HEADER */}
-        <section className="py-12 sm:py-20">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-            On Stage
-          </h1>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 max-w-2xl">
-            A decade of performance — from inaugurations and parliamentary chambers to international festivals and football terraces. 2015 to present.
-          </p>
-        </section>
+        <PageHeader
+          label="Performance"
+          title="On Stage"
+          intro="A decade of performance — from inaugurations and parliamentary chambers to international festivals and football terraces. 2015 to present."
+        />
       </div>
 
       {/* 2. GALLERY */}
