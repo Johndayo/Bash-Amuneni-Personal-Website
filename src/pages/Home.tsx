@@ -24,45 +24,8 @@ const STATS = [
 ];
 
 export default function Home() {
-  const { series, photographer, loading, error } = usePortfolio();
+  const { photographer, loading, error } = usePortfolio();
   const [pressOpen, setPressOpen] = useState(false);
-
-  if (loading) {
-    return (
-      <Layout fullPage>
-        <SEO title="Loading..." description="Loading site" />
-        <div className="h-full flex items-center justify-center">
-          <GallerySkeleton />
-        </div>
-      </Layout>
-    );
-  }
-
-  if (error || !photographer) {
-    return (
-      <Layout fullPage>
-        <SEO title="Error" description="Error loading site" />
-        <div className="flex items-center justify-center h-full px-4 text-center">
-          <p className="text-destructive">{error || "Could not load site"}</p>
-        </div>
-      </Layout>
-    );
-  }
-
-  // Build 3 series cards for the filmstrip (placeholder imagery until real photos are added)
-  const seriesCards: GalleryImage[] = series.map((s, i) => ({
-    id: s.slug,
-    src: "/placeholder.svg",
-    alt: s.title,
-    aspectRatio: 1,
-    caption: { subject: s.title, profession: s.description },
-    metadata: {
-      title: s.title,
-      year: "",
-      description: s.description,
-      series: s.slug,
-    },
-  }));
 
   return (
     <Layout fullPage>
