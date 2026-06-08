@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
 import { SEO } from "@/components/seo/SEO";
 import type { GalleryImage } from "@/types/gallery";
@@ -50,18 +51,14 @@ export default function Workshops() {
       />
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-        {/* 1. HEADER */}
-        <section className="py-10 sm:py-16">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-            Workshops & Facilitation
-          </h1>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 max-w-2xl">
-            Beyond the stage, Bash Amuneni trains the next generation of poets — in voice, craft and the discipline of performance.
-          </p>
-        </section>
+        <PageHeader
+          label="Facilitation"
+          title="Workshops & Facilitation"
+          intro="Beyond the stage, Bash Amuneni trains the next generation of poets — in voice, craft and the discipline of performance."
+        />
 
         {/* 2. STATS HIGHLIGHT */}
-        <section className="py-12 sm:py-16 border-t border-gray-200 text-center">
+        <section className="py-12 sm:py-20 section-divider text-center">
           <div className="font-serif text-7xl sm:text-8xl lg:text-[10rem] leading-none font-bold text-foreground tracking-tight">
             500+
           </div>
@@ -74,13 +71,13 @@ export default function Workshops() {
         </section>
 
         {/* 3. WORKSHOP AREAS */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Workshop Areas</h2>
           <ul className="mt-6 sm:mt-8 flex flex-wrap gap-2 sm:gap-3">
             {AREAS.map((a) => (
               <li
                 key={a}
-                className="px-4 py-2 border border-gray-200 rounded-full text-xs sm:text-sm text-gray-700 bg-white"
+                className="px-4 py-2 border border-[#DDD5C8] rounded-[2px] text-xs sm:text-sm text-gray-700 bg-white"
               >
                 {a}
               </li>
@@ -90,13 +87,13 @@ export default function Workshops() {
       </div>
 
       {/* 4. GALLERY */}
-      <section className="pb-12 sm:pb-16">
+      <section className="pb-12 sm:pb-20">
         <FilmstripGallery images={PLACEHOLDER_IMAGES} />
       </section>
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
         {/* 5. YOUTH DEVELOPMENT */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Raising Young Poets</h2>
           <p className="mt-6 sm:mt-8 text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed text-gray-700 max-w-3xl">
             Since 2017, Bash Amuneni has run a self-funded quarterly performance poetry class for
@@ -107,7 +104,7 @@ export default function Workshops() {
         </section>
 
         {/* 6. FACILITATION HISTORY */}
-        <section className="py-12 sm:py-16 border-t border-gray-200">
+        <section className="py-12 sm:py-20 section-divider">
           <h2 className={heading}>Selected Facilitations</h2>
           <ol className="relative border-l border-gray-200 ml-3 mt-6 sm:mt-8">
             {FACILITATIONS.map((f, i) => (
