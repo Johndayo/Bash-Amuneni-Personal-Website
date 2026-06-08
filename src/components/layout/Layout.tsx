@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { HeaderNavigation } from "./HeaderNavigation";
+import { SiteFooter } from "./SiteFooter";
 
 interface LayoutProps {
   children: ReactNode;
@@ -44,6 +45,7 @@ export function Layout({ children, fullPage = false }: LayoutProps) {
             <HeaderNavigation />
           </header>
           <main className="flex-shrink-0">{children}</main>
+          <SiteFooter />
         </div>
       </div>
     );
