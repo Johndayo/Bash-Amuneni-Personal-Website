@@ -156,7 +156,43 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.8;
+    color: #6B5744;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: #2C1810;
+  }
+
+  h1 { font-weight: 700; }
+  h2, h3, h4, h5, h6 { font-weight: 400; }
+
+  .nav-link {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2C1810;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: #8B5E3C;
+  }
+
+  .site-name {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: #2C1810;
   }
 }
 
