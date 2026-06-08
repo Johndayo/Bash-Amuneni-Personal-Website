@@ -60,11 +60,7 @@ export function HeaderNavigation() {
                         <Link
                           to={link.to}
                           onClick={handleNavClick}
-                          className={`text-lg transition-all duration-200 ${
-                            isActive(link.to)
-                              ? "font-semibold text-foreground"
-                              : "font-normal text-muted-foreground hover:text-gray-700"
-                          }`}
+                          className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
                         >
                           {link.label}
                         </Link>
