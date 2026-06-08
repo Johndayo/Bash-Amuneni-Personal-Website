@@ -80,7 +80,7 @@ export default function Workshops() {
             {AREAS.map((a) => (
               <li
                 key={a}
-                className="px-4 py-2 border border-gray-200 rounded-full text-xs sm:text-sm text-gray-700 bg-white"
+                className="px-4 py-2 border border-[#DDD5C8] rounded-[2px] text-xs sm:text-sm text-gray-700 bg-white"
               >
                 {a}
               </li>
