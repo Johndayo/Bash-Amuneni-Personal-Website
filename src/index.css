@@ -6,67 +6,70 @@ All colors MUST be HSL.
 */
 
 :root {
-  /* Warm & Cozy Photography Portfolio Palette */
-  --background: hsl(35 40% 98%);        /* Warm cream - cozy aesthetic */
-  --foreground: hsl(25 20% 15%);        /* Warm dark brown - soft contrast */
-  --accent: hsl(20 70% 55%);            /* Terracotta - warm emphasis */
+  /* Warm Literary Palette */
+  --background: hsl(36 33% 97%);        /* #FAF8F5 warm cream */
+  --surface: hsl(35 27% 92%);           /* #F2EDE6 deeper cream */
+  --foreground: hsl(20 47% 12%);        /* #2C1810 deep warm brown */
+  --accent: hsl(25 39% 39%);            /* #8B5E3C terracotta */
 
-  /* Warm Gray Scale for Hierarchy */
-  --gray-50: hsl(30 20% 97%);          /* Warm subtle backgrounds */
-  --gray-100: hsl(30 18% 94%);         /* Warm page backgrounds */
-  --gray-200: hsl(30 15% 88%);         /* Warm subtle borders */
-  --gray-300: hsl(30 12% 75%);         /* Warm dividers */
-  --gray-500: hsl(25 10% 50%);         /* Warm secondary text */
-  --gray-700: hsl(25 15% 30%);         /* Warm body text */
-  --gray-900: hsl(25 20% 20%);         /* Warm headings */
+  /* Warm Gray Scale mapped to palette */
+  --gray-50:  hsl(36 33% 97%);          /* #FAF8F5 */
+  --gray-100: hsl(36 24% 91%);          /* #EDE8E1 border-light */
+  --gray-200: hsl(35 22% 82%);          /* #DDD5C8 border */
+  --gray-300: hsl(35 22% 82%);          /* #DDD5C8 */
+  --gray-500: hsl(26 19% 53%);          /* #9C8472 tertiary */
+  --gray-700: hsl(28 22% 34%);          /* #6B5744 secondary */
+  --gray-900: hsl(20 47% 12%);          /* #2C1810 primary */
 
   /* Shadcn UI compatibility */
-  --card: hsl(35 40% 98%);
-  --card-foreground: hsl(25 20% 15%);
-  --popover: hsl(35 40% 98%);
-  --popover-foreground: hsl(25 20% 15%);
-  --primary: hsl(25 20% 20%);
-  --primary-foreground: hsl(35 40% 98%);
-  --secondary: hsl(30 18% 94%);
-  --secondary-foreground: hsl(25 20% 20%);
-  --muted: hsl(30 18% 94%);
-  --muted-foreground: hsl(25 10% 50%);
-  --destructive: hsl(0 84.2% 60.2%);
-  --destructive-foreground: hsl(35 40% 98%);
-  --border: hsl(30 15% 88%);
-  --input: hsl(30 15% 88%);
-  --ring: hsl(20 70% 55%);
+  --card: hsl(35 27% 92%);
+  --card-foreground: hsl(20 47% 12%);
+  --popover: hsl(36 33% 97%);
+  --popover-foreground: hsl(20 47% 12%);
+  --primary: hsl(20 47% 12%);
+  --primary-foreground: hsl(36 33% 97%);
+  --secondary: hsl(35 27% 92%);
+  --secondary-foreground: hsl(20 47% 12%);
+  --muted: hsl(35 27% 92%);
+  --muted-foreground: hsl(28 22% 34%);
+  --destructive: hsl(0 70% 45%);
+  --destructive-foreground: hsl(36 33% 97%);
+  --border: hsl(35 22% 82%);
+  --input: hsl(35 22% 82%);
+  --ring: hsl(25 39% 39%);
   --radius: 0.5rem;
 }
 
 .dark {
-  /* Warm dark mode for cozy evening browsing */
-  --background: hsl(25 15% 12%);
-  --foreground: hsl(35 30% 95%);
-  --accent: hsl(20 60% 50%);
+  /* Dark mode: invert warm palette */
+  --background: hsl(20 30% 10%);
+  --surface: hsl(22 22% 14%);
+  --foreground: hsl(36 33% 97%);
+  --accent: hsl(25 50% 55%);
 
-  --gray-50: hsl(25 12% 15%);
-  --gray-100: hsl(25 10% 18%);
-  --gray-200: hsl(25 8% 25%);
-  --gray-300: hsl(25 6% 35%);
-  --gray-500: hsl(30 8% 55%);
-  --gray-700: hsl(30 15% 75%);
-  --gray-900: hsl(35 25% 92%);
+  --gray-50:  hsl(22 22% 14%);
+  --gray-100: hsl(22 18% 18%);
+  --gray-200: hsl(28 14% 26%);
+  --gray-300: hsl(28 14% 32%);
+  --gray-500: hsl(26 19% 53%);
+  --gray-700: hsl(35 22% 78%);
+  --gray-900: hsl(36 33% 97%);
 
-  --card: hsl(25 15% 12%);
-  --card-foreground: hsl(35 30% 95%);
-  --popover: hsl(25 15% 12%);
-  --popover-foreground: hsl(35 30% 95%);
-  --primary: hsl(35 30% 95%);
-  --primary-foreground: hsl(25 15% 12%);
-  --secondary: hsl(25 10% 18%);
-  --secondary-foreground: hsl(35 30% 95%);
-  --muted: hsl(25 10% 18%);
-  --muted-foreground: hsl(30 8% 55%);
-  --border: hsl(25 8% 25%);
-  --input: hsl(25 8% 25%);
-  --ring: hsl(20 60% 50%);
+  --card: hsl(22 22% 14%);
+  --card-foreground: hsl(36 33% 97%);
+  --popover: hsl(20 30% 10%);
+  --popover-foreground: hsl(36 33% 97%);
+  --primary: hsl(36 33% 97%);
+  --primary-foreground: hsl(20 47% 12%);
+  --secondary: hsl(22 18% 18%);
+  --secondary-foreground: hsl(36 33% 97%);
+  --muted: hsl(22 18% 18%);
+  --muted-foreground: hsl(26 19% 53%);
+  --border: hsl(28 14% 26%);
+  --input: hsl(28 14% 26%);
+  --ring: hsl(25 50% 55%);
 }
+
 
 @theme {
   /* Color Variables */
