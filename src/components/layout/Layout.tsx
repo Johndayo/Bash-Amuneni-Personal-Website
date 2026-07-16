@@ -77,16 +77,13 @@ export function Layout({ children, fullPage = false }: LayoutProps) {
       `}</style>
       {/* Centered container for header + gallery */}
       <div
-        className="flex flex-col gap-6 sm:gap-8 lg:gap-[50px] pointer-events-auto pt-3 sm:pt-4 md:pt-0"
+        className="flex flex-col gap-6 sm:gap-8 lg:gap-12 pointer-events-auto"
         style={{
           gridColumn: "content-start / content-end",
           gridRow: "2",
         }}
       >
-        {/* Header: Minimal height */}
-        <header className="flex-shrink-0 flex justify-center">
-          <HeaderNavigation />
-        </header>
+        <HeaderNavigation />
 
         {/* Main Content: Gallery */}
         <main className="flex-shrink-0">{children}</main>
