@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu } from "lucide-react";
-import { usePortfolio } from "@/context/PortfolioContext";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Menu, X } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
@@ -13,108 +12,143 @@ const NAV_LINKS = [
   { to: "/about", label: "About" },
 ];
 
+function BlockLogo() {
+  return (
+    <Link
+      to="/"
+      aria-label="Bash Amuneni — home"
+      className="inline-flex items-center justify-center hover:no-underline"
+      style={{
+        backgroundColor: "#D0021B",
+        padding: "10px 14px",
+        lineHeight: 1,
+      }}
+    >
+      <span
+        className="font-sans"
+        style={{
+          color: "#FFFFFF",
+          fontWeight: 900,
+          fontStretch: "condensed",
+          fontSize: "18px",
+          letterSpacing: "0.02em",
+          textTransform: "uppercase",
+          textAlign: "center",
+          display: "inline-block",
+        }}
+      >
+        <span style={{ display: "block" }}>BASH</span>
+        <span style={{ display: "block" }}>AMUNENI</span>
+      </span>
+    </Link>
+  );
+}
+
 export function HeaderNavigation() {
-  const { photographer } = usePortfolio();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  if (!photographer) return null;
 
   const isActive = (path: string) =>
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
 
   const handleNavClick = () => setIsMenuOpen(false);
-  const hidePrefixPaths = ["/about", "/on-stage", "/on-page", "/workshops", "/commissions"];
-  const isHome = location.pathname === "/" || hidePrefixPaths.some((p) => location.pathname.startsWith(p));
 
   return (
-    <div className="relative w-full">
-      <div className="flex items-end justify-between mb-2">
-        <div className="flex justify-between md:justify-start w-full md:w-fit md:flex-col gap-4">
-          <Link to="/" className="flex-shrink-0">
-            <h1 className="site-name hover:opacity-80 transition-opacity">
-              {photographer.name}
-            </h1>
-          </Link>
+    <header
+      className="w-screen relative left-1/2 -translate-x-1/2"
+      style={{ backgroundColor: "#111111" }}
+    >
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-6 h-[72px]">
+        <BlockLogo />
 
-          {/* Mobile hamburger */}
-          <div className="sm:hidden">
-            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-              <SheetTrigger asChild>
-                <button
-                  className="p-2 -m-2 hover:opacity-70 transition-opacity"
-                  aria-label="Open navigation menu"
-                  aria-expanded={isMenuOpen}
+        {/* Desktop nav */}
+        <nav className="hidden md:block">
+          <ul className="flex items-center gap-7 lg:gap-9">
+            {NAV_LINKS.map((link) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
                 >
-                  <Menu className="h-6 w-6" />
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                to="/commissions"
+                className="inline-flex items-center px-4 py-2 text-[13px] uppercase tracking-[0.14em] hover:no-underline"
+                style={{
+                  border: "1px solid rgba(255,255,255,0.4)",
+                  color: "#FFFFFF",
+                }}
+              >
+                Booking & Enquiries
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        {/* Mobile hamburger */}
+        <div className="md:hidden">
+          <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+            <SheetTrigger asChild>
+              <button
+                className="p-2 -m-2"
+                aria-label="Open navigation menu"
+                aria-expanded={isMenuOpen}
+                style={{ color: "#FFFFFF" }}
+              >
+                <Menu className="h-6 w-6" />
+              </button>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-[280px] p-0 border-0"
+              style={{ backgroundColor: "#111111", color: "#FFFFFF" }}
+            >
+              <div className="flex items-center justify-between p-4">
+                <BlockLogo />
+                <button
+                  onClick={() => setIsMenuOpen(false)}
+                  aria-label="Close menu"
+                  style={{ color: "#FFFFFF" }}
+                >
+                  <X className="h-6 w-6" />
                 </button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-[280px]">
-                <SheetHeader>
-                  <SheetTitle>Menu</SheetTitle>
-                </SheetHeader>
-                <nav className="mt-8">
-                  <ul className="flex flex-col gap-6">
-                    {NAV_LINKS.map((link) => (
-                      <li key={link.to}>
-                        <Link
-                          to={link.to}
-                          onClick={handleNavClick}
-                          className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
-                    <li className="mt-8 pt-6 border-t">
-                      <div className="flex flex-col gap-3 text-sm text-muted-foreground">
-                        <a
-                          href={`mailto:${photographer.contact.email}`}
-                          className="hover:text-foreground transition-colors"
-                        >
-                          {isHome ? "" : "e: "}{photographer.contact.email}
-                        </a>
-                        <a
-                          href={`tel:${photographer.contact.phone}`}
-                          className="hover:text-foreground transition-colors"
-                        >
-                          {isHome ? "" : "m: "}{photographer.contact.phone}
-                        </a>
-                      </div>
+              </div>
+              <nav className="px-6 pt-4">
+                <ul className="flex flex-col gap-5">
+                  {NAV_LINKS.map((link) => (
+                    <li key={link.to}>
+                      <Link
+                        to={link.to}
+                        onClick={handleNavClick}
+                        className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
+                      >
+                        {link.label}
+                      </Link>
                     </li>
-                  </ul>
-                </nav>
-              </SheetContent>
-            </Sheet>
-          </div>
-
-          {/* Desktop nav */}
-          <nav className="hidden sm:block">
-            <ul className="flex flex-row flex-wrap gap-4 sm:gap-5 lg:gap-6">
-              {NAV_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        {/* Booking & Enquiries - desktop */}
-        <div className="hidden md:flex items-center">
-          <Link
-            to="/commissions"
-            className="inline-flex items-center px-4 py-2 rounded-md bg-foreground text-background text-sm lg:text-[1.0625rem] font-normal hover:bg-foreground/90 transition-colors"
-          >
-            Booking & Enquiries
-          </Link>
+                  ))}
+                  <li className="pt-4">
+                    <Link
+                      to="/commissions"
+                      onClick={handleNavClick}
+                      className="inline-flex items-center px-4 py-2 text-[13px] uppercase tracking-[0.14em] hover:no-underline"
+                      style={{
+                        border: "1px solid rgba(255,255,255,0.4)",
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      Booking & Enquiries
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
-    </div>
+    </header>
   );
 }
