@@ -4,7 +4,7 @@ export function SiteFooter() {
   return (
     <footer
       className="w-screen relative left-1/2 -translate-x-1/2 mt-20 sm:mt-32"
-      style={{ backgroundColor: "#2C1810", color: "#FAF8F5" }}
+      style={{ backgroundColor: "#111111", color: "#FFFFFF" }}
     >
       <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-16 py-12 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-3 sm:items-start">
