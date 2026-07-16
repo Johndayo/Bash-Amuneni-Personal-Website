@@ -157,27 +157,28 @@ All colors MUST be HSL.
     @apply bg-background;
     font-family: var(--font-body);
     font-size: 17px;
-    line-height: 1.8;
-    color: #6B5744;
+    line-height: 1.7;
+    color: #333333;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
     letter-spacing: -0.01em;
     line-height: 1.2;
-    color: #2C1810;
+    color: #1a1a1a;
   }
 
   h1 { font-weight: 700; }
   h2, h3, h4, h5, h6 { font-weight: 400; }
 
-  /* Default link styling — warm terracotta, underline on hover */
+  /* Default links — dark, red on hover */
   a {
-    color: #8B5E3C;
+    color: #333333;
     text-decoration: none;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    transition: color 0.2s ease;
   }
   a:hover {
+    color: #D0021B;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -185,9 +186,9 @@ All colors MUST be HSL.
   .nav-link {
     font-family: var(--font-sans);
     font-size: 13px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #2C1810;
+    color: rgba(255,255,255,0.75);
     transition: color 0.2s ease;
   }
 
@@ -198,18 +199,10 @@ All colors MUST be HSL.
 
   .nav-link:hover,
   .nav-link.is-active {
-    color: #8B5E3C;
+    color: #FFFFFF;
   }
 
-  .site-name {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 22px;
-    letter-spacing: -0.01em;
-    color: #2C1810;
-    text-decoration: none;
-  }
-  .site-name:hover { text-decoration: none; }
+  .site-name { display: none; }
 
   /* Page header for inner pages */
   .page-header {
