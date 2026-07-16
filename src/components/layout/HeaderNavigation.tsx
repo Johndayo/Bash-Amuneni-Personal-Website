@@ -1,71 +1,120 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu } from "lucide-react";
+import { usePortfolio } from "@/context/PortfolioContext";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-const NAV = [
-  { label: "Biography", href: "/biography" },
-  { label: "Works", href: "/works" },
-  { label: "Awards and Honors", href: "/awards" },
-  { label: "Press & Media", href: "/press" },
+const NAV_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/on-stage", label: "On Stage" },
+  { to: "/on-page", label: "On Page" },
+  { to: "/workshops", label: "Workshops" },
+  { to: "/commissions", label: "Commissions" },
+  { to: "/about", label: "About" },
 ];
 
 export function HeaderNavigation() {
-  const [open, setOpen] = useState(false);
+  const { photographer } = usePortfolio();
+  const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  if (!photographer) return null;
+
+  const isActive = (path: string) =>
+    path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
+
+  const handleNavClick = () => setIsMenuOpen(false);
+  const hidePrefixPaths = ["/about", "/on-stage", "/on-page", "/workshops", "/commissions"];
+  const isHome = location.pathname === "/" || hidePrefixPaths.some((p) => location.pathname.startsWith(p));
 
   return (
-    <header
-      className="w-full"
-      style={{ backgroundColor: "#1F1F1F" }}
-    >
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10 flex items-center justify-between" style={{ minHeight: 90 }}>
-        {/* Red block logo */}
-        <Link to="/biography" className="logo-block" aria-label="Bash Amuneni — home">
-          <span>Bash</span>
-          <span>Amuneni</span>
-        </Link>
+    <div className="relative w-full">
+      <div className="flex items-end justify-between mb-2">
+        <div className="flex justify-between md:justify-start w-full md:w-fit md:flex-col gap-4">
+          <Link to="/" className="flex-shrink-0">
+            <h1 className="site-name hover:opacity-80 transition-opacity">
+              {photographer.name}
+            </h1>
+          </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-10">
-          {NAV.map((n) => (
-            <NavLink
-              key={n.href}
-              to={n.href}
-              className={({ isActive }) => `nav-link ${isActive ? "is-active" : ""}`}
-            >
-              {n.label}
-            </NavLink>
-          ))}
-        </nav>
+          {/* Mobile hamburger */}
+          <div className="sm:hidden">
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                <button
+                  className="p-2 -m-2 hover:opacity-70 transition-opacity"
+                  aria-label="Open navigation menu"
+                  aria-expanded={isMenuOpen}
+                >
+                  <Menu className="h-6 w-6" />
+                </button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[280px]">
+                <SheetHeader>
+                  <SheetTitle>Menu</SheetTitle>
+                </SheetHeader>
+                <nav className="mt-8">
+                  <ul className="flex flex-col gap-6">
+                    {NAV_LINKS.map((link) => (
+                      <li key={link.to}>
+                        <Link
+                          to={link.to}
+                          onClick={handleNavClick}
+                          className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                    <li className="mt-8 pt-6 border-t">
+                      <div className="flex flex-col gap-3 text-sm text-muted-foreground">
+                        <a
+                          href={`mailto:${photographer.contact.email}`}
+                          className="hover:text-foreground transition-colors"
+                        >
+                          {isHome ? "" : "e: "}{photographer.contact.email}
+                        </a>
+                        <a
+                          href={`tel:${photographer.contact.phone}`}
+                          className="hover:text-foreground transition-colors"
+                        >
+                          {isHome ? "" : "m: "}{photographer.contact.phone}
+                        </a>
+                      </div>
+                    </li>
+                  </ul>
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          className="md:hidden text-white p-2"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+          {/* Desktop nav */}
+          <nav className="hidden sm:block">
+            <ul className="flex flex-row flex-wrap gap-4 sm:gap-5 lg:gap-6">
+              {NAV_LINKS.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className={`nav-link ${isActive(link.to) ? "is-active" : ""}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        {/* Booking & Enquiries - desktop */}
+        <div className="hidden md:flex items-center">
+          <Link
+            to="/commissions"
+            className="inline-flex items-center px-4 py-2 rounded-md bg-foreground text-background text-sm lg:text-[1.0625rem] font-normal hover:bg-foreground/90 transition-colors"
+          >
+            Booking & Enquiries
+          </Link>
+        </div>
       </div>
-
-      {/* Mobile drawer */}
-      {open && (
-        <nav
-          className="md:hidden px-6 pb-6 flex flex-col gap-4"
-          style={{ backgroundColor: "#1F1F1F" }}
-        >
-          {NAV.map((n) => (
-            <NavLink
-              key={n.href}
-              to={n.href}
-              onClick={() => setOpen(false)}
-              className={({ isActive }) => `nav-link ${isActive ? "is-active" : ""}`}
-            >
-              {n.label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
-    </header>
+    </div>
   );
 }
