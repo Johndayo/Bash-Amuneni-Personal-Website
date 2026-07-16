@@ -220,13 +220,13 @@ All colors MUST be HSL.
     font-size: 12px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #9C8472;
+    color: #888888;
     margin-bottom: 1.25rem;
   }
   .page-header__title {
     font-family: var(--font-serif);
     font-weight: 400;
-    color: #2C1810;
+    color: #1a1a1a;
     letter-spacing: -0.01em;
     line-height: 1.1;
     font-size: clamp(2.5rem, 7vw, 56px);
@@ -234,7 +234,7 @@ All colors MUST be HSL.
 
   /* Section divider rule */
   .section-divider {
-    border-top: 1px solid #DDD5C8;
+    border-top: 1px solid #E5E5E5;
   }
 }
 
