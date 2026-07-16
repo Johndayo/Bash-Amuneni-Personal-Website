@@ -61,7 +61,6 @@ export default function Home() {
       {/* 1. FULL-BLEED HERO */}
       <section
         className="relative w-screen left-1/2 -translate-x-1/2 min-h-[90vh] flex items-center overflow-hidden"
-        style={{ marginTop: "-1.5rem" }}
       >
         <img
           src="/images/bash-portrait.jpg"
