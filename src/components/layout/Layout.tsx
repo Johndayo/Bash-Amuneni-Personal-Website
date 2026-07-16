@@ -12,7 +12,7 @@ export function Layout({ children, fullPage = false }: LayoutProps) {
   if (fullPage) {
     return (
       <div
-        className="grid w-screen min-h-screen items-start pt-3 sm:pt-4 layout-full-page"
+        className="grid w-screen min-h-screen items-start layout-full-page"
         style={{
           gridTemplateRows: "1fr auto 0",
           overscrollBehavior: "contain",
