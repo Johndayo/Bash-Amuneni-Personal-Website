@@ -9,7 +9,7 @@ import { ArrowRight, Plus, Minus, Linkedin, Instagram, Twitter, Star, Quote } fr
 const ROLES = [
   // Mobile positions pull pills inward and space them along the vertical axis
   // so they never overlap under 640px. Desktop keeps the original composition.
-  { label: "Poet", cls: "pill--dark", float: "float-1", pos: "top-2 sm:top-4 left-1/2 -translate-x-1/2" },
+  { label: "Poet", cls: "pill--dark", float: "float-1", pos: "top-2 sm:top-4 left-1/2 translate-x-3 sm:translate-x-5" },
   { label: "Performer", cls: "pill--blue", float: "float-2", pos: "top-[28%] left-2 sm:top-1/3 sm:-left-4 md:left-0" },
   { label: "Cultural Producer", cls: "pill--purple", float: "float-3", pos: "bottom-[28%] right-2 sm:bottom-1/3 sm:-right-4 md:right-0" },
   { label: "Educator", cls: "pill--lime", float: "float-4", pos: "bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2" },
