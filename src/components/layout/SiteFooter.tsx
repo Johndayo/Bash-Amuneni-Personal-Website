@@ -1,93 +1,121 @@
-import { Twitter, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Linkedin, Instagram, Twitter, ArrowRight } from "lucide-react";
+
+const ROLES = ["Poet", "Performer", "Cultural Producer", "Educator"];
 
 export function SiteFooter() {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = data.get("name");
+    const email = data.get("email");
+    const phone = data.get("phone");
+    const message = data.get("message");
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`
+    );
+    window.location.href = `mailto:basiruamuneni@gmail.com?subject=${encodeURIComponent(
+      "Enquiry from bashamuneni.com"
+    )}&body=${body}`;
+  };
+
   return (
-    <footer
-      className="w-screen relative left-1/2 -translate-x-1/2 mt-20 sm:mt-32"
-      style={{ backgroundColor: "#111111", color: "#FFFFFF" }}
-    >
-      <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-16 py-12 sm:py-16">
-        <div className="grid gap-10 sm:grid-cols-3 sm:items-start">
-          {/* Brand */}
+    <footer className="dot-grid-dark text-white mt-16 sm:mt-24">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid lg:grid-cols-2 gap-12">
+        {/* Left */}
+        <div className="flex flex-col justify-between gap-10">
           <div>
-            <p
-              className="font-serif"
-              style={{ color: "#FAF8F5", fontSize: "26px", fontWeight: 400, letterSpacing: "-0.01em" }}
-            >
-              Bash Amuneni
-            </p>
-            <p className="mt-3 text-sm" style={{ color: "rgba(250,248,245,0.65)" }}>
-              © 2025 All rights reserved
-            </p>
+            <span className="section-label">Contact Me</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-white">
+              Ways to Connect
+            </h2>
           </div>
 
-          {/* Contact */}
-          <div className="text-sm space-y-2">
-            <p
-              className="font-sans uppercase mb-3"
-              style={{
-                fontSize: "11px",
-                letterSpacing: "0.18em",
-                color: "rgba(250,248,245,0.55)",
-              }}
-            >
-              Contact
-            </p>
-            <p>
-              <a
-                href="mailto:basiruamuneni@gmail.com"
-                style={{ color: "#FAF8F5" }}
-                className="hover:underline underline-offset-4"
-              >
-                basiruamuneni@gmail.com
-              </a>
-            </p>
-            <p>
-              <a
-                href="tel:+447721523500"
-                style={{ color: "#FAF8F5" }}
-                className="hover:underline underline-offset-4"
-              >
-                +44 7721 523500
-              </a>
-            </p>
-          </div>
-
-          {/* Social */}
           <div>
-            <p
-              className="font-sans uppercase mb-3"
-              style={{
-                fontSize: "11px",
-                letterSpacing: "0.18em",
-                color: "rgba(250,248,245,0.55)",
-              }}
-            >
-              Elsewhere
-            </p>
             <div className="flex items-center gap-3">
-              <a
-                href="https://x.com/Bash_Amuneni"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X (formerly Twitter)"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-[2px] hover:no-underline"
-                style={{ border: "1px solid rgba(250,248,245,0.3)", color: "#FAF8F5" }}
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.instagram.com/bashamuneni/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-[2px] hover:no-underline"
-                style={{ border: "1px solid rgba(250,248,245,0.3)", color: "#FAF8F5" }}
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
+              <img
+                src="/images/bash-portrait.jpg"
+                alt="Bash Amuneni"
+                className="w-11 h-11 rounded-full object-cover ring-1 ring-white/20"
+              />
+              <span className="text-white font-semibold">Bash Amuneni</span>
             </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {ROLES.map((r, i) => (
+                <span
+                  key={r}
+                  className={`pill ${
+                    ["", "pill--blue", "pill--lime", "pill--purple"][i]
+                  }`}
+                >
+                  {r}
+                </span>
+              ))}
+            </div>
+            <p className="mt-6 text-xs text-white/50">
+              © 2025 Bash Amuneni. All rights reserved.
+              <span className="mx-3 opacity-40">·</span>
+              <Link to="/press-kit" className="hover:opacity-80">Press Kit</Link>
+            </p>
           </div>
+        </div>
+
+        {/* Right */}
+        <div>
+          <a
+            href="mailto:basiruamuneni@gmail.com"
+            className="text-white text-base font-medium hover:opacity-80"
+          >
+            basiruamuneni@gmail.com
+          </a>
+          <div className="mt-4 flex items-center gap-3">
+            {[
+              { href: "https://www.linkedin.com/in/bash-amuneni/", Icon: Linkedin, label: "LinkedIn" },
+              { href: "https://www.instagram.com/bashamuneni/", Icon: Instagram, label: "Instagram" },
+              { href: "https://x.com/Bash_Amuneni", Icon: Twitter, label: "X" },
+            ].map(({ href, Icon, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white"
+              >
+                <Icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
+
+          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+            <p className="text-sm text-white/60">Message Me:</p>
+            <input
+              required name="name" placeholder="Your Name *"
+              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
+            />
+            <input
+              required type="email" name="email" placeholder="Your Email *"
+              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
+            />
+            <input
+              name="phone" placeholder="Your Phone"
+              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
+            />
+            <textarea
+              required name="message" rows={3} placeholder="Your message *"
+              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60 resize-none"
+            />
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-3">
+              <button type="submit" className="arrow-btn arrow-btn--light">
+                Send message
+                <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
+              </button>
+              <p className="text-xs text-white/40 max-w-[220px]">
+                Your information stays private and won't be shared.
+              </p>
+            </div>
+          </form>
         </div>
       </div>
     </footer>

@@ -1,170 +1,137 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
+import { ArrowRight } from "lucide-react";
 
-const POEMS: { title: string; href: string }[] = [
+const POEMS = [
   { title: "Body Count", href: "https://jaylit.com/body-count/" },
   { title: "There Is a Lunatic in Portsmouth", href: "https://southseafolk.uk/there-is-a-lunatic-in-portsmouth/" },
   { title: "Hero Worship", href: "https://shamsrumi.org/heroworship-bashamuneni/" },
   { title: "The Newcastle Review Feature", href: "https://www.thenewcastlereview.org/tag/bash-s-amuneni/" },
 ];
 
-const VIDEOS: { embed: string; watch: string; title: string }[] = [
-  {
-    embed: "https://www.youtube.com/embed/mik1Cg9f57I",
-    watch: "https://www.youtube.com/watch?v=mik1Cg9f57I",
-    title: "There Is a Lunatic in Every Town — Live Performance",
-  },
-  {
-    embed: "https://www.youtube.com/embed/KQGjUZa_nkI",
-    watch: "https://www.youtube.com/watch?v=KQGjUZa_nkI",
-    title: "My Promise — Orange Poetry Sessions",
-  },
-  {
-    embed: "https://www.youtube.com/embed/SQ0YtvqNFZo",
-    watch: "https://www.youtube.com/watch?v=SQ0YtvqNFZo",
-    title: "King Jaja — Narrated by Bash Amuneni",
-  },
+const VIDEOS = [
+  { embed: "https://www.youtube.com/embed/mik1Cg9f57I", watch: "https://www.youtube.com/watch?v=mik1Cg9f57I", title: "There Is a Lunatic in Every Town — Live" },
+  { embed: "https://www.youtube.com/embed/KQGjUZa_nkI", watch: "https://www.youtube.com/watch?v=KQGjUZa_nkI", title: "My Promise — Orange Poetry Sessions" },
+  { embed: "https://www.youtube.com/embed/SQ0YtvqNFZo", watch: "https://www.youtube.com/watch?v=SQ0YtvqNFZo", title: "King Jaja — Narrated by Bash Amuneni" },
 ];
 
 const PDF_URL = "https://nlt.hacdn.org/media/documents/Portsmouth_Poem.pdf";
-const REVIEW_URL =
-  "https://bagusng.com/2017/08/15/on-passion-and-lunatics-on-the-loose-a-review-of-there-is-a-lunatic-in-every-town-by-bash-amumeni-by-jerry-chi/";
-const DDAY_URL =
-  "https://www.expressfm.com/podcasts/portsmouth-remembers-d-day-80/episode/d-day-poetry-bash/?autoplay=1";
-
-const heading =
-  "font-serif text-2xl sm:text-3xl lg:text-[2rem] leading-tight font-bold text-foreground";
-const ytSmallLink =
-  "mt-3 inline-block text-xs sm:text-sm text-gray-500 hover:text-gray-700 transition-colors";
+const REVIEW_URL = "https://bagusng.com/2017/08/15/on-passion-and-lunatics-on-the-loose-a-review-of-there-is-a-lunatic-in-every-town-by-bash-amumeni-by-jerry-chi/";
+const DDAY_URL = "https://www.expressfm.com/podcasts/portsmouth-remembers-d-day-80/episode/d-day-poetry-bash/?autoplay=1";
 
 export default function OnPage() {
   return (
-    <Layout fullPage>
+    <Layout>
       <SEO
         title="On Page — Bash Amuneni"
         description="Published poems, commissioned works, audio features and press."
         type="website"
       />
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <PageHeader
           label="Published"
           title="On Page"
           intro="Published poems, commissioned works, audio features and press."
         />
+      </div>
 
-        {/* 2. PUBLISHED COLLECTION */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>There Is a Lunatic in Every Town</h2>
-          <article className="mt-6 sm:mt-8 border border-gray-200 rounded-sm p-6 sm:p-10 bg-white max-w-3xl">
-            <p className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
+      {/* Featured book */}
+      <section className="dot-grid-light">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+          <span className="section-label">Collection</span>
+          <article className="mt-6 bg-white rounded-3xl p-8 sm:p-12 max-w-3xl">
+            <p className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
               There Is a Lunatic in Every Town
             </p>
-            <div className="mt-4 sm:mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm sm:text-base text-gray-700">
-              <span>Sevhage Publisher</span>
-              <span className="text-gray-300">·</span>
-              <span>2017</span>
+            <div className="mt-5 text-sm text-[color:var(--muted-foreground)]">
+              Sevhage Publisher · 2017
             </div>
-            <a
-              href={REVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-block text-sm sm:text-base text-foreground underline underline-offset-4 hover:opacity-70 transition-opacity"
-            >
-              Read review ↗
+            <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="mt-6 arrow-btn inline-flex">
+              Read Review <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
             </a>
           </article>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. PORTSMOUTH FC POEM PDF */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Pompey Forever — Portsmouth FC Poem</h2>
-          <a
-            href={PDF_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 sm:mt-8 group block border border-gray-200 rounded-sm p-6 sm:p-8 bg-white hover:shadow-sm hover:border-gray-300 transition-all max-w-2xl"
-          >
-            <p className="text-xs uppercase tracking-wider text-gray-500">PDF Document</p>
-            <h3 className="mt-2 font-serif text-xl sm:text-2xl font-bold text-foreground group-hover:opacity-80">
-              Pompey Forever
-            </h3>
-            <p className="mt-1 text-sm text-gray-600">
-              Commissioned poem for Portsmouth Football Club
-            </p>
-            <span className="mt-4 inline-block text-sm text-foreground underline underline-offset-4">
-              Open document ↗
-            </span>
-          </a>
-        </section>
+      {/* PDF */}
+      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <span className="section-label">Commission</span>
+        <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Pompey Forever</h2>
+        <a
+          href={PDF_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 group block bg-[color:var(--surface)] rounded-2xl p-6 sm:p-8 max-w-2xl hover:opacity-100"
+        >
+          <p className="text-xs uppercase tracking-wider text-[color:var(--muted-foreground)]">PDF Document</p>
+          <h3 className="mt-2 text-xl font-semibold">Pompey Forever</h3>
+          <p className="mt-1 text-sm text-[color:var(--muted-foreground)]">Commissioned poem for Portsmouth Football Club</p>
+          <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
+            Open document <ArrowRight className="w-4 h-4" />
+          </span>
+        </a>
+      </section>
 
-        {/* 4. POEMS ONLINE */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Poems & Features</h2>
-          <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      {/* Poems online */}
+      <section className="dot-grid-light">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+          <span className="section-label">Features</span>
+          <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Poems & Features</h2>
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {POEMS.map((p) => (
               <a
                 key={p.href}
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group border border-gray-200 rounded-sm p-5 sm:p-6 bg-white hover:shadow-sm hover:border-gray-300 transition-all"
+                className="group bg-white rounded-2xl p-6 flex items-center justify-between gap-4 hover:opacity-100 hover:shadow-sm transition-shadow"
               >
-                <h3 className="font-serif text-base sm:text-lg font-bold text-foreground group-hover:opacity-80">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-gray-500 truncate">
-                  {new URL(p.href).hostname.replace(/^www\./, "")} ↗
-                </p>
+                <div className="min-w-0">
+                  <h3 className="text-base sm:text-lg font-semibold">{p.title}</h3>
+                  <p className="mt-1 text-xs text-[color:var(--muted-foreground)] truncate">
+                    {new URL(p.href).hostname.replace(/^www\./, "")}
+                  </p>
+                </div>
+                <ArrowRight className="w-4 h-4 flex-shrink-0" />
               </a>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 5. AUDIO & MEDIA */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Audio & Recordings</h2>
-          <div className="mt-6 sm:mt-8 space-y-10 sm:space-y-12">
-            {VIDEOS.map((v) => (
-              <div key={v.embed}>
-                <div className="relative w-full aspect-video rounded-sm overflow-hidden shadow-md bg-black">
-                  <iframe
-                    className="absolute inset-0 w-full h-full"
-                    src={v.embed}
-                    title={v.title}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                </div>
-                <h3 className="mt-4 font-serif text-base sm:text-lg font-bold text-foreground">
-                  {v.title}
-                </h3>
-                <a
-                  href={v.watch}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={ytSmallLink}
-                >
-                  Watch on YouTube ↗
-                </a>
+      {/* Videos & audio */}
+      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <span className="section-label">Audio & Recordings</span>
+        <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Selected Recordings</h2>
+
+        <div className="mt-10 space-y-12">
+          {VIDEOS.map((v) => (
+            <div key={v.embed}>
+              <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black">
+                <iframe
+                  className="absolute inset-0 w-full h-full"
+                  src={v.embed}
+                  title={v.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
               </div>
-            ))}
-
-            <div className="section-divider pt-8">
-              <a
-                href={DDAY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-sm sm:text-base text-foreground underline underline-offset-4 hover:opacity-70 transition-opacity"
-              >
-                D-Day Poetry — Express FM Portsmouth ↗
+              <h3 className="mt-4 text-lg font-semibold">{v.title}</h3>
+              <a href={v.watch} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs text-[color:var(--muted-foreground)]">
+                Watch on YouTube ↗
               </a>
             </div>
-          </div>
-        </section>
-      </div>
+          ))}
+
+          <a href={DDAY_URL} target="_blank" rel="noopener noreferrer" className="arrow-btn inline-flex">
+            D-Day Poetry — Express FM
+            <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
+          </a>
+        </div>
+      </section>
     </Layout>
   );
 }

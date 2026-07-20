@@ -1,45 +1,22 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
-import { Button } from "@/components/ui/button";
 import { Mail, Phone, Twitter, Instagram, Linkedin, Download, ArrowRight } from "lucide-react";
 
-// TODO: replace with the live Google Form URL when available
 const GOOGLE_FORM_URL = "https://forms.google.com/your-form-id";
 const PROFILE_PDF_URL = "/profile.pdf";
 
-const SERVICES: { title: string; body: string }[] = [
-  {
-    title: "Poetry Performances",
-    body: "For festivals, conferences, ceremonies, launches, commemorations and cultural events",
-  },
-  {
-    title: "Commissioned Poetry",
-    body: "Custom poems for institutions, brands, campaigns, public events, memorials and special occasions",
-  },
-  {
-    title: "Creative Writing Workshops",
-    body: "Facilitation for schools, universities, literary groups, youth organisations and creative communities",
-  },
-  {
-    title: "Performance Poetry Coaching",
-    body: "Training in voice, delivery, stage presence, memorisation, rhythm, emotional control and audience connection",
-  },
-  {
-    title: "Poetry Slam Preparation",
-    body: "Coaching for students, young poets and emerging spoken word artists preparing for competitions and public performances",
-  },
-  {
-    title: "Literary Consulting",
-    body: "Support for literary programming, poetry events, festivals, curriculum development and creative projects",
-  },
-  {
-    title: "Audiobook & Voice Narration",
-    body: "Narration services for literary, educational and creative audio projects",
-  },
+const SERVICES = [
+  { title: "Poetry Performances", body: "For festivals, conferences, ceremonies, launches, commemorations and cultural events" },
+  { title: "Commissioned Poetry", body: "Custom poems for institutions, brands, campaigns, public events, memorials and special occasions" },
+  { title: "Creative Writing Workshops", body: "Facilitation for schools, universities, literary groups, youth organisations and creative communities" },
+  { title: "Performance Coaching", body: "Training in voice, delivery, stage presence, memorisation, rhythm, emotional control and audience connection" },
+  { title: "Poetry Slam Preparation", body: "Coaching for students, young poets and emerging spoken word artists preparing for competitions" },
+  { title: "Literary Consulting", body: "Support for literary programming, poetry events, festivals, curriculum development and creative projects" },
+  { title: "Audiobook Narration", body: "Narration services for literary, educational and creative audio projects" },
 ];
 
-const INSTITUTIONS: string[] = [
+const INSTITUTIONS = [
   "Portsmouth Football Club",
   "WIPO",
   "USAID",
@@ -51,137 +28,92 @@ const INSTITUTIONS: string[] = [
   "Poetry Africa International Festival",
 ];
 
-const heading =
-  "font-serif text-2xl sm:text-3xl lg:text-[2rem] leading-tight font-bold text-foreground";
-
 export default function Commissions() {
   return (
-    <Layout fullPage>
+    <Layout>
       <SEO
-        title="Available for — Bash Amuneni"
-        description="Bash Amuneni is available for artistic, educational, cultural and institutional engagements."
+        title="Commissions & Engagements — Bash Amuneni"
+        description="Bash Amuneni accepts commissions, performances and residencies from cultural institutions."
         type="website"
       />
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <PageHeader
           label="Commissions"
           title="Commissions & Engagements"
           intro="Bash Amuneni accepts commissions, performances and residencies from cultural institutions, festivals, universities and civic bodies."
         />
+      </div>
 
-        {/* 2. SERVICES GRID */}
-        <section className="py-12 sm:py-20 section-divider">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {SERVICES.map((s) => (
-              <article
-                key={s.title}
-                className="border border-gray-200 rounded-sm p-5 sm:p-6 bg-white hover:shadow-sm transition-shadow"
-              >
-                <h3 className="font-serif text-base sm:text-lg font-bold text-foreground">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-gray-700">{s.body}</p>
+      {/* Services */}
+      <section className="dot-grid-light">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+          <span className="section-label">Services</span>
+          <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">What I Offer</h2>
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {SERVICES.map((s, i) => (
+              <article key={s.title} className="bg-white rounded-2xl p-6">
+                <span className={`pill ${["", "pill--blue", "pill--lime", "pill--purple"][i % 4]} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
+                <p className="mt-2 text-sm text-[color:var(--muted-foreground)]">{s.body}</p>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. INSTITUTIONS */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Institutions & Partners</h2>
-          <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-4">
-            {INSTITUTIONS.map((name) => (
-              <div
-                key={name}
-                className="aspect-[16/9] rounded-md bg-gray-100 border border-gray-200 flex items-center justify-center p-4 text-center"
-              >
-                <span className="text-xs sm:text-sm font-medium text-gray-600 leading-snug">
-                  {name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+      {/* Institutions */}
+      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <span className="section-label">Partners</span>
+        <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Institutions & Partners</h2>
+        <div className="mt-10 flex flex-wrap gap-3">
+          {INSTITUTIONS.map((name, i) => (
+            <span key={name} className={`pill ${["", "pill--blue", "pill--lime", "pill--purple"][i % 4]}`}>
+              {name}
+            </span>
+          ))}
+        </div>
+      </section>
 
-        {/* 4. BOOKING ENQUIRY */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Make an Enquiry</h2>
-          <p className="mt-4 text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed text-gray-700 max-w-2xl">
-            For performances, commissioned poetry, workshops, festival appearances, literary
-            consulting and collaborations.
+      {/* Enquiry */}
+      <section className="dot-grid-dark">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 text-white">
+          <span className="section-label">Enquiry</span>
+          <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight text-white">Make an Enquiry</h2>
+          <p className="mt-4 text-white/70 max-w-2xl">
+            For performances, commissioned poetry, workshops, festival appearances, literary consulting and collaborations.
           </p>
-          <Button
-            asChild
-            size="lg"
-            className="mt-6 bg-foreground text-background hover:bg-foreground/90 px-8 py-6 text-base sm:text-lg"
-          >
-            <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer">
-              Start a Conversation <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
-          </Button>
-        </section>
+          <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="mt-8 arrow-btn arrow-btn--light inline-flex">
+            Start a Conversation
+            <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
+          </a>
+        </div>
+      </section>
 
-        {/* 5. DIRECT CONTACT */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Direct Contact</h2>
-          <div className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
-            <a
-              href="mailto:basiruamuneni@gmail.com"
-              className="flex items-center gap-3 text-sm sm:text-base text-gray-700 hover:text-foreground transition-colors"
-            >
-              <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
-              basiruamuneni@gmail.com
-            </a>
-            <a
-              href="tel:+447721523500"
-              className="flex items-center gap-3 text-sm sm:text-base text-gray-700 hover:text-foreground transition-colors"
-            >
-              <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
-              +44 7721 523500
-            </a>
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://x.com/Bash_Amuneni"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X (formerly Twitter)"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-foreground transition-colors"
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.instagram.com/bashamuneni/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-foreground transition-colors"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/bash-amuneni/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-foreground transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+      {/* Direct contact */}
+      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <span className="section-label">Direct</span>
+        <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Direct Contact</h2>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="mailto:basiruamuneni@gmail.com" className="pill"><Mail className="w-4 h-4" /> basiruamuneni@gmail.com</a>
+          <a href="tel:+447721523500" className="pill"><Phone className="w-4 h-4" /> +44 7721 523500</a>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href="https://x.com/Bash_Amuneni" target="_blank" rel="noopener noreferrer" className="pill"><Twitter className="w-4 h-4" /> X / Twitter</a>
+          <a href="https://www.instagram.com/bashamuneni/" target="_blank" rel="noopener noreferrer" className="pill"><Instagram className="w-4 h-4" /> Instagram</a>
+          <a href="https://www.linkedin.com/in/bash-amuneni/" target="_blank" rel="noopener noreferrer" className="pill"><Linkedin className="w-4 h-4" /> LinkedIn</a>
+        </div>
 
-          {/* 6. PRESS KIT DOWNLOAD */}
-          <div className="mt-8 sm:mt-10">
-            <Button asChild variant="outline" size="default">
-              <a href={PROFILE_PDF_URL} target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2 h-4 w-4" />
-                Download Profile (PDF)
-              </a>
-            </Button>
-          </div>
-        </section>
-      </div>
+        <div className="mt-10">
+          <a href={PROFILE_PDF_URL} target="_blank" rel="noopener noreferrer" className="arrow-btn inline-flex">
+            <Download className="w-4 h-4 ml-2" />
+            Download Profile
+            <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
+          </a>
+        </div>
+      </section>
     </Layout>
   );
 }
