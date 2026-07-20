@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { usePortfolio } from "@/context/PortfolioContext";
@@ -7,10 +7,12 @@ import { PressKitModal } from "@/components/press/PressKitModal";
 import { ArrowRight, Plus, Minus, Linkedin, Instagram, Twitter, Star, Quote } from "lucide-react";
 
 const ROLES = [
-  { label: "Poet", cls: "pill--dark", float: "float-1", pos: "top-4 left-1/2 -translate-x-1/2" },
-  { label: "Performer", cls: "pill--blue", float: "float-2", pos: "top-1/3 -left-4 sm:left-0" },
-  { label: "Cultural Producer", cls: "pill--purple", float: "float-3", pos: "bottom-1/3 -right-4 sm:right-0" },
-  { label: "Educator", cls: "pill--lime", float: "float-4", pos: "bottom-4 left-1/2 -translate-x-1/2" },
+  // Mobile positions pull pills inward and space them along the vertical axis
+  // so they never overlap under 640px. Desktop keeps the original composition.
+  { label: "Poet", cls: "pill--dark", float: "float-1", pos: "top-2 sm:top-4 left-1/2 -translate-x-1/2" },
+  { label: "Performer", cls: "pill--blue", float: "float-2", pos: "top-[28%] left-2 sm:top-1/3 sm:-left-4 md:left-0" },
+  { label: "Cultural Producer", cls: "pill--purple", float: "float-3", pos: "bottom-[28%] right-2 sm:bottom-1/3 sm:-right-4 md:right-0" },
+  { label: "Educator", cls: "pill--lime", float: "float-4", pos: "bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2" },
 ];
 
 const ABOUT_ITEMS = [
@@ -94,6 +96,19 @@ export default function Home() {
   const { photographer, loading, error } = usePortfolio();
   const [pressOpen, setPressOpen] = useState(false);
   const [openIdx, setOpenIdx] = useState(0);
+  const pillsRef = useRef<HTMLDivElement | null>(null);
+  const [pillsVisible, setPillsVisible] = useState(true);
+
+  useEffect(() => {
+    const el = pillsRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setPillsVisible(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   if (loading || error || !photographer) {
     return (
@@ -148,7 +163,10 @@ export default function Home() {
 
           {/* Portrait with dashed ring + floating pills */}
           <div className="relative flex justify-center">
-            <div className="relative w-[280px] sm:w-[360px] lg:w-[420px] aspect-square">
+            <div
+              ref={pillsRef}
+              className={`pills-wrap relative w-[280px] sm:w-[360px] lg:w-[420px] aspect-square ${pillsVisible ? "" : "pills-paused"}`}
+            >
               <div className="dashed-ring w-full h-full">
                 <img
                   src="/images/bash-portrait.jpg"
@@ -159,8 +177,9 @@ export default function Home() {
               {ROLES.map((r, i) => (
                 <span
                   key={r.label}
-                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm`}
-                  style={{ animationDelay: `${i * 0.75}s` }}
+                  tabIndex={0}
+                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
+                  style={{ animationDelay: `${i * 4}s` }}
                 >
                   {r.label}
                 </span>

@@ -94,52 +94,53 @@
   to { height: 0; }
 }
 
-/* Floating role pills — subtle, non-distracting motion */
-@keyframes float-1 {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(-5px) translateX(2px); }
+/* Floating role pills — slow drift: right → left → up → down → return */
+@keyframes float-drift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(8px, 0); }
+  50%  { transform: translate(-8px, 0); }
+  70%  { transform: translate(0, -8px); }
+  90%  { transform: translate(0, 8px); }
+  100% { transform: translate(0, 0); }
 }
-@keyframes float-2 {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(3px) translateX(-4px); }
-}
-@keyframes float-3 {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(-4px) translateX(-3px); }
-}
-@keyframes float-4 {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(3px) translateX(3px); }
-}
-
-/* Gentler motion on small screens to prevent overlap and keep focus */
-@keyframes float-1-mobile {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(-3px) translateX(1px); }
-}
-@keyframes float-2-mobile {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(2px) translateX(-2px); }
-}
-@keyframes float-3-mobile {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(-2px) translateX(-2px); }
-}
-@keyframes float-4-mobile {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(2px) translateX(2px); }
+@keyframes float-drift-mobile {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(4px, 0); }
+  50%  { transform: translate(-4px, 0); }
+  70%  { transform: translate(0, -4px); }
+  90%  { transform: translate(0, 4px); }
+  100% { transform: translate(0, 0); }
 }
 
-.float-1 { animation: float-1 6.5s ease-in-out infinite; }
-.float-2 { animation: float-2 7.2s ease-in-out infinite; }
-.float-3 { animation: float-3 6.8s ease-in-out infinite; }
-.float-4 { animation: float-4 7.5s ease-in-out infinite; }
+.float-1, .float-2, .float-3, .float-4 {
+  animation: float-drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pause when off-screen, hovered, or focused within the pills container */
+.pills-paused .float-1,
+.pills-paused .float-2,
+.pills-paused .float-3,
+.pills-paused .float-4,
+.pills-wrap:hover .float-1,
+.pills-wrap:hover .float-2,
+.pills-wrap:hover .float-3,
+.pills-wrap:hover .float-4,
+.pills-wrap:focus-within .float-1,
+.pills-wrap:focus-within .float-2,
+.pills-wrap:focus-within .float-3,
+.pills-wrap:focus-within .float-4 {
+  animation-play-state: paused;
+}
 
 @media (max-width: 640px) {
-  .float-1 { animation: float-1-mobile 7s ease-in-out infinite; }
-  .float-2 { animation: float-2-mobile 7.5s ease-in-out infinite; }
-  .float-3 { animation: float-3-mobile 7.2s ease-in-out infinite; }
-  .float-4 { animation: float-4-mobile 8s ease-in-out infinite; }
+  .float-1, .float-2, .float-3, .float-4 {
+    animation: float-drift-mobile 26s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-1, .float-2, .float-3, .float-4 { animation: none; }
 }
 
 @layer base {
