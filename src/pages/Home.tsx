@@ -156,8 +156,12 @@ export default function Home() {
                   className="w-full h-full rounded-full object-cover"
                 />
               </div>
-              {ROLES.map((r) => (
-                <span key={r.label} className={`pill ${r.cls} absolute ${r.pos} shadow-sm`}>
+              {ROLES.map((r, i) => (
+                <span
+                  key={r.label}
+                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm`}
+                  style={{ animationDelay: `${i * 0.4}s` }}
+                >
                   {r.label}
                 </span>
               ))}
