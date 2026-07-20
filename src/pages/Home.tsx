@@ -7,10 +7,10 @@ import { PressKitModal } from "@/components/press/PressKitModal";
 import { ArrowRight, Plus, Minus, Linkedin, Instagram, Twitter, Star, Quote } from "lucide-react";
 
 const ROLES = [
-  { label: "Poet", cls: "pill--dark", pos: "top-4 left-1/2 -translate-x-1/2" },
-  { label: "Performer", cls: "pill--blue", pos: "top-1/3 -left-4 sm:left-0" },
-  { label: "Cultural Producer", cls: "pill--purple", pos: "bottom-1/3 -right-4 sm:right-0" },
-  { label: "Educator", cls: "pill--lime", pos: "bottom-4 left-1/2 -translate-x-1/2" },
+  { label: "Poet", cls: "pill--dark", float: "float-1", pos: "top-4 left-1/2 -translate-x-1/2" },
+  { label: "Performer", cls: "pill--blue", float: "float-2", pos: "top-1/3 -left-4 sm:left-0" },
+  { label: "Cultural Producer", cls: "pill--purple", float: "float-3", pos: "bottom-1/3 -right-4 sm:right-0" },
+  { label: "Educator", cls: "pill--lime", float: "float-4", pos: "bottom-4 left-1/2 -translate-x-1/2" },
 ];
 
 const ABOUT_ITEMS = [
@@ -156,8 +156,12 @@ export default function Home() {
                   className="w-full h-full rounded-full object-cover"
                 />
               </div>
-              {ROLES.map((r) => (
-                <span key={r.label} className={`pill ${r.cls} absolute ${r.pos} shadow-sm`}>
+              {ROLES.map((r, i) => (
+                <span
+                  key={r.label}
+                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm`}
+                  style={{ animationDelay: `${i * 0.4}s` }}
+                >
                   {r.label}
                 </span>
               ))}
