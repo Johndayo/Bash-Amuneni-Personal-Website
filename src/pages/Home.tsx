@@ -160,7 +160,7 @@ export default function Home() {
                 <span
                   key={r.label}
                   className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm`}
-                  style={{ animationDelay: `${i * 0.4}s` }}
+                  style={{ animationDelay: `${i * 0.75}s` }}
                 >
                   {r.label}
                 </span>
