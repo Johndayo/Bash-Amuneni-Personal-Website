@@ -96,6 +96,19 @@ export default function Home() {
   const { photographer, loading, error } = usePortfolio();
   const [pressOpen, setPressOpen] = useState(false);
   const [openIdx, setOpenIdx] = useState(0);
+  const pillsRef = useRef<HTMLDivElement | null>(null);
+  const [pillsVisible, setPillsVisible] = useState(true);
+
+  useEffect(() => {
+    const el = pillsRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setPillsVisible(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   if (loading || error || !photographer) {
     return (
