@@ -163,7 +163,10 @@ export default function Home() {
 
           {/* Portrait with dashed ring + floating pills */}
           <div className="relative flex justify-center">
-            <div className="relative w-[280px] sm:w-[360px] lg:w-[420px] aspect-square">
+            <div
+              ref={pillsRef}
+              className={`pills-wrap relative w-[280px] sm:w-[360px] lg:w-[420px] aspect-square ${pillsVisible ? "" : "pills-paused"}`}
+            >
               <div className="dashed-ring w-full h-full">
                 <img
                   src="/images/bash-portrait.jpg"
@@ -174,8 +177,9 @@ export default function Home() {
               {ROLES.map((r, i) => (
                 <span
                   key={r.label}
-                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm`}
-                  style={{ animationDelay: `${i * 0.75}s` }}
+                  tabIndex={0}
+                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
+                  style={{ animationDelay: `${i * 4}s` }}
                 >
                   {r.label}
                 </span>
