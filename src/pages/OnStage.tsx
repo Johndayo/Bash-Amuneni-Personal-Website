@@ -1,10 +1,8 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
-import type { GalleryImage } from "@/types/gallery";
 import { SEO } from "@/components/seo/SEO";
 
-const PERFORMANCES: { year: string; entry: string }[] = [
+const PERFORMANCES = [
   { year: "2026", entry: "TEDx Minna, Niger State, Nigeria" },
   { year: "2026", entry: "Poetry Slam Africa Festival, Nairobi, Kenya" },
   { year: "2026", entry: "Centenary Civic Service, Portsmouth (100 years)" },
@@ -17,7 +15,7 @@ const PERFORMANCES: { year: string; entry: string }[] = [
   { year: "2024", entry: "Festival of Ideas, University of Sussex, Brighton" },
   { year: "2024", entry: "Poetry Africa International Festival, Durban" },
   { year: "2024", entry: "All African Women Poetry Festival, Accra, Ghana" },
-  { year: "2023", entry: "Poetry for Peace Walk, International Day of Peace — United Nations" },
+  { year: "2023", entry: "Poetry for Peace Walk — International Day of Peace, UN" },
   { year: "2022", entry: "Lagos International Poetry Festival" },
   { year: "2019", entry: "Poetry Africa International Festival, Durban" },
   { year: "2018", entry: "African Development Bank Headquarters Commissioning" },
@@ -27,54 +25,41 @@ const PERFORMANCES: { year: string; entry: string }[] = [
   { year: "2015", entry: "Inauguration of the President of Nigeria" },
 ];
 
-const COMMISSIONS: { title: string; org: string; year: string }[] = [
-  { title: "\"Pompey Forever\"", org: "Portsmouth Football Club", year: "2025" },
-  { title: "\"From Sword to Utah\"", org: "Portsmouth City Council, D-Day 80", year: "2024" },
-  { title: "\"Freedom Speaks\"", org: "European Union, Night for Human Rights", year: "2017" },
+const COMMISSIONS = [
+  { title: "Pompey Forever", org: "Portsmouth Football Club", year: "2025" },
+  { title: "From Sword to Utah", org: "Portsmouth City Council, D-Day 80", year: "2024" },
+  { title: "Freedom Speaks", org: "European Union, Night for Human Rights", year: "2017" },
   { title: "Commissioned Poem", org: "USAID, Nigerian Health Workforce", year: "2021" },
   { title: "Commissioned Poem", org: "USAID, Malaria Program Launch", year: "2019" },
   { title: "Commissioned Poem", org: "The Balvenie Scottish Malt Whisky", year: "2022" },
   { title: "Commissioned Performance", org: "Options Consultancy Services UK", year: "2023" },
 ];
 
-const PLACEHOLDER_IMAGES: GalleryImage[] = Array.from({ length: 6 }, (_, i) => ({
-  id: `on-stage-${i + 1}`,
-  src: "/placeholder.svg",
-  alt: `On stage performance ${i + 1}`,
-  aspectRatio: 1.5,
-  caption: { subject: "On Stage", profession: "Performance" },
-  metadata: { title: "Performance", year: "", series: "on-stage" },
-}));
-
-const heading = "font-serif text-2xl sm:text-3xl lg:text-[2rem] leading-tight font-bold text-foreground";
-
 export default function OnStage() {
   return (
-    <Layout fullPage>
+    <Layout>
       <SEO
         title="On Stage — Bash Amuneni"
         description="Performances, commissions, and readings across four continents — 2015 to present."
         type="website"
       />
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <PageHeader
           label="Performance"
           title="On Stage"
-          intro="A decade of performance — from inaugurations and parliamentary chambers to international festivals and football terraces. 2015 to present."
+          intro="A decade of performance — from inaugurations and parliamentary chambers to international festivals and football terraces."
         />
       </div>
 
-      {/* 2. GALLERY */}
-      <section className="pb-12 sm:pb-20">
-        <FilmstripGallery images={PLACEHOLDER_IMAGES} />
-      </section>
-
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-        {/* 3. FEATURED VIDEO */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Featured Performance</h2>
-          <div className="relative w-full aspect-video rounded-sm overflow-hidden shadow-md bg-black mt-6 sm:mt-8">
+      {/* Featured video */}
+      <section className="dot-grid-dark">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 text-white">
+          <span className="section-label">Featured</span>
+          <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Don't Ask Me Why — AbujaNSW5
+          </h2>
+          <div className="mt-8 relative w-full aspect-video rounded-2xl overflow-hidden bg-black">
             <iframe
               className="absolute inset-0 w-full h-full"
               src="https://www.youtube.com/embed/D0TyU9_qZWM"
@@ -84,61 +69,45 @@ export default function OnStage() {
               allowFullScreen
             />
           </div>
-          <h3 className="mt-5 font-serif text-lg sm:text-xl font-bold text-foreground">
-            Don't Ask Me Why — AbujaNSW5
-          </h3>
-          <p className="mt-2 text-sm sm:text-base text-gray-700 max-w-2xl">
+          <p className="mt-4 text-sm text-white/70 max-w-2xl">
             A spoken-word meditation on childhood, Nigeria, and the inheritance of hope.
           </p>
-          <a
-            href="https://www.youtube.com/watch?v=D0TyU9_qZWM"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-block text-xs sm:text-sm text-gray-500 hover:text-gray-700 transition-colors"
-          >
-            Watch on YouTube ↗
-          </a>
-        </section>
+        </div>
+      </section>
 
-        {/* 4. PERFORMANCE TIMELINE */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Selected Performances</h2>
-          <div className="mt-6 sm:mt-8 max-h-[520px] overflow-y-auto pr-2 sm:pr-4">
-            <ol className="relative border-l border-gray-200 ml-3">
-              {PERFORMANCES.map((p, i) => (
-                <li key={i} className="pl-6 pb-5 last:pb-0 relative">
-                  <span className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-foreground" />
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
-                    <span className="font-serif text-sm sm:text-base font-bold text-foreground w-16 flex-shrink-0">
-                      {p.year}
-                    </span>
-                    <span className="text-sm sm:text-base text-gray-700">{p.entry}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+      {/* Timeline */}
+      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <span className="section-label">Timeline</span>
+        <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Selected Performances</h2>
+        <ol className="mt-10 relative border-l border-[color:var(--border)] ml-3 space-y-5">
+          {PERFORMANCES.map((p, i) => (
+            <li key={i} className="pl-6 relative">
+              <span className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-foreground" />
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
+                <span className="font-bold text-sm sm:text-base w-16 flex-shrink-0">{p.year}</span>
+                <span className="text-sm sm:text-base text-[color:var(--muted-foreground)]">{p.entry}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-        {/* 5. COMMISSIONED WORKS */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Commissioned Works</h2>
-          <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      {/* Commissioned works */}
+      <section className="dot-grid-light">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+          <span className="section-label">Commissions</span>
+          <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Commissioned Works</h2>
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {COMMISSIONS.map((c, i) => (
-              <article
-                key={i}
-                className="border border-gray-200 rounded-sm p-5 sm:p-6 bg-white hover:shadow-sm transition-shadow"
-              >
-                <h3 className="font-serif text-base sm:text-lg font-bold text-foreground">
-                  {c.title}
-                </h3>
-                <p className="mt-2 text-sm text-gray-700">{c.org}</p>
-                <p className="mt-3 text-xs text-gray-500">{c.year}</p>
+              <article key={i} className="bg-white rounded-2xl p-6">
+                <h3 className="text-lg font-semibold">{c.title}</h3>
+                <p className="mt-2 text-sm text-[color:var(--muted-foreground)]">{c.org}</p>
+                <p className="mt-3 text-xs text-[color:var(--muted-foreground)]">{c.year}</p>
               </article>
             ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </Layout>
   );
 }

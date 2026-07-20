@@ -16,57 +16,37 @@ export default function About() {
     description: photographer.bio,
     email: photographer.contact.email,
     telephone: photographer.contact.phone,
-    url: window.location.origin,
+    url: typeof window !== 'undefined' ? window.location.origin : '',
     image: photographer.portrait,
   } : undefined;
 
-  // Set page title
   useEffect(() => {
-    document.title = photographer 
-      ? `About ${photographer.name} - Portrait Photographer`
-      : 'About - Sarah Chen Photography';
+    document.title = photographer
+      ? `About ${photographer.name} — Poet & Performer`
+      : 'About — Bash Amuneni';
   }, [photographer]);
 
-  if (loading) {
+  if (loading || error || !photographer) {
     return (
-      <Layout fullPage>
-        <SEO title="About - Loading..." description="Loading photographer profile" />
-        <div className="flex items-center justify-center h-full">
-          <div className="text-center">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" />
-            <p className="mt-4 text-muted-foreground">Loading...</p>
-          </div>
-        </div>
-      </Layout>
-    );
-  }
-
-  if (error || !photographer) {
-    return (
-      <Layout fullPage>
-        <SEO title="About - Error" description="Error loading photographer profile" />
-        <div className="flex items-center justify-center h-full">
-          <div className="text-center max-w-md px-4">
-            <p className="text-destructive font-semibold">Error loading profile</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {error || "Could not load photographer profile"}
-            </p>
-          </div>
+      <Layout>
+        <SEO title="About" description="About Bash Amuneni" />
+        <div className="min-h-[60vh] flex items-center justify-center text-sm text-[color:var(--muted-foreground)]">
+          {error || 'Loading…'}
         </div>
       </Layout>
     );
   }
 
   return (
-    <Layout fullPage>
+    <Layout>
       <SEO
-        title={`About ${photographer.name} - Portrait Photographer`}
+        title={`About ${photographer.name} — Poet & Performer`}
         description={photographer.tagline}
         image={photographer.portrait}
         type="profile"
         structuredData={structuredData}
       />
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <PageHeader label="About" title="About Bash" intro={photographer.tagline} />
       </div>
       <AboutPageLayout photographer={photographer} />

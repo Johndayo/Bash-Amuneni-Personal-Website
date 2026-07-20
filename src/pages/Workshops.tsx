@@ -1,10 +1,8 @@
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
 import { SEO } from "@/components/seo/SEO";
-import type { GalleryImage } from "@/types/gallery";
 
-const AREAS: string[] = [
+const AREAS = [
   "Creative Writing",
   "Youth Literary Development",
   "Poetry Slam Preparation",
@@ -16,7 +14,9 @@ const AREAS: string[] = [
   "Spoken Word Delivery",
 ];
 
-const FACILITATIONS: { year: string; entry: string }[] = [
+const AREA_STYLES = ["", "pill--blue", "pill--lime", "pill--purple"];
+
+const FACILITATIONS = [
   { year: "2025", entry: "Poetry Workshop Facilitator, Victorious Festival, Portsmouth" },
   { year: "2025", entry: "Resident Workshops, Portsmouth Football Club (Poet-in-Residence)" },
   { year: "2024", entry: "Secondary Schools Poetry Coach, All African Women Poetry Festival, Accra" },
@@ -26,101 +26,75 @@ const FACILITATIONS: { year: string; entry: string }[] = [
   { year: "2023", entry: "Poetry Workshop, HIASFEST National Teen Literary Festival" },
   { year: "2022", entry: "Poetry Workshop, Korean Cultural Centre, Abuja" },
   { year: "2021", entry: "Judge, Go Digital Youth Spoken Word Contest, French Institute, Abuja" },
-  { year: "2017–present", entry: "Self-Funded Quarterly Performance Poetry Class" },
+  { year: "2017 → Now", entry: "Self-Funded Quarterly Performance Poetry Class" },
 ];
-
-const PLACEHOLDER_IMAGES: GalleryImage[] = Array.from({ length: 6 }, (_, i) => ({
-  id: `workshops-${i + 1}`,
-  src: "/placeholder.svg",
-  alt: `Workshop ${i + 1}`,
-  aspectRatio: 1.5,
-  caption: { subject: "Workshops", profession: "Facilitation" },
-  metadata: { title: "Workshop", year: "", series: "workshops" },
-}));
-
-const heading =
-  "font-serif text-2xl sm:text-3xl lg:text-[2rem] leading-tight font-bold text-foreground";
 
 export default function Workshops() {
   return (
-    <Layout fullPage>
+    <Layout>
       <SEO
         title="Workshops & Facilitation — Bash Amuneni"
         description="Creative writing workshops, poetry slam coaching, and performance training."
         type="website"
       />
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
         <PageHeader
           label="Facilitation"
-          title="Workshops & Facilitation"
-          intro="Beyond the stage, Bash Amuneni trains the next generation of poets — in voice, craft and the discipline of performance."
+          title="Workshops"
+          intro="Beyond the stage — training the next generation of poets in voice, craft and the discipline of performance."
         />
+      </div>
 
-        {/* 2. STATS HIGHLIGHT */}
-        <section className="py-12 sm:py-20 section-divider text-center">
-          <div className="font-serif text-7xl sm:text-8xl lg:text-[10rem] leading-none font-bold text-foreground tracking-tight">
+      {/* Big stat */}
+      <section className="dot-grid-dark">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 text-center text-white">
+          <div className="text-[100px] sm:text-[160px] lg:text-[220px] font-bold tracking-[-0.05em] leading-none">
             500+
           </div>
-          <div className="mt-3 sm:mt-4 text-lg sm:text-xl font-semibold text-foreground">
-            Young Poets Trained
-          </div>
-          <div className="mt-2 text-sm sm:text-base text-gray-500">
-            Ages 7–25 · Self-funded quarterly classes since 2017
-          </div>
-        </section>
-
-        {/* 3. WORKSHOP AREAS */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Workshop Areas</h2>
-          <ul className="mt-6 sm:mt-8 flex flex-wrap gap-2 sm:gap-3">
-            {AREAS.map((a) => (
-              <li
-                key={a}
-                className="px-4 py-2 border border-[#DDD5C8] rounded-[2px] text-xs sm:text-sm text-gray-700 bg-white"
-              >
-                {a}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      {/* 4. GALLERY */}
-      <section className="pb-12 sm:pb-20">
-        <FilmstripGallery images={PLACEHOLDER_IMAGES} />
+          <p className="mt-4 text-xl font-semibold">Young Poets Trained</p>
+          <p className="mt-2 text-sm text-white/60">Ages 7–25 · Self-funded quarterly classes since 2017</p>
+        </div>
       </section>
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-        {/* 5. YOUTH DEVELOPMENT */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Raising Young Poets</h2>
-          <p className="mt-6 sm:mt-8 text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed text-gray-700 max-w-3xl">
-            Since 2017, Bash Amuneni has run a self-funded quarterly performance poetry class for
-            young poets aged 7–25, training hundreds in voice, structure, delivery, confidence,
-            storytelling and stage discipline. His work reflects his belief that poetry is not only
-            art, but a tool for self-expression, leadership and cultural participation.
-          </p>
-        </section>
+      {/* Workshop areas */}
+      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <span className="section-label">Areas</span>
+        <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Workshop Areas</h2>
+        <ul className="mt-10 flex flex-wrap gap-3">
+          {AREAS.map((a, i) => (
+            <li key={a}><span className={`pill ${AREA_STYLES[i % AREA_STYLES.length]}`}>{a}</span></li>
+          ))}
+        </ul>
+      </section>
 
-        {/* 6. FACILITATION HISTORY */}
-        <section className="py-12 sm:py-20 section-divider">
-          <h2 className={heading}>Selected Facilitations</h2>
-          <ol className="relative border-l border-gray-200 ml-3 mt-6 sm:mt-8">
-            {FACILITATIONS.map((f, i) => (
-              <li key={i} className="pl-6 pb-5 last:pb-0 relative">
-                <span className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-foreground" />
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
-                  <span className="font-serif text-sm sm:text-base font-bold text-foreground w-28 flex-shrink-0">
-                    {f.year}
-                  </span>
-                  <span className="text-sm sm:text-base text-gray-700">{f.entry}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
+      {/* Youth development */}
+      <section className="dot-grid-light">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+          <span className="section-label">Youth Development</span>
+          <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Raising Young Poets</h2>
+          <p className="mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-[color:var(--muted-foreground)]">
+            Since 2017, Bash Amuneni has run a self-funded quarterly performance poetry class for young poets aged 7–25 — training hundreds in voice, structure, delivery, confidence, storytelling and stage discipline. His work reflects his belief that poetry is not only art, but a tool for self-expression, leadership and cultural participation.
+          </p>
+        </div>
+      </section>
+
+      {/* Facilitation history */}
+      <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <span className="section-label">History</span>
+        <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Selected Facilitations</h2>
+        <ol className="mt-10 relative border-l border-[color:var(--border)] ml-3 space-y-5">
+          {FACILITATIONS.map((f, i) => (
+            <li key={i} className="pl-6 relative">
+              <span className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-foreground" />
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
+                <span className="font-bold text-sm sm:text-base w-28 flex-shrink-0">{f.year}</span>
+                <span className="text-sm sm:text-base text-[color:var(--muted-foreground)]">{f.entry}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
     </Layout>
   );
 }

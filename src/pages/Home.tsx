@@ -2,55 +2,112 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { usePortfolio } from "@/context/PortfolioContext";
-import { GallerySkeleton } from "@/components/gallery/GallerySkeleton";
 import { SEO } from "@/components/seo/SEO";
-import { Button } from "@/components/ui/button";
 import { PressKitModal } from "@/components/press/PressKitModal";
-import { Mail, Phone, Twitter, Instagram, Linkedin, ArrowRight } from "lucide-react";
+import { ArrowRight, Plus, Minus, Linkedin, Instagram, Twitter, Star, Quote } from "lucide-react";
 
-const CONTACTS = [
-  { icon: Mail, label: "basiruamuneni@gmail.com", href: "mailto:basiruamuneni@gmail.com", external: false },
-  { icon: Phone, label: "+44 7721 523500", href: "tel:+447721523500", external: false },
-  { icon: Twitter, label: "@Bash_Amuneni", href: "https://twitter.com/Bash_Amuneni", external: true },
-  { icon: Instagram, label: "@bashamuneni", href: "https://instagram.com/bashamuneni", external: true },
-  { icon: Linkedin, label: "Bash Amuneni", href: "https://www.linkedin.com/in/bash-amuneni/", external: true },
+const ROLES = [
+  { label: "Poet", cls: "pill--dark", pos: "top-4 left-1/2 -translate-x-1/2" },
+  { label: "Performer", cls: "pill--blue", pos: "top-1/3 -left-4 sm:left-0" },
+  { label: "Cultural Producer", cls: "pill--purple", pos: "bottom-1/3 -right-4 sm:right-0" },
+  { label: "Educator", cls: "pill--lime", pos: "bottom-4 left-1/2 -translate-x-1/2" },
 ];
 
-const STATS = [
-  { figure: "10+", label: "Years performing & teaching" },
-  { figure: "500+", label: "Young poets trained" },
-  { figure: "4", label: "Continents" },
-  { figure: "2025", label: "Poet-in-Residence, Portsmouth FC" },
+const ABOUT_ITEMS = [
+  { title: "Poet", body: "A decade of published, commissioned and performed poetry — carrying an African poetic voice into international literary spaces." },
+  { title: "Performer", body: "From inaugurations to festival stages across four continents — spoken-word crafted for presence, memory and audience." },
+  { title: "Cultural Producer", body: "Co-founder of Abuja International Poetry Festival, General Manager of Abuja Literary Society, and cultural ambassador for global poetry bodies." },
+  { title: "Educator", body: "500+ young poets trained through self-funded quarterly classes, school programmes and international masterclasses." },
+];
+
+const PROJECTS = [
+  {
+    title: "There Is a Lunatic in Every Town",
+    kind: "Poetry Collection",
+    year: "2017",
+    img: "/images/bash-kente.jpg",
+    tags: [{ l: "Author", c: "" }, { l: "Poet", c: "pill--blue" }],
+    bg: "bg-white",
+  },
+  {
+    title: "Pompey Forever",
+    kind: "Portsmouth FC Residency",
+    year: "2025",
+    img: "/images/bash-stage.jpg",
+    tags: [{ l: "Poet-in-Residence", c: "pill--purple" }, { l: "Commission", c: "" }],
+    bg: "bg-[#F2F2F2]",
+  },
+  {
+    title: "Abuja International Poetry Festival",
+    kind: "Cultural Producer",
+    year: "2017 → Now",
+    img: "/images/bash-portrait.jpg",
+    tags: [{ l: "Co-Founder", c: "pill--lime" }, { l: "Producer", c: "" }],
+    bg: "bg-white",
+  },
+];
+
+const OTHER = [
+  { to: "/on-stage", label: "On Stage", img: "/images/bash-stage.jpg" },
+  { to: "/on-page", label: "On Page", img: "/images/bash-kente.jpg" },
+  { to: "/workshops", label: "Workshops", img: "/images/bash-portrait.jpg" },
+];
+
+const SOCIALS = [
+  { Icon: Linkedin, label: "Linkedin", href: "https://www.linkedin.com/in/bash-amuneni/" },
+  { Icon: Instagram, label: "Instagram", href: "https://www.instagram.com/bashamuneni/" },
+  { Icon: Twitter, label: "X/Twitter", href: "https://x.com/Bash_Amuneni" },
+];
+
+const CAREER = [
+  { role: "Poet-in-Residence", org: "Portsmouth Football Club", years: "2025 → Now", side: "left" },
+  { role: "General Manager", org: "Abuja Literary Society", years: "2020 → Now", side: "right" },
+  { role: "Co-Founder", org: "Abuja Int'l Poetry Festival", years: "2017 → Now", side: "left" },
+  { role: "Nigeria Ambassador", org: "World Poetry Slam Org.", years: "2019 → Now", side: "right" },
+];
+
+const TESTIMONIALS = [
+  {
+    quote: "Bash brings a rare authority to the stage — every line lands with intention.",
+    name: "Festival Director",
+    role: "Poetry Africa, Durban",
+  },
+  {
+    quote: "His workshops changed how our students think about voice and craft. Formidable teacher.",
+    name: "Programme Lead",
+    role: "Secondary Schools Slam",
+  },
+  {
+    quote: "A cultural producer who understands both the poem and the room it lives in.",
+    name: "Institutional Client",
+    role: "European Cultural Body",
+  },
+];
+
+const ARTICLES = [
+  { date: "2025", title: "Pompey Forever — Portsmouth FC Poem", href: "/on-page", img: "/images/bash-stage.jpg" },
+  { date: "2024", title: "D-Day 80 — Express FM Portsmouth", href: "/on-page", img: "/images/bash-portrait.jpg" },
+  { date: "2024", title: "There Is a Lunatic in Every Town — Live", href: "/on-page", img: "/images/bash-kente.jpg" },
 ];
 
 export default function Home() {
   const { photographer, loading, error } = usePortfolio();
   const [pressOpen, setPressOpen] = useState(false);
+  const [openIdx, setOpenIdx] = useState(0);
 
-  if (loading) {
+  if (loading || error || !photographer) {
     return (
-      <Layout fullPage>
-        <SEO title="Loading..." description="Loading site" />
-        <div className="h-full flex items-center justify-center">
-          <GallerySkeleton />
-        </div>
-      </Layout>
-    );
-  }
-
-  if (error || !photographer) {
-    return (
-      <Layout fullPage>
-        <SEO title="Error" description="Error loading site" />
-        <div className="flex items-center justify-center h-full px-4 text-center">
-          <p className="text-destructive">{error || "Could not load site"}</p>
+      <Layout>
+        <SEO title="Bash Amuneni" description="Poet · Performer · Cultural Producer" />
+        <div className="min-h-[60vh] flex items-center justify-center text-sm text-[color:var(--muted-foreground)]">
+          {error ? error : "Loading…"}
         </div>
       </Layout>
     );
   }
 
   return (
-    <Layout fullPage>
+    <Layout>
       <SEO
         title={`${photographer.name} — ${photographer.tagline}`}
         description={photographer.bio}
@@ -58,235 +115,303 @@ export default function Home() {
         type="website"
       />
 
-      {/* 1. FULL-BLEED HERO */}
-      <section
-        className="relative w-screen left-1/2 -translate-x-1/2 min-h-[90vh] flex items-center overflow-hidden"
-      >
-        <img
-          src="/images/bash-portrait.jpg"
-          alt={`Portrait of ${photographer.name}`}
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: "center top" }}
-          loading="eager"
-        />
-        {/* Mobile overlay */}
-        <div
-          className="absolute inset-0 sm:hidden"
-          style={{ background: "rgba(44,24,16,0.75)" }}
-        />
-        {/* Desktop gradient overlay */}
-        <div
-          className="absolute inset-0 hidden sm:block"
-          style={{
-            background:
-              "linear-gradient(to right, rgba(44,24,16,0.82) 40%, rgba(44,24,16,0.1) 100%)",
-          }}
-        />
-
-        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
-          <div className="max-w-2xl text-center sm:text-left" style={{ color: "#FAF8F5" }}>
-            <p
-              className="text-xs sm:text-sm font-sans"
-              style={{
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                color: "#FAF8F5",
-              }}
-            >
-              Poet · Performer · Cultural Producer
-            </p>
-            <h1
-              className="mt-5 sm:mt-6 font-serif font-bold leading-[1.05]"
-              style={{
-                color: "#FAF8F5",
-                fontSize: "clamp(2.5rem, 8vw, 4.5rem)",
-                letterSpacing: "-0.01em",
-              }}
-            >
-              {photographer.name}
+      {/* 1. HERO */}
+      <section className="dot-grid-white">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h1 className="text-[52px] sm:text-[72px] lg:text-[96px] font-bold tracking-[-0.03em] leading-[0.95] text-foreground">
+              Bash<br />Amuneni
             </h1>
-            <p
-              className="mt-4 sm:mt-5 italic"
-              style={{
-                fontFamily: "Georgia, serif",
-                color: "#FAF8F5",
-                fontSize: "clamp(1rem, 2vw, 1.25rem)",
-                lineHeight: 1.5,
-              }}
-            >
-              2025 Poet-in-Residence, Portsmouth Football Club
+            <p className="mt-6 text-base sm:text-lg text-[color:var(--muted-foreground)] max-w-md">
+              I write, perform and produce poetry that moves between stage, page and public commission — carrying an African poetic voice into international spaces.
             </p>
-            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center sm:justify-start">
-              <Button
-                asChild
-                size="lg"
-                style={{ backgroundColor: "#FAF8F5", color: "#2C1810" }}
-                className="hover:opacity-90"
-              >
-                <Link to="/commissions">Booking & Enquiries</Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => setPressOpen(true)}
-                style={{
-                  borderColor: "#FAF8F5",
-                  color: "#FAF8F5",
-                  backgroundColor: "transparent",
-                }}
-                className="hover:bg-white/10"
-              >
-                Press Kit
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12">
-
-        {/* 2. STATS BAR */}
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 section-divider border-b border-[#DDD5C8] py-8 sm:py-10">
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <div className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
-                {s.figure}
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Link to="/commissions" className="arrow-btn">
+                Let's connect
+                <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
+              </Link>
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-2">
+                  {["/images/bash-stage.jpg", "/images/bash-kente.jpg", "/images/bash-portrait.jpg"].map((src, i) => (
+                    <img key={i} src={src} alt="" className="w-8 h-8 rounded-full object-cover ring-2 ring-background" />
+                  ))}
+                </div>
+                <div className="text-xs text-[color:var(--muted-foreground)] leading-tight">
+                  <div className="flex text-amber-500 gap-0.5">
+                    {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3 h-3 fill-current" />)}
+                  </div>
+                  Trusted across four continents
+                </div>
               </div>
-              <div className="mt-1 text-xs sm:text-sm text-gray-600">{s.label}</div>
             </div>
-          ))}
-        </section>
-
-        {/* 3. FEATURED VIDEO */}
-        <section className="py-12 sm:py-20">
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-6 sm:mb-8">
-            In Performance
-          </h2>
-          <div className="relative w-full aspect-video rounded-sm overflow-hidden shadow-md bg-black">
-            <iframe
-              className="absolute inset-0 w-full h-full"
-              src="https://www.youtube.com/embed/oOAr2zejFxk"
-              title="Watch Bash Perform"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
           </div>
-          <a
-            href="https://www.youtube.com/watch?v=oOAr2zejFxk"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-block text-xs sm:text-sm text-gray-500 hover:text-gray-700 transition-colors"
-          >
-            Watch on YouTube ↗
-          </a>
-        </section>
-      </div>
 
-      {/* LET'S CONNECT */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12 py-12 sm:py-20 section-divider">
-        <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
-          Let's Connect
-        </h2>
-        <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-700 max-w-2xl">
-          For commissions, performances, workshops, or collaborations — Bash is one message away.
-        </p>
-
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
-          {CONTACTS.map(({ icon: Icon, label, href, external }) => (
-            <a
-              key={label}
-              href={href}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="inline-flex items-center gap-3 px-4 py-3 rounded-sm border border-gray-200 bg-white text-sm sm:text-base text-gray-700 hover:text-foreground hover:border-gray-300 transition-colors"
-            >
-              <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
-              <span>{label}</span>
-            </a>
-          ))}
-        </div>
-
-        <div className="mt-8 sm:mt-10">
-          <Button
-            asChild
-            size="lg"
-            className="w-full sm:w-auto bg-foreground text-background hover:bg-foreground/90"
-          >
-            <Link to="/commissions">
-              Start a Conversation <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+          {/* Portrait with dashed ring + floating pills */}
+          <div className="relative flex justify-center">
+            <div className="relative w-[280px] sm:w-[360px] lg:w-[420px] aspect-square">
+              <div className="dashed-ring w-full h-full">
+                <img
+                  src="/images/bash-portrait.jpg"
+                  alt="Bash Amuneni"
+                  className="w-full h-full rounded-full object-cover"
+                />
+              </div>
+              {ROLES.map((r) => (
+                <span key={r.label} className={`pill ${r.cls} absolute ${r.pos} shadow-sm`}>
+                  {r.label}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 4. EXPLORE SECTION — 3-column card grid */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-12 pb-16 sm:pb-20">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          {/* Card 1 — ON STAGE */}
-          <Link
-            to="/on-stage"
-            className="relative h-[380px] group overflow-hidden rounded-sm transition-transform duration-300 hover:-translate-y-1"
-            style={{ backgroundColor: "#2C1810" }}
-          >
-            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-              <span
-                className="text-xs font-sans uppercase"
-                style={{ letterSpacing: "0.12em", color: "rgba(250,248,245,0.65)" }}
-              >
-                On Stage
-              </span>
-              <h3
-                className="mt-2 font-serif text-xl sm:text-2xl"
-                style={{ color: "#FAF8F5", lineHeight: 1.2 }}
-              >
-                Performances &amp; Commissions
-              </h3>
-            </div>
-          </Link>
+      {/* 2. ABOUT ME (light grey) */}
+      <section className="dot-grid-light">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 grid lg:grid-cols-2 gap-12">
+          <div>
+            <span className="section-label">About Me</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              Hello, I'm Bash
+            </h2>
+            <p className="mt-5 text-base text-[color:var(--muted-foreground)] max-w-md">
+              Here you'll find work that spans a decade of poetry across four continents — commissioned, published, performed and taught.
+            </p>
+            <button
+              onClick={() => setPressOpen(true)}
+              className="mt-8 text-sm underline underline-offset-4 text-foreground/70 hover:opacity-70"
+            >
+              Download press kit →
+            </button>
+          </div>
 
-          {/* Card 2 — ON PAGE */}
-          <Link
-            to="/on-page"
-            className="relative h-[380px] group overflow-hidden rounded-sm transition-transform duration-300 hover:-translate-y-1"
-            style={{ backgroundColor: "#F2EDE6" }}
-          >
-            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-              <span
-                className="text-xs font-sans uppercase"
-                style={{ letterSpacing: "0.12em", color: "#9C8472" }}
-              >
-                On Page
-              </span>
-              <h3
-                className="mt-2 font-serif text-xl sm:text-2xl"
-                style={{ color: "#2C1810", lineHeight: 1.2 }}
-              >
-                Published Works &amp; Recordings
-              </h3>
-            </div>
-          </Link>
+          <div>
+            {ABOUT_ITEMS.map((it, i) => {
+              const open = openIdx === i;
+              return (
+                <div key={it.title} className="border-b border-[color:var(--border)]">
+                  <button
+                    className="w-full flex items-center gap-4 py-5 text-left"
+                    onClick={() => setOpenIdx(open ? -1 : i)}
+                  >
+                    <span className={`pill ${["", "pill--blue", "pill--lime", "pill--purple"][i]} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
+                      {i + 1}
+                    </span>
+                    <span className="flex-1 text-lg font-semibold text-foreground">{it.title}</span>
+                    {open ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+                  </button>
+                  {open && (
+                    <p className="pb-6 pl-12 text-sm text-[color:var(--muted-foreground)] max-w-lg">
+                      {it.body}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
-          {/* Card 3 — WORKSHOPS */}
-          <Link
-            to="/workshops"
-            className="relative h-[380px] group overflow-hidden rounded-sm transition-transform duration-300 hover:-translate-y-1"
-            style={{ backgroundColor: "#8B5E3C" }}
-          >
-            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-              <span
-                className="text-xs font-sans uppercase"
-                style={{ letterSpacing: "0.12em", color: "rgba(250,248,245,0.65)" }}
-              >
-                Workshops
-              </span>
-              <h3
-                className="mt-2 font-serif text-xl sm:text-2xl"
-                style={{ color: "#FAF8F5", lineHeight: 1.2 }}
-              >
-                Poetry Education &amp; Facilitation
-              </h3>
+        {/* Pull quote + polaroid strip */}
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 pb-16 sm:pb-24 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">
+            <Quote className="w-8 h-8 mb-3 opacity-40 -scale-x-100" />
+            My mission is to make poetry a living civic art — carried into stages, classrooms and cultural rooms that shape public life.
+          </div>
+          <div className="flex justify-center lg:justify-end gap-2">
+            {["/images/bash-stage.jpg", "/images/bash-kente.jpg", "/images/bash-portrait.jpg", "/images/bash-stage.jpg"].map((src, i) => (
+              <img
+                key={i}
+                src={src}
+                alt=""
+                className="w-20 sm:w-24 h-24 sm:h-28 object-cover bg-white p-1.5 shadow-md"
+                style={{ transform: `rotate(${(i - 1.5) * 4}deg)` }}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. PROJECTS (dark) */}
+      <section className="dot-grid-dark">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 text-white">
+          <div className="text-center max-w-xl mx-auto">
+            <span className="section-label">Projects</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-white">
+              What I'm Proud of
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-white/70">
+              Selected work — commissioned, published or led — across performance, publication and production.
+            </p>
+          </div>
+
+          <div className="mt-14 space-y-5">
+            {PROJECTS.map((p) => (
+              <article key={p.title} className={`${p.bg} rounded-3xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-6 text-[#0A0A0A]`}>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold">{p.title}</h3>
+                  <p className="mt-2 text-sm text-[color:var(--muted-foreground)]">{p.kind}</p>
+                  <p className="text-sm text-[color:var(--muted-foreground)]">{p.year}</p>
+                </div>
+                <div className="flex justify-center">
+                  <div className="dashed-ring w-40 h-40 sm:w-44 sm:h-44">
+                    <img src={p.img} alt={p.title} className="w-full h-full rounded-full object-cover" />
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2 sm:justify-end">
+                  {p.tags.map((t) => <span key={t.l} className={`pill ${t.c}`}>{t.l}</span>)}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-20 text-center">
+            <p className="text-white/80 font-semibold">Other projects</p>
+          </div>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {OTHER.map((o) => (
+              <Link key={o.to} to={o.to} className="relative block rounded-2xl overflow-hidden aspect-[4/3] group hover:opacity-100">
+                <img src={o.img} alt={o.label} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <span className="absolute bottom-4 left-4 text-white font-semibold text-lg">{o.label}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. WHERE TO FIND ME */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid lg:grid-cols-2 gap-12">
+          <div>
+            <span className="section-label">Social Networks</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              Where to Find Me
+            </h2>
+          </div>
+          <ul className="divide-y divide-[color:var(--border)]">
+            {SOCIALS.map(({ Icon, label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between py-5 group hover:opacity-100"
+                >
+                  <span className="inline-flex items-center gap-3">
+                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[color:var(--surface)]">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <span className="text-base font-medium">{label}</span>
+                  </span>
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. CAREER TIMELINE */}
+      <section className="dot-grid-light">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+          <div className="text-center max-w-xl mx-auto">
+            <span className="section-label">Career</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              My Way
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-[color:var(--muted-foreground)]">
+              The journey to now — the roles, residencies and institutions that have shaped this practice.
+            </p>
+          </div>
+
+          <div className="relative mt-14 max-w-3xl mx-auto">
+            <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[color:var(--border)] hidden sm:block" />
+            <ul className="space-y-6 sm:space-y-8">
+              {CAREER.map((c, i) => (
+                <li key={i} className={`sm:grid sm:grid-cols-2 sm:gap-8 relative ${c.side === "right" ? "sm:pl-8" : ""}`}>
+                  <div className={c.side === "right" ? "sm:col-start-2" : ""}>
+                    <div className="bg-white rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm">
+                      <div className="w-10 h-10 rounded-full bg-[color:var(--surface)] border border-[color:var(--border)] flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-foreground text-sm sm:text-base">{c.role}</div>
+                        <div className="text-xs text-[color:var(--muted-foreground)] truncate">{c.org}</div>
+                      </div>
+                      <div className="text-xs text-[color:var(--muted-foreground)] whitespace-nowrap">{c.years}</div>
+                    </div>
+                  </div>
+                  <span className="absolute left-1/2 -translate-x-1/2 top-6 w-2 h-2 rounded-full bg-foreground hidden sm:block" />
+                </li>
+              ))}
+            </ul>
+            <div className="text-center mt-10">
+              <Link to="/about" className="arrow-btn">
+                View Full Career
+                <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
+              </Link>
             </div>
-          </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. TESTIMONIALS */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+          <div className="text-center max-w-xl mx-auto">
+            <span className="section-label">Testimonials</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              People Say
+            </h2>
+          </div>
+          <div className="mt-12 grid md:grid-cols-3 gap-5">
+            {TESTIMONIALS.map((t, i) => (
+              <div key={i} className="bg-[color:var(--surface)] rounded-2xl p-6">
+                <div className="flex text-amber-500 gap-0.5">
+                  {Array.from({ length: 5 }).map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-current" />)}
+                </div>
+                <p className="mt-4 text-sm text-foreground leading-relaxed">{t.quote}</p>
+                <div className="mt-6 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-[color:var(--border)]" />
+                  <div>
+                    <div className="text-sm font-semibold">{t.name}</div>
+                    <div className="text-xs text-[color:var(--muted-foreground)]">{t.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. WHAT I SHARE */}
+      <section className="dot-grid-light">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid lg:grid-cols-2 gap-12">
+          <div>
+            <span className="section-label">Blog</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              What I Share
+            </h2>
+            <p className="mt-4 text-[color:var(--muted-foreground)] max-w-md">
+              Selected recordings, features and public poems — a rolling archive of the work.
+            </p>
+            <div className="mt-10 text-xl font-bold leading-snug max-w-sm">
+              <Quote className="w-7 h-7 mb-3 opacity-40 -scale-x-100" />
+              Poetry is memory made visible. Silence given voice.
+            </div>
+          </div>
+          <ul className="space-y-4">
+            {ARTICLES.map((a) => (
+              <li key={a.title}>
+                <Link to={a.href} className="flex items-center gap-4 bg-white rounded-2xl p-4 hover:opacity-100 hover:shadow-sm transition-shadow">
+                  <img src={a.img} alt="" className="w-20 h-16 rounded-xl object-cover flex-shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs text-[color:var(--muted-foreground)]">{a.date}</div>
+                    <div className="font-semibold text-sm sm:text-base text-foreground truncate">{a.title}</div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[color:var(--muted-foreground)]" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
