@@ -10,9 +10,9 @@ const ROLES = [
   // Mobile positions pull pills inward and space them along the vertical axis
   // so they never overlap under 640px. Desktop keeps the original composition.
   { label: "Poet", cls: "pill--dark", float: "float-1", pos: "top-2 sm:top-4 left-1/2 translate-x-3 sm:translate-x-5" },
-  { label: "Performer", cls: "pill--blue", float: "float-2", pos: "top-[28%] left-2 sm:top-1/3 sm:-left-4 md:left-0" },
-  { label: "Cultural Producer", cls: "pill--purple", float: "float-3", pos: "bottom-[28%] right-2 sm:bottom-1/3 sm:-right-4 md:right-0" },
-  { label: "Educator", cls: "pill--lime", float: "float-4", pos: "bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2" },
+  { label: "Performer", cls: "pill--muted", float: "float-2", pos: "top-[28%] left-2 sm:top-1/3 sm:-left-4 md:left-0" },
+  { label: "Cultural Producer", cls: "pill--muted", float: "float-3", pos: "bottom-[28%] right-2 sm:bottom-1/3 sm:-right-4 md:right-0" },
+  { label: "Educator", cls: "pill--muted", float: "float-4", pos: "bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2" },
 ];
 
 const ABOUT_ITEMS = [
@@ -28,7 +28,7 @@ const PROJECTS = [
     kind: "Poetry Collection",
     year: "2017",
     img: "/images/bash-kente.jpg",
-    tags: [{ l: "Author", c: "" }, { l: "Poet", c: "pill--blue" }],
+    tags: [{ l: "Author", c: "" }, { l: "Poet", c: "pill--muted" }],
     bg: "bg-white",
   },
   {
@@ -36,7 +36,7 @@ const PROJECTS = [
     kind: "Portsmouth FC Residency",
     year: "2025",
     img: "/images/bash-stage.jpg",
-    tags: [{ l: "Poet-in-Residence", c: "pill--purple" }, { l: "Commission", c: "" }],
+    tags: [{ l: "Poet-in-Residence", c: "pill--muted" }, { l: "Commission", c: "" }],
     bg: "bg-[#F2F2F2]",
   },
   {
@@ -44,7 +44,7 @@ const PROJECTS = [
     kind: "Cultural Producer",
     year: "2017 → Now",
     img: "/images/bash-portrait.jpg",
-    tags: [{ l: "Co-Founder", c: "pill--lime" }, { l: "Producer", c: "" }],
+    tags: [{ l: "Co-Founder", c: "pill--muted" }, { l: "Producer", c: "" }],
     bg: "bg-white",
   },
 ];
@@ -261,7 +261,7 @@ export default function Home() {
                     className="w-full flex items-center gap-4 py-5 text-left"
                     onClick={() => setOpenIdx(open ? -1 : i)}
                   >
-                    <span className={`pill ${["", "pill--blue", "pill--lime", "pill--purple"][i]} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
+                    <span className={`pill ${["", "pill--muted", "", "pill--muted"][i]} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
                       {i + 1}
                     </span>
                     <span className="flex-1 text-lg font-semibold text-foreground">{it.title}</span>
