@@ -92,9 +92,55 @@ const ARTICLES = [
   { date: "2024", title: "There Is a Lunatic in Every Town — Live", href: "/on-page", img: "/images/bash-kente.jpg" },
 ];
 
+const PRESS_ITEMS = [
+  { category: "UK & Civic", publication: "National Literacy Trust", title: "A Poem for Your Club — Portsmouth FC Poet-in-Residence Programme", url: "https://literacytrust.org.uk/programmes/sport-and-literacy/a-poem-for-your-club/" },
+  { category: "UK & Civic", publication: "Portsmouth FC Official", title: "Trophies Take Pride of Place at Portsmouth 100 Service", url: "https://www.portsmouthfc.co.uk/news/2026/march/11/trophies-take-pride-of-place-at-portsmouth100-service/" },
+  { category: "UK & Civic", publication: "Portsmouth City Council", title: "Creativity Meets Imagination as Portsmouth BookFest Returns", url: "https://www.portsmouth.gov.uk/creativity-meets-imagination-as-portsmouth-bookfest-returns/" },
+  { category: "UK & Civic", publication: "Portsmouth Creates", title: "Portsmouth BookFest Adults Programme — In Our Words 2026", url: "https://portsmouthcreates.co.uk/2026/02/portsmouth-bookfest-adults-programme-in-our-words-2026/" },
+  { category: "UK & Civic", publication: "Black History Month UK", title: "Bash Amuneni — Spoken Word Masterclass", url: "https://www.blackhistorymonth.org.uk/article/listings/region/portsmouth/bash-amuneni-spoken-word-masterclass/" },
+  { category: "UK & Civic", publication: "Southsea Folk", title: "There Is a Lunatic in Portsmouth", url: "https://southseafolk.uk/there-is-a-lunatic-in-portsmouth/" },
+  { category: "UK & Civic", publication: "World of Chatterton", title: "Back of the Net", url: "https://www.worldofchatterton.com/back-of-the-net.html" },
+  { category: "UK & Civic", publication: "Portsmouth.co.uk", title: "Portsmouth Voices Take on the Solent at LitFest26", url: "https://www.portsmouth.co.uk/community/portsmouth-voices-take-on-the-solent-at-litfest26-5596742" },
+  { category: "International Institutions", publication: "NCDI Poverty Network", title: "Nigerian Artist Turns PEN-Plus into Poetry", url: "https://www.ncdipoverty.org/blog/bash-amuneni-spoken-word" },
+  { category: "International Institutions", publication: "World Intellectual Property Organisation", title: "Young Artists in the WIPO National Design Competition — UN House Abuja", url: "https://www.wipo.int/en/web/office-nigeria/w/news/2024/young-artists-in-the-wipo-national-design-competition-showcase-their-artwork-at-the-united-nations-house-abuja" },
+  { category: "International Institutions", publication: "WIPO Nigeria", title: "Secondary Schools Poetry Slam 2023", url: "https://www.wipo.int/en/web/office-nigeria/w/news/2023/news_0012" },
+  { category: "International Institutions", publication: "TED / TEDx", title: "TEDxGarki — Good Governance vs Inequality and Xenophobia", url: "https://www.ted.com/tedx/events/13932" },
+  { category: "Literary & Press", publication: "Konya Shamsrumi Review", title: "Portsmouth Football Club Appoints Bash Amuneni as Poet-in-Residence", url: "https://shamsrumi.org/portsmouth-football-club-appoints-bash-amuneni-as-new-poet-in-residence/" },
+  { category: "Literary & Press", publication: "Konya Shamsrumi Review", title: "Poets Talk: 5 Questions with Bash Amuneni", url: "https://shamsrumi.org/poets-talk-5-questions-with-bash-amuneni/" },
+  { category: "Literary & Press", publication: "Konya Shamsrumi Poetry", title: "Hero Worship — KSR 31 Days of Poetry", url: "https://shamsrumi.org/heroworship-bashamuneni/" },
+  { category: "Literary & Press", publication: "Poetry Africa — University of KwaZulu-Natal", title: "Bash Amuneni — 23rd Poetry Africa Featured Poets", url: "https://poetryafrica.ukzn.ac.za/category/23rd-poetry-africa/poets/" },
+  { category: "Literary & Press", publication: "UKZN", title: "Gearing Up for the 28th Poetry Africa Festival", url: "https://ukzn.ac.za/news/gearing-up-for-28th-poetry-africa-festival/" },
+  { category: "Literary & Press", publication: "Brittle Paper", title: "LIPFest 2019 — Guest List, Panels & Performances", url: "https://brittlepaper.com/2019/10/lipfest2019-guest-list-panels/" },
+  { category: "Literary & Press", publication: "Brittle Paper", title: "Lagos International Poetry Festival 2019 — Recap", url: "https://brittlepaper.com/2019/12/photos-recap-lagos-international-poetry-festival-2019-panels-performances-workshops-more/" },
+  { category: "Literary & Press", publication: "YNaija", title: "#Art99 — 99 Most Influential Nigerians in Art", url: "https://ynaija.com/ynaijaart99-peju-alatise-david-uzochukwu-ayobola-kekere-ekun-the-99-most-influential-nigerians-in-art/5/" },
+  { category: "Literary & Press", publication: "Vanguard News", title: "Reclaiming Truth at 2025 Aké Festival", url: "https://www.vanguardngr.com/2025/11/reclaiming-truth-at-2025-ake-festival/" },
+  { category: "Literary & Press", publication: "Vanguard News", title: "On Bash Amuneni's There Is a Lunatic in Every Town", url: "https://vanguardngr.com/2022/09/on-bash-amunenis-there-is-a-lunatic-in-every-town/" },
+  { category: "Literary & Press", publication: "The Newcastle Review", title: "Feature — Bash S. Amuneni", url: "https://www.thenewcastlereview.org/tag/bash-s-amuneni/" },
+  { category: "Literary & Press", publication: "New Telegraph", title: "Aesthetic & Thematic Analysis of Amuneni's There Is a Lunatic in Every Town", url: "https://newtelegraphng.com/aesthetic-thematic-analysis-of-amunenis-there-is-a-lunatic-in-every-town/" },
+  { category: "Literary & Press", publication: "Daily Trust", title: "I Was Honoured to Perform at Presidential Inauguration — Poet", url: "https://dailytrust.com/i-was-honoured-to-perform-at-presidential-inauguration-poet/" },
+  { category: "Literary & Press", publication: "Daily Trust", title: "There Is a Lunatic in Every Town Set to Hit Bookstores", url: "https://dailytrust.com/there-is-a-lunatic-in-every-town-set-to-hit-bookstores/" },
+  { category: "Literary & Press", publication: "Daily Trust", title: "AWF Rolls Out Carpet for Amuneni, Ogberi and Onwualu", url: "https://dailytrust.com/awf-rolls-out-carpet-for-amuneni-ogberi-and-onwualu/" },
+  { category: "Literary & Press", publication: "The Joe Ushie Poetry Prize", title: "Judging Panel — 2027", url: "https://joeushiepoetryprize.com/2027-judges/" },
+  { category: "Literary & Press", publication: "The Arts Muse Fair", title: "Poet Today — Bash Amuneni", url: "https://www.thearts-musefair.com/2020/04/poet-today-bash-amuneni-arts-muse-fair.html" },
+  { category: "Literary & Press", publication: "Sevhage Publishers", title: "Benue Book and Arts Festival 2019", url: "https://sevhage.com/2019/08/26/the-benue-book-and-arts-festival-and-a-changing-narrative/" },
+  { category: "Literary & Press", publication: "Sevhage Publishers", title: "BBAAF Nottingham Debut 2025", url: "https://sevhage.com/2025/01/15/bbaafnottinghamdebut2025/" },
+  { category: "Literary & Press", publication: "Poetry Potion", title: "Poetry Seen — 23rd Poetry Africa", url: "https://www.poetrypotion.com/poetry-seen-23rd-poetry-africa-7-12-october-2019/" },
+  { category: "Literary & Press", publication: "Wawa Book Review", title: "Humans, Psychology & Sociology — Circle of Mutual Influence", url: "https://wawabookreview.com/humans-psychology-sociology-circle-of-mutual-influence/" },
+  { category: "Literary & Press", publication: "Journal of African Youth Literature", title: "Author Archives — Bash Amuneni", url: "https://jaylit.com/author/bash-amuneni/" },
+  { category: "Literary & Press", publication: "The Luvvie", title: "Poetry Africa — Focus on Women Poets", url: "https://theluvvie.com/2019/10/07/poetry-africa-focus-on-women-poets/" },
+  { category: "Literary & Press", publication: "Independent Nigeria", title: "Poetry Festival Ends Showcasing Africa's Culture & Products", url: "https://independent.ng/poetry-festival-ends-showcasing-africas-culture-products/" },
+  { category: "Literary & Press", publication: "Korean Cultural Centre Nigeria", title: "Creative Workshop Feature", url: "https://ngr.korean-culture.org/en/298/board/247/read/95964" },
+  { category: "Published Works", publication: "Amazon UK", title: "There Is a Lunatic in Every Town — Poetry Collection (Kindle)", url: "https://www.amazon.co.uk/There-lunatic-Every-Town-Amuneni-ebook/dp/B07RSG9VV1" },
+  { category: "Published Works", publication: "Amazon US", title: "Audiobook — Narrated by Bash Amuneni", url: "https://us.amazon.com/dp/B08LQZ6638" },
+  { category: "Published Works", publication: "Amazon UK", title: "Back of the Net — Fantastic Football Poetry", url: "https://www.amazon.co.uk/Back-Net-Fantastic-Football-Poetry/dp/1782707085" },
+  { category: "Published Works", publication: "Journal of African Youth Literature", title: "Issue 9", url: "https://jaylit.com/issue-9/" },
+  { category: "Published Works", publication: "Attenborough Centre, University of Sussex", title: "Festival of Ideas — African Storytelling Fiesta", url: "https://attenboroughcentre.com/events/5097/festival-of-ideas-african-storytelling-fiesta-a-journey-into-african-knowledges-organised-by-namse-peter-udosen" },
+];
+
 export default function Home() {
   const { photographer, loading, error } = usePortfolio();
   const [pressOpen, setPressOpen] = useState(false);
+  const [pressExpanded, setPressExpanded] = useState(false);
   const [openIdx, setOpenIdx] = useState(0);
   const pillsRef = useRef<HTMLDivElement | null>(null);
   const [pillsVisible, setPillsVisible] = useState(true);
@@ -399,6 +445,68 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6b. WRITTEN ABOUT */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="section-label">Press & Media</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              Written About
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-[color:var(--muted-foreground)]">
+              Features, interviews and mentions across literary, cultural and civic platforms.
+            </p>
+          </div>
+
+          <blockquote className="mt-12 max-w-3xl mx-auto text-center">
+            <p className="text-lg sm:text-xl font-medium text-foreground leading-relaxed">
+              "Bash Amuneni is one of Nigeria's foremost performance poets — listed among the 50 most influential poets in Nigeria in 2016, 2017 and 2018, and among the 100 most influential Nigerian writers under 40."
+            </p>
+            <footer className="mt-4 text-sm text-[color:var(--muted-foreground)]">
+              — Konya Shamsrumi Literary Review
+            </footer>
+          </blockquote>
+
+          <div className="mt-12 border-t border-[color:var(--border)]">
+            {(pressExpanded ? PRESS_ITEMS : PRESS_ITEMS.slice(0, 8)).map((item, i) => (
+              <a
+                key={`${item.publication}-${i}`}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start sm:items-center justify-between gap-4 py-5 border-b border-[color:var(--border)] hover:bg-[#F5F5F5] transition-colors px-1 -mx-1"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs text-[color:var(--muted-foreground)] uppercase tracking-wide">
+                    {item.category}
+                  </div>
+                  <div className="mt-1 text-sm sm:text-base font-bold text-foreground">
+                    {item.publication}
+                  </div>
+                  <div className="mt-0.5 text-sm text-[color:var(--muted-foreground)]">
+                    {item.title}
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-[color:var(--muted-foreground)] flex-shrink-0 transition-transform group-hover:translate-x-1" />
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => setPressExpanded((v) => !v)}
+              className="arrow-btn"
+            >
+              {pressExpanded ? "Show less" : "Show all"}
+              <span className="arrow-btn__icon">
+                <ArrowRight className={`w-4 h-4 transition-transform ${pressExpanded ? "rotate-180" : ""}`} />
+              </span>
+            </button>
           </div>
         </div>
       </section>
