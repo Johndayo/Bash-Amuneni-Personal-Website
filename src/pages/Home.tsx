@@ -140,6 +140,7 @@ const PRESS_ITEMS = [
 export default function Home() {
   const { photographer, loading, error } = usePortfolio();
   const [pressOpen, setPressOpen] = useState(false);
+  const [pressExpanded, setPressExpanded] = useState(false);
   const [openIdx, setOpenIdx] = useState(0);
   const pillsRef = useRef<HTMLDivElement | null>(null);
   const [pillsVisible, setPillsVisible] = useState(true);
