@@ -14,7 +14,7 @@ const AREAS = [
   "Spoken Word Delivery",
 ];
 
-const AREA_STYLES = ["", "pill--blue", "pill--lime", "pill--purple"];
+const AREA_STYLES = ["", "pill--muted", "", "pill--muted"];
 
 const FACILITATIONS = [
   { year: "2025", entry: "Poetry Workshop Facilitator, Victorious Festival, Portsmouth" },

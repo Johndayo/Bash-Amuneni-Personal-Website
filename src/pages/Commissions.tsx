@@ -53,7 +53,7 @@ export default function Commissions() {
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {SERVICES.map((s, i) => (
               <article key={s.title} className="bg-white rounded-2xl p-6">
-                <span className={`pill ${["", "pill--blue", "pill--lime", "pill--purple"][i % 4]} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
+                <span className={`pill ${i === 0 ? "pill--dark" : "pill--muted"} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
@@ -70,7 +70,7 @@ export default function Commissions() {
         <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight">Institutions & Partners</h2>
         <div className="mt-10 flex flex-wrap gap-3">
           {INSTITUTIONS.map((name, i) => (
-            <span key={name} className={`pill ${["", "pill--blue", "pill--lime", "pill--purple"][i % 4]}`}>
+            <span key={name} className={`pill ${["", "pill--muted", "", "pill--muted"][i % 4]}`}>
               {name}
             </span>
           ))}

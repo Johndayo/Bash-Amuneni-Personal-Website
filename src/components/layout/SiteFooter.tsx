@@ -46,7 +46,7 @@ export function SiteFooter() {
                 <span
                   key={r}
                   className={`pill ${
-                    ["", "pill--blue", "pill--lime", "pill--purple"][i]
+                    ["", "pill--muted", "", "pill--muted"][i]
                   }`}
                 >
                   {r}

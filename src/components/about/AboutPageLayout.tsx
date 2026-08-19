@@ -95,7 +95,7 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
           {HIGHLIGHTS.map((h, i) => (
             <div key={h.title} className="bg-[color:var(--surface)] rounded-2xl p-6">
               <div className="flex items-center gap-3">
-                <span className={`pill ${["", "pill--blue", "pill--lime", "pill--purple"][i % 4]} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
+                <span className={`pill ${i === 0 ? "pill--dark" : "pill--muted"} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
                   {i + 1}
                 </span>
                 <h3 className="text-lg font-semibold">{h.title}</h3>
@@ -135,7 +135,7 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
         <ul className="mt-8 flex flex-wrap gap-3">
           {AFFILIATIONS.map((a, i) => (
             <li key={a}>
-              <span className={`pill ${["", "pill--blue", "pill--lime", "pill--purple", ""][i % 5]}`}>{a}</span>
+              <span className={`pill ${["", "pill--muted", "", "pill--muted", ""][i % 5]}`}>{a}</span>
             </li>
           ))}
         </ul>
