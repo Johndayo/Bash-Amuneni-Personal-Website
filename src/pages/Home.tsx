@@ -449,6 +449,68 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 6b. WRITTEN ABOUT */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="section-label">Press & Media</span>
+            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              Written About
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-[color:var(--muted-foreground)]">
+              Features, interviews and mentions across literary, cultural and civic platforms.
+            </p>
+          </div>
+
+          <blockquote className="mt-12 max-w-3xl mx-auto text-center">
+            <p className="text-lg sm:text-xl font-medium text-foreground leading-relaxed">
+              "Bash Amuneni is one of Nigeria's foremost performance poets — listed among the 50 most influential poets in Nigeria in 2016, 2017 and 2018, and among the 100 most influential Nigerian writers under 40."
+            </p>
+            <footer className="mt-4 text-sm text-[color:var(--muted-foreground)]">
+              — Konya Shamsrumi Literary Review
+            </footer>
+          </blockquote>
+
+          <div className="mt-12 border-t border-[color:var(--border)]">
+            {(pressExpanded ? PRESS_ITEMS : PRESS_ITEMS.slice(0, 8)).map((item, i) => (
+              <a
+                key={`${item.publication}-${i}`}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start sm:items-center justify-between gap-4 py-5 border-b border-[color:var(--border)] hover:bg-[#F5F5F5] transition-colors px-1 -mx-1"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs text-[color:var(--muted-foreground)] uppercase tracking-wide">
+                    {item.category}
+                  </div>
+                  <div className="mt-1 text-sm sm:text-base font-bold text-foreground">
+                    {item.publication}
+                  </div>
+                  <div className="mt-0.5 text-sm text-[color:var(--muted-foreground)]">
+                    {item.title}
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-[color:var(--muted-foreground)] flex-shrink-0 transition-transform group-hover:translate-x-1" />
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => setPressExpanded((v) => !v)}
+              className="arrow-btn"
+            >
+              {pressExpanded ? "Show less" : "Show all"}
+              <span className="arrow-btn__icon">
+                <ArrowRight className={`w-4 h-4 transition-transform ${pressExpanded ? "rotate-180" : ""}`} />
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* 7. WHAT I SHARE */}
       <section className="dot-grid-light">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid lg:grid-cols-2 gap-12">
