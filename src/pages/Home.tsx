@@ -261,7 +261,7 @@ export default function Home() {
                     className="w-full flex items-center gap-4 py-5 text-left"
                     onClick={() => setOpenIdx(open ? -1 : i)}
                   >
-                    <span className={`pill ${["", "pill--muted", "", "pill--muted"][i]} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
+                    <span className={`pill ${i === 0 ? "pill--dark" : "pill--muted"} w-8 h-8 justify-center p-0 text-xs font-semibold`}>
                       {i + 1}
                     </span>
                     <span className="flex-1 text-lg font-semibold text-foreground">{it.title}</span>
