@@ -208,24 +208,26 @@
     background-size: 22px 22px;
   }
 
-  /* Pills */
+  /* Pills — monochrome only */
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 6px 14px;
-    border-radius: 9999px;
+    border-radius: 4px;
     font-size: 13px;
     font-weight: 500;
     line-height: 1.2;
     white-space: nowrap;
-    background: #E9E9E9;
-    color: #0A0A0A;
+    background: #F0F0F0;
+    color: #1A1A1A;
+    border: 1px solid #D0D0D0;
   }
-  .pill--dark   { background: #0A0A0A; color: #FFFFFF; }
-  .pill--blue   { background: var(--accent-blue); color: #0A0A0A; }
-  .pill--purple { background: var(--accent-purple); color: #0A0A0A; }
-  .pill--lime   { background: var(--accent-lime); color: #0A0A0A; }
+  .pill--dark   { background: #1A1A1A; color: #F5F5F5; border: none; }
+  .pill--muted,
+  .pill--blue,
+  .pill--purple,
+  .pill--lime   { background: #E5E5E5; color: #4A4A4A; border: none; }
   .pill--outline { background: transparent; border: 1px solid rgba(255,255,255,0.4); color: #FFFFFF; }
 
   /* Arrow button (rounded dark pill with circular arrow) */
