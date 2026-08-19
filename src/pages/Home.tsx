@@ -176,7 +176,7 @@ export default function Home() {
                 <span
                   key={r.label}
                   tabIndex={0}
-                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
+                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
                   style={{ animationDelay: `${i * 4}s` }}
                 >
                   {r.label}
@@ -244,7 +244,7 @@ export default function Home() {
                 key={i}
                 src={src}
                 alt=""
-                className="w-20 sm:w-24 h-24 sm:h-28 object-cover bg-white p-1.5 shadow-md"
+                className="w-20 sm:w-24 h-24 sm:h-28 object-cover bg-white p-1.5"
                 style={{ transform: `rotate(${(i - 1.5) * 4}deg)` }}
               />
             ))}
@@ -351,7 +351,7 @@ export default function Home() {
               {CAREER.map((c, i) => (
                 <li key={i} className={`sm:grid sm:grid-cols-2 sm:gap-8 relative ${c.side === "right" ? "sm:pl-8" : ""}`}>
                   <div className={c.side === "right" ? "sm:col-start-2" : ""}>
-                    <div className="bg-white rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm">
+                    <div className="bg-white rounded-2xl p-4 sm:p-5 flex items-center gap-4">
                       <div className="w-10 h-10 rounded-full bg-[color:var(--surface)] border border-[color:var(--border)] flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="font-semibold text-foreground text-sm sm:text-base">{c.role}</div>
@@ -422,7 +422,7 @@ export default function Home() {
           <ul className="space-y-4">
             {ARTICLES.map((a) => (
               <li key={a.title}>
-                <Link to={a.href} className="flex items-center gap-4 bg-white rounded-2xl p-4 hover:opacity-100 hover:shadow-sm transition-shadow">
+                <Link to={a.href} className="flex items-center gap-4 bg-white rounded-2xl p-4 hover:opacity-100">
                   <img src={a.img} alt="" className="w-20 h-16 rounded-xl object-cover flex-shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="text-xs text-[color:var(--muted-foreground)]">{a.date}</div>

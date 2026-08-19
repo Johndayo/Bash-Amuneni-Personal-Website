@@ -86,7 +86,7 @@ export default function OnPage() {
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-white rounded-2xl p-6 flex items-center justify-between gap-4 hover:opacity-100 hover:shadow-sm transition-shadow"
+                className="group bg-white rounded-2xl p-6 flex items-center justify-between gap-4 hover:opacity-100"
               >
                 <div className="min-w-0">
                   <h3 className="text-base sm:text-lg font-semibold">{p.title}</h3>

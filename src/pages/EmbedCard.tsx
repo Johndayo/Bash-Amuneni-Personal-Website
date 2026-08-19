@@ -12,7 +12,7 @@ const STATS = [
 export default function EmbedCard() {
   return (
     <div className="min-h-screen w-full bg-background p-3 sm:p-4 flex items-start justify-center">
-      <article className="w-full max-w-[640px] bg-white border border-gray-200 rounded-md shadow-sm overflow-hidden">
+      <article className="w-full max-w-[640px] bg-white border border-gray-200 rounded-md overflow-hidden">
         <div className="flex flex-col sm:flex-row">
           {/* Portrait */}
           <div className="sm:w-[200px] sm:flex-shrink-0">
