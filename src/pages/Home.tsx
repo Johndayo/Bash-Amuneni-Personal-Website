@@ -392,8 +392,8 @@ export default function Home() {
           </div>
 
           <div className="relative mt-14 max-w-3xl mx-auto">
-            <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[color:var(--border)] hidden sm:block -z-10" />
-            <ul className="space-y-6 sm:space-y-8">
+            <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[color:var(--border)] hidden sm:block" />
+            <ul className="space-y-6 sm:space-y-8 relative z-0">
               {CAREER.map((c, i) => (
                 <li key={i} className={`sm:grid sm:grid-cols-2 sm:gap-8 relative ${c.side === "right" ? "sm:pl-8" : ""}`}>
                   <div className={c.side === "right" ? "sm:col-start-2" : ""}>
@@ -410,7 +410,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <div className="relative z-10 text-center mt-10">
+            <div className="relative z-10 text-center mt-6 py-4 bg-[#F5F5F5]">
               <Link to="/about" className="arrow-btn">
                 View Full Career
                 <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
