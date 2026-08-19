@@ -176,7 +176,7 @@ export default function Home() {
                 <span
                   key={r.label}
                   tabIndex={0}
-                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
+                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
                   style={{ animationDelay: `${i * 4}s` }}
                 >
                   {r.label}
@@ -244,7 +244,7 @@ export default function Home() {
                 key={i}
                 src={src}
                 alt=""
-                className="w-20 sm:w-24 h-24 sm:h-28 object-cover bg-white p-1.5 shadow-md"
+                className="w-20 sm:w-24 h-24 sm:h-28 object-cover bg-white p-1.5"
                 style={{ transform: `rotate(${(i - 1.5) * 4}deg)` }}
               />
             ))}
@@ -290,7 +290,7 @@ export default function Home() {
           </div>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {OTHER.map((o) => (
-              <Link key={o.to} to={o.to} className="relative block rounded-2xl overflow-hidden aspect-[4/3] group hover:opacity-100">
+              <Link key={o.to} to={o.to} className="relative block rounded-2xl overflow-hidden aspect-[4/3] group hover:bg-[#F5F5F5] transition-colors">
                 <img src={o.img} alt={o.label} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <span className="absolute bottom-4 left-4 text-white font-semibold text-lg">{o.label}</span>
@@ -316,7 +316,7 @@ export default function Home() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between py-5 group hover:opacity-100"
+                  className="flex items-center justify-between py-5 group hover:bg-[#F5F5F5] transition-colors"
                 >
                   <span className="inline-flex items-center gap-3">
                     <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[color:var(--surface)]">
@@ -351,7 +351,7 @@ export default function Home() {
               {CAREER.map((c, i) => (
                 <li key={i} className={`sm:grid sm:grid-cols-2 sm:gap-8 relative ${c.side === "right" ? "sm:pl-8" : ""}`}>
                   <div className={c.side === "right" ? "sm:col-start-2" : ""}>
-                    <div className="bg-white rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm">
+                    <div className="bg-white rounded-2xl p-4 sm:p-5 flex items-center gap-4">
                       <div className="w-10 h-10 rounded-full bg-[color:var(--surface)] border border-[color:var(--border)] flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="font-semibold text-foreground text-sm sm:text-base">{c.role}</div>
@@ -422,7 +422,7 @@ export default function Home() {
           <ul className="space-y-4">
             {ARTICLES.map((a) => (
               <li key={a.title}>
-                <Link to={a.href} className="flex items-center gap-4 bg-white rounded-2xl p-4 hover:opacity-100 hover:shadow-sm transition-shadow">
+                <Link to={a.href} className="flex items-center gap-4 bg-white rounded-2xl p-4 hover:bg-[#F5F5F5] transition-colors">
                   <img src={a.img} alt="" className="w-20 h-16 rounded-xl object-cover flex-shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="text-xs text-[color:var(--muted-foreground)]">{a.date}</div>
