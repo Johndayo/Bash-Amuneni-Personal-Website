@@ -113,7 +113,7 @@ export function PressKitModal({ open, onClose }: PressKitModalProps) {
 
       <div
         ref={dialogRef}
-        className="relative w-full max-w-[640px] max-h-[90vh] overflow-y-auto bg-white rounded-md"
+        className="relative w-full max-w-[640px] max-h-[90vh] overflow-y-auto bg-white rounded-md shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 sticky top-0 bg-white z-10">

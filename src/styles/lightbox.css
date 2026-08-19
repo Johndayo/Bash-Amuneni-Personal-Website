@@ -468,6 +468,7 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
 
 .about-text-scroll::-webkit-scrollbar-thumb {
   border-radius: 10px;
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1);
   background-color: #e9e9e9;
   cursor: grab;
 }
@@ -477,6 +478,7 @@ body:not(.lg-from-hash) .lg-outer.lg-start-zoom .lg-item:not(.lg-zoomable).lg-co
 }
 
 .about-text-scroll::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0);
   border-radius: 10px;
   background-color: #FAF8F5;
 }

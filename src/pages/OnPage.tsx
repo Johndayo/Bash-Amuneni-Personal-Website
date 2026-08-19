@@ -63,7 +63,7 @@ export default function OnPage() {
           href={PDF_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 group block bg-[color:var(--surface)] rounded-2xl p-6 sm:p-8 max-w-2xl hover:bg-[#F5F5F5] transition-colors"
+          className="mt-8 group block bg-[color:var(--surface)] rounded-2xl p-6 sm:p-8 max-w-2xl hover:opacity-100"
         >
           <p className="text-xs uppercase tracking-wider text-[color:var(--muted-foreground)]">PDF Document</p>
           <h3 className="mt-2 text-xl font-semibold">Pompey Forever</h3>
@@ -86,7 +86,7 @@ export default function OnPage() {
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-white rounded-2xl p-6 flex items-center justify-between gap-4 hover:bg-[#F5F5F5] transition-colors"
+                className="group bg-white rounded-2xl p-6 flex items-center justify-between gap-4 hover:opacity-100 hover:shadow-sm transition-shadow"
               >
                 <div className="min-w-0">
                   <h3 className="text-base sm:text-lg font-semibold">{p.title}</h3>
