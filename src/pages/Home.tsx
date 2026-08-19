@@ -167,13 +167,11 @@ export default function Home() {
               ref={pillsRef}
               className={`pills-wrap relative w-[280px] sm:w-[360px] lg:w-[420px] aspect-square ${pillsVisible ? "" : "pills-paused"}`}
             >
-              <div className="dashed-ring w-full h-full">
-                <img
-                  src="/images/bash-portrait.jpg"
-                  alt="Bash Amuneni"
-                  className="w-full h-full rounded-full object-cover"
-                />
-              </div>
+              <img
+                src="/images/bash-portrait.jpg"
+                alt="Bash Amuneni"
+                className="w-full h-full object-cover rounded-none"
+              />
               {ROLES.map((r, i) => (
                 <span
                   key={r.label}
