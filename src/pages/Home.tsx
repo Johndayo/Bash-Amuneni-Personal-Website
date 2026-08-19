@@ -290,7 +290,7 @@ export default function Home() {
           </div>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {OTHER.map((o) => (
-              <Link key={o.to} to={o.to} className="relative block rounded-2xl overflow-hidden aspect-[4/3] group hover:opacity-100">
+              <Link key={o.to} to={o.to} className="relative block rounded-2xl overflow-hidden aspect-[4/3] group hover:bg-[#F5F5F5] transition-colors">
                 <img src={o.img} alt={o.label} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <span className="absolute bottom-4 left-4 text-white font-semibold text-lg">{o.label}</span>
@@ -316,7 +316,7 @@ export default function Home() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between py-5 group hover:opacity-100"
+                  className="flex items-center justify-between py-5 group hover:bg-[#F5F5F5] transition-colors"
                 >
                   <span className="inline-flex items-center gap-3">
                     <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[color:var(--surface)]">
@@ -422,7 +422,7 @@ export default function Home() {
           <ul className="space-y-4">
             {ARTICLES.map((a) => (
               <li key={a.title}>
-                <Link to={a.href} className="flex items-center gap-4 bg-white rounded-2xl p-4 hover:opacity-100">
+                <Link to={a.href} className="flex items-center gap-4 bg-white rounded-2xl p-4 hover:bg-[#F5F5F5] transition-colors">
                   <img src={a.img} alt="" className="w-20 h-16 rounded-xl object-cover flex-shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="text-xs text-[color:var(--muted-foreground)]">{a.date}</div>
