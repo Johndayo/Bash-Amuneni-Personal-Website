@@ -1,6 +1,22 @@
+import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
+import { ImageLightbox, LightboxItem } from "@/components/media/ImageLightbox";
+
+const WORKSHOP_IMAGES: LightboxItem[] = [
+  {
+    src: "/images/B4.jpg",
+    alt: "Bash Amuneni with participants at a community poetry session at Pompey in the Community, Portsmouth",
+    caption: "Community poetry session with Pompey in the Community, Portsmouth.",
+  },
+  {
+    src: "/images/B6.jpg",
+    alt: "A community writing workshop in session at Pompey in the Community, Portsmouth",
+    caption: "A community writing workshop in session, Portsmouth.",
+  },
+];
+
 
 const AREAS = [
   "Creative Writing",
