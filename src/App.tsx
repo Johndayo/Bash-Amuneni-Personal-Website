@@ -23,9 +23,7 @@ const queryClient = new QueryClient();
 
 const LoadingFallback = () => (
   <Layout>
-    <div className="h-full flex items-center justify-center px-4 sm:px-8 lg:px-12">
-      <GallerySkeleton />
-    </div>
+    <RouteFallback />
   </Layout>
 );
 
