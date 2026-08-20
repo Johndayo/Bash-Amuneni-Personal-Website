@@ -3,7 +3,8 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
 import { Mail, Phone, Twitter, Instagram, Linkedin, Download, ArrowRight } from "lucide-react";
 
-const GOOGLE_FORM_URL = "https://forms.google.com/your-form-id";
+const WHATSAPP_NUMBER = "+447721523500";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g, "")}`;
 const PROFILE_PDF_URL = "/profile.pdf";
 
 const SERVICES = [
