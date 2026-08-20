@@ -87,35 +87,6 @@ export function SiteFooter() {
               </a>
             ))}
           </div>
-
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-            <p className="text-sm text-white/60">Message Me:</p>
-            <input
-              required name="name" placeholder="Your Name *"
-              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
-            />
-            <input
-              required type="email" name="email" placeholder="Your Email *"
-              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
-            />
-            <input
-              name="phone" placeholder="Your Phone"
-              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
-            />
-            <textarea
-              required name="message" rows={3} placeholder="Your message *"
-              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60 resize-none"
-            />
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-3">
-              <button type="submit" className="arrow-btn arrow-btn--light">
-                Send message
-                <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
-              </button>
-              <p className="text-xs text-white/40 max-w-[220px]">
-                Your information stays private and won't be shared.
-              </p>
-            </div>
-          </form>
         </div>
       </div>
     </footer>
