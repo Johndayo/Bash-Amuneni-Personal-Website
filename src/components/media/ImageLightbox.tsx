@@ -270,19 +270,23 @@ export function ImageLightbox({ items, index, onClose, onIndexChange }: ImageLig
             else zoomAt(2.5, p.x, p.y);
           }}
         >
-          <SmartImage
-            key={item.src}
-            src={item.src}
-            alt={item.alt}
-            rounded="rounded"
-            wrapperClassName="max-w-[92vw] max-h-[78vh] min-w-[240px] min-h-[160px] bg-white/5"
-            className="max-w-[92vw] max-h-[78vh] w-auto h-auto object-contain rounded pointer-events-none"
-            draggable={false}
+          <div
             style={{
               transform: `translate3d(${offset.x + dragX}px, ${offset.y}px, 0) scale(${zoom})`,
-              transition: pointers.current.size === 0 && dragX === 0 ? "transform 200ms ease-out" : "none",
+              transition: dragX === 0 && pointers.current.size === 0 ? "transform 200ms ease-out" : "none",
+              willChange: "transform",
             }}
-          />
+          >
+            <SmartImage
+              key={item.src}
+              src={item.src}
+              alt={item.alt}
+              rounded="rounded"
+              wrapperClassName="max-w-[92vw] max-h-[78vh] min-w-[240px] min-h-[160px] bg-white/5"
+              className="max-w-[92vw] max-h-[78vh] w-auto h-auto object-contain rounded pointer-events-none"
+              draggable={false}
+            />
+          </div>
         </div>
 
         {item.caption && (
