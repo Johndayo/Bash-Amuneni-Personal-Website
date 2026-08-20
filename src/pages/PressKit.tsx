@@ -3,9 +3,8 @@ import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
 import { Download, Copy, Check } from "lucide-react";
+import profilePdf from "@/assets/Bash_Amuneni_Profile.pdf.asset.json";
 
-const PRESS_KIT_PDF = "/press-kit.pdf";
-const ONE_PAGE_PDF = "/press-kit.pdf"; // placeholder — same file for now
 const PORTRAIT = "/images/bash-portrait.jpg";
 const PRODUCTION_ORIGIN = "https://bashamuneni.com";
 
@@ -44,7 +43,7 @@ export default function PressKit() {
             Press Kit
           </h1>
           <p className="text-sm sm:text-base text-gray-600 max-w-2xl">
-            Downloadable bios, photography, and an embeddable profile card for press, partners, and event organisers.
+            Downloadable bio and an embeddable profile card for press, partners, and event organisers.
           </p>
         </header>
 
@@ -65,40 +64,23 @@ export default function PressKit() {
           </div>
         </section>
 
-        {/* Downloads */}
+        {/* Download */}
         <section className="space-y-4 border-t border-gray-200 pt-10">
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-            Downloads
+            Download
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-5 border border-gray-200 rounded-sm flex flex-col">
-              <div className="text-sm font-semibold text-foreground">Full press kit</div>
-              <p className="text-xs text-gray-600 mt-1 flex-1">
-                Bio, performances, commissions, contact — 2 pages
-              </p>
-              <Button
-                asChild
-                className="mt-4 bg-foreground text-background hover:bg-foreground/90"
-              >
-                <a href={PRESS_KIT_PDF} download>
-                  <Download className="mr-2 h-4 w-4" />
-                  Download PDF
-                </a>
-              </Button>
-            </div>
-            <div className="p-5 border border-gray-200 rounded-sm flex flex-col">
-              <div className="text-sm font-semibold text-foreground">One-page bio</div>
-              <p className="text-xs text-gray-600 mt-1 flex-1">
-                Short bio, key stats, contact only
-              </p>
-              <Button asChild variant="outline" className="mt-4">
-                <a href={ONE_PAGE_PDF} download>
-                  <Download className="mr-2 h-4 w-4" />
-                  Download PDF
-                </a>
-              </Button>
-            </div>
-          </div>
+          <p className="text-sm text-gray-600">
+            Profile PDF — bio, performances, commissions and contact.
+          </p>
+          <Button
+            asChild
+            className="bg-foreground text-background hover:bg-foreground/90"
+          >
+            <a href={profilePdf.url} download>
+              <Download className="mr-2 h-4 w-4" />
+              Download Profile PDF
+            </a>
+          </Button>
         </section>
 
         {/* Embed */}

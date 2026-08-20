@@ -3,7 +3,8 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
 import { Mail, Phone, Twitter, Instagram, Linkedin, Download, ArrowRight } from "lucide-react";
 
-const GOOGLE_FORM_URL = "https://forms.google.com/your-form-id";
+const WHATSAPP_NUMBER = "+447721523500";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g, "")}`;
 const PROFILE_PDF_URL = "/profile.pdf";
 
 const SERVICES = [
@@ -85,7 +86,7 @@ export default function Commissions() {
           <p className="mt-4 text-white/70 max-w-2xl">
             For performances, commissioned poetry, workshops, festival appearances, literary consulting and collaborations.
           </p>
-          <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="mt-8 arrow-btn arrow-btn--light inline-flex">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-8 arrow-btn arrow-btn--light inline-flex">
             Start a Conversation
             <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
           </a>
