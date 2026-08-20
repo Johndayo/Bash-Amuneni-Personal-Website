@@ -41,6 +41,7 @@ const AFFILIATIONS = [
 export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
   const [pressOpen, setPressOpen] = useState(false);
   const [portraitOpen, setPortraitOpen] = useState(false);
+  return (
 
     <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 pb-16">
       {/* Portrait + bio */}
@@ -172,6 +173,13 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
       </section>
 
       <PressKitModal open={pressOpen} onClose={() => setPressOpen(false)} />
+      <ImageLightbox
+        items={[{ src: photographer.portrait, alt: `Portrait of ${photographer.name}`, caption: photographer.tagline }]}
+        index={portraitOpen ? 0 : null}
+        onClose={() => setPortraitOpen(false)}
+        onIndexChange={() => {}}
+      />
+
     </div>
   );
 }
