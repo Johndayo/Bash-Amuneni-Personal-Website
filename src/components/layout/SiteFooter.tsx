@@ -22,7 +22,7 @@ export function SiteFooter() {
 
   return (
     <footer className="dot-grid-dark text-white mt-16 sm:mt-24">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid lg:grid-cols-2 gap-12">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* Left */}
         <div className="flex flex-col justify-between gap-10">
           <div>

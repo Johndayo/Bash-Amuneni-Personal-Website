@@ -178,7 +178,7 @@ export default function Home() {
 
       {/* 1. HERO */}
       <section className="dot-grid-white">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <h1 className="font-bold tracking-[-0.03em] leading-[0.95] text-foreground" style={{ fontSize: "clamp(48px, 10vw, 96px)" }}>
               Bash<br />Amuneni
@@ -244,7 +244,7 @@ export default function Home() {
 
       {/* 2. ABOUT ME (light grey) */}
       <section className="dot-grid-light">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 grid lg:grid-cols-2 gap-12">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <span className="section-label">About Me</span>
             <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
@@ -288,7 +288,7 @@ export default function Home() {
         </div>
 
         {/* Pull quote + polaroid strip */}
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 pb-16 sm:pb-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 pb-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">
             <Quote className="w-8 h-8 mb-3 opacity-40 -scale-x-100" />
             My mission is to make poetry a living civic art — carried into stages, classrooms and cultural rooms that shape public life.
@@ -357,7 +357,7 @@ export default function Home() {
 
       {/* 4. WHERE TO FIND ME */}
       <section className="bg-background">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid lg:grid-cols-2 gap-12">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <span className="section-label">Social Networks</span>
             <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
@@ -404,7 +404,7 @@ export default function Home() {
             <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[color:var(--border)] hidden sm:block" />
             <ul className="space-y-6 sm:space-y-8 relative z-0">
               {CAREER.map((c, i) => (
-                <li key={i} className={`sm:grid sm:grid-cols-2 sm:gap-8 relative ${c.side === "right" ? "sm:pl-8" : ""}`}>
+                <li key={i} className={`sm:grid grid-cols-1 sm:grid-cols-2 sm:gap-8 relative ${c.side === "right" ? "sm:pl-8" : ""}`}>
                   <div className={c.side === "right" ? "sm:col-start-2" : ""}>
                     <div className="bg-white rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm">
                       <div className="w-10 h-10 rounded-full bg-[color:var(--surface)] border border-[color:var(--border)] flex-shrink-0" />
@@ -438,7 +438,7 @@ export default function Home() {
               People Say
             </h2>
           </div>
-          <div className="mt-12 grid md:grid-cols-3 gap-5">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
             {TESTIMONIALS.map((t, i) => (
               <div key={i} className="bg-[color:var(--surface)] rounded-2xl p-6">
                 <div className="flex text-amber-500 gap-0.5">
@@ -522,7 +522,7 @@ export default function Home() {
 
       {/* 7. WHAT I SHARE */}
       <section className="dot-grid-light">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid lg:grid-cols-2 gap-12">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <span className="section-label">Blog</span>
             <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">

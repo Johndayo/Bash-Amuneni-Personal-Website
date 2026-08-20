@@ -70,7 +70,7 @@ export default function PressKit() {
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
             Downloads
           </h2>
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-5 border border-gray-200 rounded-sm flex flex-col">
               <div className="text-sm font-semibold text-foreground">Full press kit</div>
               <p className="text-xs text-gray-600 mt-1 flex-1">
