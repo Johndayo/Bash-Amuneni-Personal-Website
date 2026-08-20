@@ -1,6 +1,17 @@
+import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
+import { ImageLightbox, LightboxItem } from "@/components/media/ImageLightbox";
+
+const STAGE_IMAGES: LightboxItem[] = [
+  {
+    src: "/images/B11.jpg",
+    alt: "Bash Amuneni performing on stage in a black and gold agbada under a single spotlight",
+    caption: "Performing to a live audience — spoken word in full voice.",
+  },
+];
+
 
 const PERFORMANCES = [
   { year: "2026", entry: "TEDx Minna, Niger State, Nigeria" },
