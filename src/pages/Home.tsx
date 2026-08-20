@@ -180,9 +180,10 @@ export default function Home() {
       <section className="dot-grid-white">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <h1 className="text-[52px] sm:text-[72px] lg:text-[96px] font-bold tracking-[-0.03em] leading-[0.95] text-foreground">
+            <h1 className="font-bold tracking-[-0.03em] leading-[0.95] text-foreground" style={{ fontSize: "clamp(48px, 10vw, 96px)" }}>
               Bash<br />Amuneni
             </h1>
+
             <p className="mt-6 text-base sm:text-lg text-[color:var(--muted-foreground)] max-w-md">
               I write, perform and produce poetry that moves between stage, page and public commission — carrying an African poetic voice into international spaces.
             </p>
