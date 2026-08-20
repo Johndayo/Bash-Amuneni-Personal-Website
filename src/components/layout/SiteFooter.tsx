@@ -1,25 +1,9 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Instagram, Twitter, ArrowRight } from "lucide-react";
+import { Linkedin, Instagram, Twitter } from "lucide-react";
 
 const ROLES = ["Poet", "Performer", "Cultural Producer", "Educator"];
 
 export function SiteFooter() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const name = data.get("name");
-    const email = data.get("email");
-    const phone = data.get("phone");
-    const message = data.get("message");
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`
-    );
-    window.location.href = `mailto:basiruamuneni@gmail.com?subject=${encodeURIComponent(
-      "Enquiry from bashamuneni.com"
-    )}&body=${body}`;
-  };
-
   return (
     <footer className="dot-grid-dark text-white mt-16 sm:mt-24">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -87,35 +71,6 @@ export function SiteFooter() {
               </a>
             ))}
           </div>
-
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-            <p className="text-sm text-white/60">Message Me:</p>
-            <input
-              required name="name" placeholder="Your Name *"
-              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
-            />
-            <input
-              required type="email" name="email" placeholder="Your Email *"
-              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
-            />
-            <input
-              name="phone" placeholder="Your Phone"
-              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60"
-            />
-            <textarea
-              required name="message" rows={3} placeholder="Your message *"
-              className="w-full bg-transparent border-b border-white/20 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/60 resize-none"
-            />
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-3">
-              <button type="submit" className="arrow-btn arrow-btn--light">
-                Send message
-                <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
-              </button>
-              <p className="text-xs text-white/40 max-w-[220px]">
-                Your information stays private and won't be shared.
-              </p>
-            </div>
-          </form>
         </div>
       </div>
     </footer>
