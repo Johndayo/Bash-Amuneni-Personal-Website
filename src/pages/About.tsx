@@ -50,7 +50,7 @@ export default function About() {
         structuredData={structuredData}
       />
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
-        <PageHeader label="About" title="About Bash" intro={photographer.tagline} />
+        <PageHeader label="About" title="About Bash" />
       </div>
       <AboutPageLayout photographer={photographer} />
     </Layout>
