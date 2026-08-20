@@ -44,13 +44,21 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
       <section className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
         <div className="lg:col-span-2 order-first lg:order-last flex justify-center">
           <div className="dashed-ring w-64 h-64 sm:w-80 sm:h-80 lg:sticky lg:top-8">
-            <img
-              src={photographer.portrait}
-              alt={`Portrait of ${photographer.name}`}
-              className="w-full h-full rounded-full object-cover"
-            />
+            <button
+              type="button"
+              onClick={() => setPortraitOpen(true)}
+              aria-label={`View portrait of ${photographer.name} full screen`}
+              className="block w-full h-full rounded-full overflow-hidden cursor-zoom-in"
+            >
+              <img
+                src={photographer.portrait}
+                alt={`Portrait of ${photographer.name}`}
+                className="w-full h-full rounded-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </button>
           </div>
         </div>
+
         <div className="lg:col-span-3 space-y-10">
           <div>
             <p className="text-base text-[color:var(--muted-foreground)]">{photographer.tagline}</p>
