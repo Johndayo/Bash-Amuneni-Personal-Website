@@ -86,7 +86,7 @@ export default function Commissions() {
           <p className="mt-4 text-white/70 max-w-2xl">
             For performances, commissioned poetry, workshops, festival appearances, literary consulting and collaborations.
           </p>
-          <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="mt-8 arrow-btn arrow-btn--light inline-flex">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-8 arrow-btn arrow-btn--light inline-flex">
             Start a Conversation
             <span className="arrow-btn__icon"><ArrowRight className="w-4 h-4" /></span>
           </a>
