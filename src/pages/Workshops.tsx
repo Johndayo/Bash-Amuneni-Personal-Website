@@ -1,6 +1,22 @@
+import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
+import { ImageLightbox, LightboxItem } from "@/components/media/ImageLightbox";
+
+const WORKSHOP_IMAGES: LightboxItem[] = [
+  {
+    src: "/images/B4.jpg",
+    alt: "Bash Amuneni with participants at a community poetry session at Pompey in the Community, Portsmouth",
+    caption: "Community poetry session with Pompey in the Community, Portsmouth.",
+  },
+  {
+    src: "/images/B6.jpg",
+    alt: "A community writing workshop in session at Pompey in the Community, Portsmouth",
+    caption: "A community writing workshop in session, Portsmouth.",
+  },
+];
+
 
 const AREAS = [
   "Creative Writing",
@@ -30,6 +46,7 @@ const FACILITATIONS = [
 ];
 
 export default function Workshops() {
+  const [lightbox, setLightbox] = useState<number | null>(null);
   return (
     <Layout>
       <SEO
@@ -48,27 +65,31 @@ export default function Workshops() {
 
       <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 mt-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <figure className="overflow-hidden rounded-2xl">
-            <img
-              src="/__l5e/assets-v1/cfbc99ec-6e29-428d-8af2-ec86dc70a404/B4.jpg"
-              alt="Bash Amuneni with participants at a community poetry session at Pompey in the Community, Portsmouth"
-              className="w-full h-[220px] sm:h-[300px] object-cover"
-              loading="lazy"
-            />
-          </figure>
-          <figure className="overflow-hidden rounded-2xl">
-            <img
-              src="/__l5e/assets-v1/ab0c989c-2ee6-45f5-8dda-3971b27aa84b/B6.jpg"
-              alt="A community writing workshop in session at Pompey in the Community, Portsmouth"
-              className="w-full h-[220px] sm:h-[300px] object-cover"
-              loading="lazy"
-            />
-          </figure>
+          {WORKSHOP_IMAGES.map((img, i) => (
+            <figure key={img.src} className="overflow-hidden rounded-2xl">
+              <button
+                type="button"
+                onClick={() => setLightbox(i)}
+                aria-label="Open image full screen"
+                className="block w-full overflow-hidden rounded-2xl cursor-zoom-in"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-[220px] sm:h-[300px] object-cover transition-transform duration-500 hover:scale-[1.03]"
+                  loading="lazy"
+                />
+              </button>
+            </figure>
+          ))}
         </div>
         <p className="mt-3 text-sm text-[color:var(--muted-foreground)]">
           Community poetry sessions with Pompey in the Community, Portsmouth.
         </p>
       </section>
+
+      <ImageLightbox items={WORKSHOP_IMAGES} index={lightbox} onClose={() => setLightbox(null)} onIndexChange={setLightbox} />
+
 
 
       {/* Big stat */}

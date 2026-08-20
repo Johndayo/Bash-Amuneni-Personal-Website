@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { PhotographerProfile } from '@/types/photographer';
 import { Mail, Phone, Twitter, Instagram, Linkedin, FileText, ArrowRight } from 'lucide-react';
 import { PressKitModal } from '@/components/press/PressKitModal';
+import { ImageLightbox } from '@/components/media/ImageLightbox';
+
 
 interface AboutPageLayoutProps {
   photographer: PhotographerProfile;
@@ -38,19 +40,29 @@ const AFFILIATIONS = [
 
 export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
   const [pressOpen, setPressOpen] = useState(false);
+  const [portraitOpen, setPortraitOpen] = useState(false);
   return (
+
     <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 pb-16">
       {/* Portrait + bio */}
       <section className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
         <div className="lg:col-span-2 order-first lg:order-last flex justify-center">
           <div className="dashed-ring w-64 h-64 sm:w-80 sm:h-80 lg:sticky lg:top-8">
-            <img
-              src={photographer.portrait}
-              alt={`Portrait of ${photographer.name}`}
-              className="w-full h-full rounded-full object-cover"
-            />
+            <button
+              type="button"
+              onClick={() => setPortraitOpen(true)}
+              aria-label={`View portrait of ${photographer.name} full screen`}
+              className="block w-full h-full rounded-full overflow-hidden cursor-zoom-in"
+            >
+              <img
+                src={photographer.portrait}
+                alt={`Portrait of ${photographer.name}`}
+                className="w-full h-full rounded-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </button>
           </div>
         </div>
+
         <div className="lg:col-span-3 space-y-10">
           <div>
             <p className="text-base text-[color:var(--muted-foreground)]">{photographer.tagline}</p>
@@ -161,6 +173,13 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
       </section>
 
       <PressKitModal open={pressOpen} onClose={() => setPressOpen(false)} />
+      <ImageLightbox
+        items={[{ src: photographer.portrait, alt: `Portrait of ${photographer.name}`, caption: photographer.tagline }]}
+        index={portraitOpen ? 0 : null}
+        onClose={() => setPortraitOpen(false)}
+        onIndexChange={() => {}}
+      />
+
     </div>
   );
 }

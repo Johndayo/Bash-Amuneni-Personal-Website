@@ -1,6 +1,6 @@
 import { Mail, Twitter, Instagram, ExternalLink } from "lucide-react";
 
-const PORTRAIT = "/__l5e/assets-v1/58b97d42-e25b-4910-920e-0f856f35c06a/B15.webp";
+const PORTRAIT = "/images/B15.webp";
 const SITE_URL = typeof window !== "undefined" ? window.location.origin : "";
 
 const STATS = [

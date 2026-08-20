@@ -1,6 +1,17 @@
+import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
+import { ImageLightbox, LightboxItem } from "@/components/media/ImageLightbox";
+
+const STAGE_IMAGES: LightboxItem[] = [
+  {
+    src: "/images/B11.jpg",
+    alt: "Bash Amuneni performing on stage in a black and gold agbada under a single spotlight",
+    caption: "Performing to a live audience — spoken word in full voice.",
+  },
+];
+
 
 const PERFORMANCES = [
   { year: "2026", entry: "TEDx Minna, Niger State, Nigeria" },
@@ -36,6 +47,7 @@ const COMMISSIONS = [
 ];
 
 export default function OnStage() {
+  const [lightbox, setLightbox] = useState<number | null>(null);
   return (
     <Layout>
       <SEO
@@ -54,17 +66,27 @@ export default function OnStage() {
 
       <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 mt-6">
         <figure className="overflow-hidden rounded-2xl">
-          <img
-            src="/__l5e/assets-v1/60be3f2f-449d-4256-a4ac-fb97a810138a/B11.jpg"
-            alt="Bash Amuneni performing on stage in a black and gold agbada under a single spotlight"
-            className="w-full h-[280px] sm:h-[420px] object-cover object-center"
-            loading="lazy"
-          />
+          <button
+            type="button"
+            onClick={() => setLightbox(0)}
+            aria-label="Open image full screen"
+            className="block w-full overflow-hidden rounded-2xl cursor-zoom-in"
+          >
+            <img
+              src={STAGE_IMAGES[0].src}
+              alt={STAGE_IMAGES[0].alt}
+              className="w-full h-[280px] sm:h-[420px] object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+              loading="lazy"
+            />
+          </button>
           <figcaption className="mt-3 text-sm text-[color:var(--muted-foreground)]">
-            Performing to a live audience — spoken word in full voice.
+            {STAGE_IMAGES[0].caption}
           </figcaption>
         </figure>
       </section>
+
+      <ImageLightbox items={STAGE_IMAGES} index={lightbox} onClose={() => setLightbox(null)} onIndexChange={setLightbox} />
+
 
 
       {/* Featured video */}
