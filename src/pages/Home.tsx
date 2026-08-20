@@ -223,7 +223,7 @@ export default function Home() {
                 <span
                   key={r.label}
                   tabIndex={0}
-                  className={`pill ${r.cls} ${r.float} hidden sm:inline-flex absolute ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
+                  className={`pill ${r.cls} ${r.float} absolute hidden-mobile-pill ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
                   style={{ animationDelay: `${i * 4}s` }}
                 >
                   {r.label}
