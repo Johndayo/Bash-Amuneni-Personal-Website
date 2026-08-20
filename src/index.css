@@ -312,11 +312,12 @@
 
 /* Smooth page entrance */
 @keyframes page-enter-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .page-enter {
-  animation: page-enter-fade 0.3s ease-out both;
+  animation: page-enter-fade 0.25s ease-out both;
+  will-change: opacity;
 }
 @media (prefers-reduced-motion: reduce) {
   .page-enter { animation: none; }
