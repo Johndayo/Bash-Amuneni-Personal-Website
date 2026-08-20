@@ -208,29 +208,37 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Portrait with dashed ring + floating pills */}
-          <div className="relative flex justify-center">
+          {/* Portrait + floating pills (pills become a simple row under 640px) */}
+          <div className="relative flex flex-col items-center max-w-full">
             <div
               ref={pillsRef}
-              className={`pills-wrap relative w-[280px] sm:w-[360px] lg:w-[420px] aspect-square ${pillsVisible ? "" : "pills-paused"}`}
+              className={`pills-wrap relative w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[420px] aspect-square ${pillsVisible ? "" : "pills-paused"}`}
             >
               <img
                 src="/images/bash-portrait.jpg"
                 alt="Bash Amuneni"
-                className="w-full h-full object-cover rounded-none"
+                className="w-full h-full max-w-full object-cover rounded-none"
               />
               {ROLES.map((r, i) => (
                 <span
                   key={r.label}
                   tabIndex={0}
-                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
+                  className={`pill ${r.cls} ${r.float} hidden sm:inline-flex absolute ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
                   style={{ animationDelay: `${i * 4}s` }}
                 >
                   {r.label}
                 </span>
               ))}
             </div>
+
+            {/* Mobile: static tag row */}
+            <div className="mt-5 flex flex-wrap justify-center gap-2 sm:hidden max-w-full">
+              {ROLES.map((r) => (
+                <span key={r.label} className={`pill ${r.cls}`}>{r.label}</span>
+              ))}
+            </div>
           </div>
+
         </div>
       </section>
 
