@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { SmartImage } from "@/components/media/SmartImage";
 
 export interface LightboxItem {
   src: string;
