@@ -178,11 +178,12 @@ export default function Home() {
 
       {/* 1. HERO */}
       <section className="dot-grid-white">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <h1 className="text-[52px] sm:text-[72px] lg:text-[96px] font-bold tracking-[-0.03em] leading-[0.95] text-foreground">
+            <h1 className="font-bold tracking-[-0.03em] leading-[0.95] text-foreground" style={{ fontSize: "clamp(48px, 10vw, 96px)" }}>
               Bash<br />Amuneni
             </h1>
+
             <p className="mt-6 text-base sm:text-lg text-[color:var(--muted-foreground)] max-w-md">
               I write, perform and produce poetry that moves between stage, page and public commission — carrying an African poetic voice into international spaces.
             </p>
@@ -207,35 +208,43 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Portrait with dashed ring + floating pills */}
-          <div className="relative flex justify-center">
+          {/* Portrait + floating pills (pills become a simple row under 640px) */}
+          <div className="relative flex flex-col items-center max-w-full">
             <div
               ref={pillsRef}
-              className={`pills-wrap relative w-[280px] sm:w-[360px] lg:w-[420px] aspect-square ${pillsVisible ? "" : "pills-paused"}`}
+              className={`pills-wrap relative w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[420px] aspect-square ${pillsVisible ? "" : "pills-paused"}`}
             >
               <img
                 src="/images/bash-portrait.jpg"
                 alt="Bash Amuneni"
-                className="w-full h-full object-cover rounded-none"
+                className="w-full h-full max-w-full object-cover rounded-none"
               />
               {ROLES.map((r, i) => (
                 <span
                   key={r.label}
                   tabIndex={0}
-                  className={`pill ${r.cls} ${r.float} absolute ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
+                  className={`pill ${r.cls} ${r.float} absolute hidden-mobile-pill ${r.pos} shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/40`}
                   style={{ animationDelay: `${i * 4}s` }}
                 >
                   {r.label}
                 </span>
               ))}
             </div>
+
+            {/* Mobile: static tag row */}
+            <div className="mt-5 flex flex-wrap justify-center gap-2 sm:hidden max-w-full">
+              {ROLES.map((r) => (
+                <span key={r.label} className={`pill ${r.cls}`}>{r.label}</span>
+              ))}
+            </div>
           </div>
+
         </div>
       </section>
 
       {/* 2. ABOUT ME (light grey) */}
       <section className="dot-grid-light">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 grid lg:grid-cols-2 gap-12">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <span className="section-label">About Me</span>
             <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
@@ -279,7 +288,7 @@ export default function Home() {
         </div>
 
         {/* Pull quote + polaroid strip */}
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 pb-16 sm:pb-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 pb-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="text-2xl sm:text-3xl font-bold text-foreground leading-tight">
             <Quote className="w-8 h-8 mb-3 opacity-40 -scale-x-100" />
             My mission is to make poetry a living civic art — carried into stages, classrooms and cultural rooms that shape public life.
@@ -348,7 +357,7 @@ export default function Home() {
 
       {/* 4. WHERE TO FIND ME */}
       <section className="bg-background">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid lg:grid-cols-2 gap-12">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <span className="section-label">Social Networks</span>
             <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
@@ -395,7 +404,7 @@ export default function Home() {
             <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-[color:var(--border)] hidden sm:block" />
             <ul className="space-y-6 sm:space-y-8 relative z-0">
               {CAREER.map((c, i) => (
-                <li key={i} className={`sm:grid sm:grid-cols-2 sm:gap-8 relative ${c.side === "right" ? "sm:pl-8" : ""}`}>
+                <li key={i} className={`sm:grid grid-cols-1 sm:grid-cols-2 sm:gap-8 relative ${c.side === "right" ? "sm:pl-8" : ""}`}>
                   <div className={c.side === "right" ? "sm:col-start-2" : ""}>
                     <div className="bg-white rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm">
                       <div className="w-10 h-10 rounded-full bg-[color:var(--surface)] border border-[color:var(--border)] flex-shrink-0" />
@@ -429,7 +438,7 @@ export default function Home() {
               People Say
             </h2>
           </div>
-          <div className="mt-12 grid md:grid-cols-3 gap-5">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
             {TESTIMONIALS.map((t, i) => (
               <div key={i} className="bg-[color:var(--surface)] rounded-2xl p-6">
                 <div className="flex text-amber-500 gap-0.5">
@@ -513,7 +522,7 @@ export default function Home() {
 
       {/* 7. WHAT I SHARE */}
       <section className="dot-grid-light">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid lg:grid-cols-2 gap-12">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <span className="section-label">Blog</span>
             <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
