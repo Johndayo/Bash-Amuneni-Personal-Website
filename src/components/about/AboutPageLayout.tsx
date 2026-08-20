@@ -54,10 +54,13 @@ export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
               aria-label={`View portrait of ${photographer.name} full screen`}
               className="block w-full h-full rounded-full overflow-hidden cursor-zoom-in"
             >
-              <img
+              <SmartImage
                 src={photographer.portrait}
                 alt={`Portrait of ${photographer.name}`}
+                rounded="rounded-full"
+                wrapperClassName="w-full h-full"
                 className="w-full h-full rounded-full object-cover transition-transform duration-500 hover:scale-105"
+                fallbackLabel="Portrait unavailable"
               />
             </button>
           </div>
