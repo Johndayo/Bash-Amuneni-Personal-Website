@@ -144,9 +144,20 @@
 }
 
 @layer base {
-  * { @apply border-border; }
+  * { @apply border-border; box-sizing: border-box; }
 
-  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img, video, iframe, svg, canvas {
+    max-width: 100%;
+  }
+  img, video { height: auto; }
+
 
   body {
     background-color: hsl(var(--background));
