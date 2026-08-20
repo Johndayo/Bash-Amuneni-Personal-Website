@@ -1,25 +1,9 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Instagram, Twitter, ArrowRight } from "lucide-react";
+import { Linkedin, Instagram, Twitter } from "lucide-react";
 
 const ROLES = ["Poet", "Performer", "Cultural Producer", "Educator"];
 
 export function SiteFooter() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const name = data.get("name");
-    const email = data.get("email");
-    const phone = data.get("phone");
-    const message = data.get("message");
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`
-    );
-    window.location.href = `mailto:basiruamuneni@gmail.com?subject=${encodeURIComponent(
-      "Enquiry from bashamuneni.com"
-    )}&body=${body}`;
-  };
-
   return (
     <footer className="dot-grid-dark text-white mt-16 sm:mt-24">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12">
