@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
 import { ImageLightbox, LightboxItem } from "@/components/media/ImageLightbox";
+import { SmartImage } from "@/components/media/SmartImage";
 
 const WORKSHOP_IMAGES: LightboxItem[] = [
   {
@@ -73,10 +74,11 @@ export default function Workshops() {
                 aria-label="Open image full screen"
                 className="block w-full overflow-hidden rounded-2xl cursor-zoom-in"
               >
-                <img
+                <SmartImage
                   src={img.src}
                   alt={img.alt}
-                  className="w-full h-[220px] sm:h-[300px] object-cover transition-transform duration-500 hover:scale-[1.03]"
+                  wrapperClassName="w-full h-[220px] sm:h-[300px]"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                   loading="lazy"
                 />
               </button>
