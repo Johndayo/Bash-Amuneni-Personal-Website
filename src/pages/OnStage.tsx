@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SEO } from "@/components/seo/SEO";
 import { ImageLightbox, LightboxItem } from "@/components/media/ImageLightbox";
+import { SmartImage } from "@/components/media/SmartImage";
 
 const STAGE_IMAGES: LightboxItem[] = [
   {
@@ -72,10 +73,11 @@ export default function OnStage() {
             aria-label="Open image full screen"
             className="block w-full overflow-hidden rounded-2xl cursor-zoom-in"
           >
-            <img
+            <SmartImage
               src={STAGE_IMAGES[0].src}
               alt={STAGE_IMAGES[0].alt}
-              className="w-full h-[280px] sm:h-[420px] object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+              wrapperClassName="w-full h-[280px] sm:h-[420px]"
+              className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
               loading="lazy"
             />
           </button>
