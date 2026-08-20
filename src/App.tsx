@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { PortfolioProvider } from "@/context/PortfolioContext";
 import { Layout } from "@/components/layout/Layout";
-import { GallerySkeleton } from "@/components/gallery/GallerySkeleton";
+import { RouteFallback } from "@/components/layout/RouteFallback";
 
 const Home = lazy(() => import("./pages/Home"));
 const SeriesPage = lazy(() => import("./pages/SeriesPage"));
@@ -23,9 +23,7 @@ const queryClient = new QueryClient();
 
 const LoadingFallback = () => (
   <Layout>
-    <div className="h-full flex items-center justify-center px-4 sm:px-8 lg:px-12">
-      <GallerySkeleton />
-    </div>
+    <RouteFallback />
   </Layout>
 );
 
