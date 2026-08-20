@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Download, Copy, Check } from "lucide-react";
 import profilePdf from "@/assets/Bash_Amuneni_Profile.pdf.asset.json";
 
-const PORTRAIT = "/__l5e/assets-v1/b2453f40-bfef-4c2e-8350-a93ae8837f90/Bash_Pic_1.jpeg";
+const PORTRAIT = "/images/Bash_Pic_1.jpeg";
 const PRODUCTION_ORIGIN = "https://bashamuneni.com";
 
 export default function PressKit() {

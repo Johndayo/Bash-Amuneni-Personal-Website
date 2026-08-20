@@ -55,7 +55,7 @@ export default function OnStage() {
       <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 mt-6">
         <figure className="overflow-hidden rounded-2xl">
           <img
-            src="/__l5e/assets-v1/60be3f2f-449d-4256-a4ac-fb97a810138a/B11.jpg"
+            src="/images/B11.jpg"
             alt="Bash Amuneni performing on stage in a black and gold agbada under a single spotlight"
             className="w-full h-[280px] sm:h-[420px] object-cover object-center"
             loading="lazy"

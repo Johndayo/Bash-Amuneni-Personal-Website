@@ -50,7 +50,7 @@ export default function Workshops() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <figure className="overflow-hidden rounded-2xl">
             <img
-              src="/__l5e/assets-v1/cfbc99ec-6e29-428d-8af2-ec86dc70a404/B4.jpg"
+              src="/images/B4.jpg"
               alt="Bash Amuneni with participants at a community poetry session at Pompey in the Community, Portsmouth"
               className="w-full h-[220px] sm:h-[300px] object-cover"
               loading="lazy"
@@ -58,7 +58,7 @@ export default function Workshops() {
           </figure>
           <figure className="overflow-hidden rounded-2xl">
             <img
-              src="/__l5e/assets-v1/ab0c989c-2ee6-45f5-8dda-3971b27aa84b/B6.jpg"
+              src="/images/B6.jpg"
               alt="A community writing workshop in session at Pompey in the Community, Portsmouth"
               className="w-full h-[220px] sm:h-[300px] object-cover"
               loading="lazy"

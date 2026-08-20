@@ -49,7 +49,7 @@ export default function Commissions() {
       <section className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 mt-6">
         <figure className="overflow-hidden rounded-2xl">
           <img
-            src="/__l5e/assets-v1/437292f2-6ec7-4e5d-b085-eb40eeb7b01a/Bash_Pic_2.jpeg"
+            src="/images/Bash_Pic_2.jpeg"
             alt="Bash Amuneni seated beside a shelf of African literature, holding a copy of Dream Count by Chimamanda Ngozi Adichie"
             className="w-full h-[300px] sm:h-[460px] object-cover object-top"
             loading="lazy"
