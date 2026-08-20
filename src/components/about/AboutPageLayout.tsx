@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { PhotographerProfile } from '@/types/photographer';
 import { Mail, Phone, Twitter, Instagram, Linkedin, FileText, ArrowRight } from 'lucide-react';
 import { PressKitModal } from '@/components/press/PressKitModal';
+import { ImageLightbox } from '@/components/media/ImageLightbox';
+
 
 interface AboutPageLayoutProps {
   photographer: PhotographerProfile;
@@ -38,7 +40,8 @@ const AFFILIATIONS = [
 
 export function AboutPageLayout({ photographer }: AboutPageLayoutProps) {
   const [pressOpen, setPressOpen] = useState(false);
-  return (
+  const [portraitOpen, setPortraitOpen] = useState(false);
+
     <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 pb-16">
       {/* Portrait + bio */}
       <section className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
