@@ -80,9 +80,12 @@ export function ImageLightbox({ items, index, onClose, onIndexChange }: ImageLig
       )}
 
       <figure className="max-w-[92vw] max-h-[88vh] flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
-        <img
+        <SmartImage
+          key={item.src}
           src={item.src}
           alt={item.alt}
+          rounded="rounded"
+          wrapperClassName="max-w-[92vw] max-h-[78vh] min-w-[240px] min-h-[160px] bg-white/5"
           className="max-w-[92vw] max-h-[78vh] w-auto h-auto object-contain rounded"
         />
         {item.caption && (

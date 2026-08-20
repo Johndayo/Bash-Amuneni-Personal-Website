@@ -3,6 +3,7 @@ import { PhotographerProfile } from '@/types/photographer';
 import { Mail, Phone, Twitter, Instagram, Linkedin, FileText, ArrowRight } from 'lucide-react';
 import { PressKitModal } from '@/components/press/PressKitModal';
 import { ImageLightbox } from '@/components/media/ImageLightbox';
+import { SmartImage } from '@/components/media/SmartImage';
 
 
 interface AboutPageLayoutProps {
