@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { FilmstripGallery } from "@/components/gallery/FilmstripGallery";
-import { GallerySkeleton } from "@/components/gallery/GallerySkeleton";
+import { RouteFallback } from "@/components/layout/RouteFallback";
 import { SEO } from "@/components/seo/SEO";
 import NotFound from "./NotFound";
 
@@ -54,9 +54,9 @@ export default function SeriesPage() {
   if (loading) {
     return (
       <Layout fullPage>
-        <SEO title="Loading..." description="Loading series" />
+        <SEO title="Bash Amuneni" description="Series" />
         <div className="h-full flex items-center justify-center">
-          <GallerySkeleton />
+          <RouteFallback />
         </div>
       </Layout>
     );
