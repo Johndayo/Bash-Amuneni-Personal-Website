@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { RouteFallback } from "@/components/layout/RouteFallback";
 import { Layout } from "@/components/layout/Layout";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { SEO } from "@/components/seo/SEO";
@@ -160,9 +161,11 @@ export default function Home() {
     return (
       <Layout>
         <SEO title="Bash Amuneni" description="Poet · Performer · Cultural Producer" />
-        <div className="min-h-[60vh] flex items-center justify-center text-sm text-[color:var(--muted-foreground)]">
-          {error ? error : "Loading…"}
-        </div>
+        {error ? (
+          <div className="min-h-[60vh] flex items-center justify-center text-sm text-[color:var(--muted-foreground)]">{error}</div>
+        ) : (
+          <RouteFallback />
+        )}
       </Layout>
     );
   }

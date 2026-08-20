@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { RouteFallback } from "@/components/layout/RouteFallback";
 import { Layout } from '@/components/layout/Layout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { usePortfolio } from '@/context/PortfolioContext';
@@ -30,9 +31,11 @@ export default function About() {
     return (
       <Layout>
         <SEO title="About" description="About Bash Amuneni" />
-        <div className="min-h-[60vh] flex items-center justify-center text-sm text-[color:var(--muted-foreground)]">
-          {error || 'Loading…'}
-        </div>
+        {error ? (
+          <div className="min-h-[60vh] flex items-center justify-center text-sm text-[color:var(--muted-foreground)]">{error}</div>
+        ) : (
+          <RouteFallback />
+        )}
       </Layout>
     );
   }

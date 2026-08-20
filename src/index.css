@@ -309,3 +309,15 @@
 @media (max-width: 639px) {
   .hidden-mobile-pill { display: none !important; }
 }
+
+/* Smooth page entrance */
+@keyframes page-enter-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter {
+  animation: page-enter-fade 0.45s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+}
