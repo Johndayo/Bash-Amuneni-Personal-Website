@@ -304,3 +304,8 @@
 /* Legacy compat: keep font-serif / font-sans classes working, both → Inter */
 .font-serif { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.02em; }
 .font-sans  { font-family: var(--font-sans); }
+
+/* Hero floating pills: absolute only on >=640px; mobile uses static tag row */
+@media (max-width: 639px) {
+  .hidden-mobile-pill { display: none !important; }
+}
